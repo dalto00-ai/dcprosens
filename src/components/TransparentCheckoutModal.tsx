@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import { trackEvent } from '@/lib/analytics';
+import { getAttribution, trackEvent } from '@/lib/analytics';
 
 export interface CheckoutProduct {
   id: string;
@@ -87,6 +87,12 @@ export const TransparentCheckoutModal: React.FC<TransparentCheckoutModalProps> =
 
         // 2. Request clientSecret from PHP backend
         const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://dcprosens.com';
+        const attribution = getAttribution();
+        try {
+          sessionStorage.setItem('dc_last_checkout', JSON.stringify({ plan: product.plan, value: product.price, title: product.title }));
+        } catch {
+          // ignore storage errors
+        }
         const res = await fetch('https://dcprosens.com/api/create-checkout-session.php', {
           method: 'POST',
           headers: {
@@ -96,6 +102,7 @@ export const TransparentCheckoutModal: React.FC<TransparentCheckoutModalProps> =
             plan: product.plan,
             title: product.title,
             origin: currentOrigin,
+            attribution,
           }),
         });
 

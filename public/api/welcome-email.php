@@ -243,6 +243,19 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'welcome-email.php') {
                 ]);
             }
 
+            require_once __DIR__ . '/lib/notify-owner.php';
+            $attribution = extract_attribution_meta(is_array($input) ? $input : []);
+            notify_owner_event(
+                'NOVO CADASTRO',
+                'Nova Conta Criada: ' . $email,
+                [
+                    'Nome' => $name,
+                    'E-mail' => $email,
+                    'UID' => $account['_id'] ?? '',
+                ],
+                $attribution
+            );
+
             echo json_encode([
                 'success' => $result['success'],
                 'message' => $result['success'] ? 'Email sent successfully' : 'Email failed to send',

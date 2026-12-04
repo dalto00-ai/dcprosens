@@ -4,8 +4,8 @@ import Link from 'next/link';
 import AffiliateDisclosure from '@/components/AffiliateDisclosure';
 
 export const metadata: Metadata = {
-    title: "Mousepad Speed Chart & Tier List (2026)",
-    description: "Interactive Mousepad Speed Chart & Friction Master Sheet. Compare static and dynamic friction across 45+ esports pads including Artisan Zero/Hien/Raiden, Zowie G-SR, LGG Saturn Pro, and Wallhack SP-004.",
+    title: "Mousepad Speed Chart 2026: 45+ Pads Ranked",
+    description: "Compare static friction, glide speed & stopping power across 45+ pro mousepads (Artisan Zero/Hien, LGG Saturn Pro, Zowie G-SR, Wallhack SP-004).",
     keywords: [
         'mousepad speed chart',
         'artisan mousepad chart',

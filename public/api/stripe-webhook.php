@@ -9,6 +9,7 @@
 
 require_once __DIR__ . '/lib/secrets.php';
 require_once __DIR__ . '/lib/firestore.php';
+require_once __DIR__ . '/lib/notify-owner.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -104,6 +105,33 @@ try {
             $session = $event['data']['object'];
             $userId = $session['client_reference_id'] ?? ($session['metadata']['userId'] ?? null);
             $plan = $session['metadata']['plan'] ?? null;
+            $meta = is_array($session['metadata'] ?? null) ? $session['metadata'] : [];
+            $buyerEmail = $session['customer_details']['email'] ?? ($session['customer_email'] ?? '(não informado)');
+            $amountFmt = isset($session['amount_total'])
+                ? number_format(((float)$session['amount_total']) / 100, 2) . ' ' . strtoupper((string)($session['currency'] ?? 'USD'))
+                : 'N/A';
+
+            notify_owner_event(
+                'VENDA APROVADA',
+                'Pagamento Confirmado: ' . ($plan ?: 'Checkout') . ' — ' . $amountFmt,
+                [
+                    'Cliente' => $buyerEmail,
+                    'Plano / Produto' => $plan ?: '(Stripe Link)',
+                    'Valor Pago' => $amountFmt,
+                    'Status' => $session['payment_status'] ?? 'paid',
+                    'Stripe Session ID' => $session['id'] ?? '',
+                    'User ID' => $userId ?: 'Guest',
+                ],
+                [
+                    'traffic_channel' => (string)($meta['traffic_channel'] ?? ''),
+                    'utm_source' => (string)($meta['utm_source'] ?? ''),
+                    'utm_medium' => (string)($meta['utm_medium'] ?? ''),
+                    'utm_campaign' => (string)($meta['utm_campaign'] ?? ''),
+                    'landing_page' => (string)($meta['landing_page'] ?? ''),
+                    'current_page' => (string)($meta['current_page'] ?? ''),
+                    'referrer' => (string)($meta['referrer'] ?? ''),
+                ]
+            );
 
             if (!$userId || !$plan) {
                 break; // no linked account, nothing to grant
@@ -180,6 +208,61 @@ try {
                 'subscriptionStatus' => $isActive ? 'active' : 'free',
                 'stripeSubscriptionId' => $subscription['id'] ?? '',
             ]);
+            break;
+        }
+
+        case 'checkout.session.expired': {
+            $session = $event['data']['object'];
+            $meta = is_array($session['metadata'] ?? null) ? $session['metadata'] : [];
+            $plan = $meta['plan'] ?? 'Checkout';
+            $buyerEmail = $session['customer_details']['email'] ?? ($session['customer_email'] ?? '(não digitou e-mail)');
+            $amountFmt = isset($session['amount_total'])
+                ? number_format(((float)$session['amount_total']) / 100, 2) . ' ' . strtoupper((string)($session['currency'] ?? 'USD'))
+                : 'N/A';
+
+            notify_owner_event(
+                'CHECKOUT ABANDONADO',
+                'Sessão Expirada: ' . $plan . ' (' . $amountFmt . ')',
+                [
+                    'Cliente' => $buyerEmail,
+                    'Plano / Produto' => $plan,
+                    'Valor' => $amountFmt,
+                    'Stripe Session ID' => $session['id'] ?? '',
+                ],
+                [
+                    'traffic_channel' => (string)($meta['traffic_channel'] ?? ''),
+                    'utm_source' => (string)($meta['utm_source'] ?? ''),
+                    'utm_medium' => (string)($meta['utm_medium'] ?? ''),
+                    'utm_campaign' => (string)($meta['utm_campaign'] ?? ''),
+                    'landing_page' => (string)($meta['landing_page'] ?? ''),
+                    'current_page' => (string)($meta['current_page'] ?? ''),
+                    'referrer' => (string)($meta['referrer'] ?? ''),
+                ]
+            );
+            break;
+        }
+
+        case 'payment_intent.payment_failed':
+        case 'invoice.payment_failed': {
+            $obj = $event['data']['object'];
+            $reason = $obj['last_payment_error']['message'] ?? ($obj['status'] ?? 'Pagamento recusado');
+            $emailFailed = $obj['receipt_email'] ?? ($obj['customer_email'] ?? '(não informado)');
+            $amtRaw = $obj['amount'] ?? ($obj['amount_due'] ?? null);
+            $amountFmt = $amtRaw !== null
+                ? number_format(((float)$amtRaw) / 100, 2) . ' ' . strtoupper((string)($obj['currency'] ?? 'USD'))
+                : 'N/A';
+
+            notify_owner_event(
+                'PAGAMENTO RECUSADO',
+                'Falha no Pagamento (' . $amountFmt . ')',
+                [
+                    'Evento' => $event['type'],
+                    'Cliente' => $emailFailed,
+                    'Valor' => $amountFmt,
+                    'Motivo' => $reason,
+                    'ID' => $obj['id'] ?? '',
+                ]
+            );
             break;
         }
 

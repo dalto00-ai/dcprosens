@@ -326,6 +326,30 @@ $clientIp = rate_limit_client_ip();
 $postFields['billing_address_collection'] = 'auto';
 $postFields['metadata[clientIp]'] = $clientIp;
 
+require_once __DIR__ . '/lib/notify-owner.php';
+$attribution = extract_attribution_meta(is_array($input) ? $input : []);
+if ($attribution['traffic_channel'] !== '') {
+    $postFields['metadata[traffic_channel]'] = mb_substr($attribution['traffic_channel'], 0, 120);
+}
+if ($attribution['utm_source'] !== '') {
+    $postFields['metadata[utm_source]'] = mb_substr($attribution['utm_source'], 0, 80);
+}
+if ($attribution['utm_medium'] !== '') {
+    $postFields['metadata[utm_medium]'] = mb_substr($attribution['utm_medium'], 0, 80);
+}
+if ($attribution['utm_campaign'] !== '') {
+    $postFields['metadata[utm_campaign]'] = mb_substr($attribution['utm_campaign'], 0, 100);
+}
+if ($attribution['landing_page'] !== '') {
+    $postFields['metadata[landing_page]'] = mb_substr($attribution['landing_page'], 0, 180);
+}
+if ($attribution['current_page'] !== '') {
+    $postFields['metadata[current_page]'] = mb_substr($attribution['current_page'], 0, 180);
+}
+if ($attribution['referrer'] !== '') {
+    $postFields['metadata[referrer]'] = mb_substr($attribution['referrer'], 0, 250);
+}
+
 if ($userEmail !== '' && filter_var($userEmail, FILTER_VALIDATE_EMAIL)) {
     $postFields['customer_email'] = $userEmail;
 }
@@ -350,8 +374,25 @@ if ($httpCode !== 200) {
 }
 
 $responseData = json_decode($response, true);
+$sessionId = $responseData['id'] ?? '';
+$formattedPrice = '$' . number_format(((float)$amount) / 100, 2) . ' USD';
+
+notify_owner_event(
+    'TENTATIVA DE COMPRA',
+    'Checkout Iniciado: ' . $planName . ' (' . $formattedPrice . ')',
+    [
+        'Produto / Plano' => $planName . ' (' . $plan . ')',
+        'Valor' => $formattedPrice,
+        'E-mail do Usuário' => $userEmail !== '' ? $userEmail : '(Guest — vai digitar na Stripe)',
+        'User ID' => $userId !== '' ? $userId : 'Guest',
+        'Stripe Session ID' => $sessionId,
+        'IP' => $clientIp,
+    ],
+    $attribution
+);
+
 echo json_encode([
     'clientSecret' => $responseData['client_secret'] ?? '',
-    'sessionId' => $responseData['id'] ?? '',
+    'sessionId' => $sessionId,
     'url' => $responseData['url'] ?? ''
 ]);

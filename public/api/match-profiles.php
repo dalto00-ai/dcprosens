@@ -148,6 +148,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'createdAt' => gmdate('c'),
         ]);
 
+        require_once __DIR__ . '/lib/notify-owner.php';
+        $attribution = extract_attribution_meta(is_array($input) ? $input : []);
+        notify_owner_event(
+            'SQUAD MATCH',
+            'Novo Player Card: ' . $handle . ' (' . $game . ')',
+            [
+                'Nick' => $handle,
+                'Jogo' => $game,
+                'Plataforma / Região' => $platform . ' · ' . $region,
+                'Rank / Função' => ($rank ?: 'Competitive') . ' · ' . ($role ?: 'Flex'),
+                'Sensibilidade' => $sensNote ?: ($cm360 . ' cm/360°'),
+                'Contato' => $contactTag,
+                'Bio' => $bio,
+            ],
+            $attribution
+        );
+
         echo json_encode(['success' => true]);
     } catch (Throwable $e) {
         error_log('match-profiles.php POST: ' . $e->getMessage());

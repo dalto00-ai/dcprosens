@@ -4,6 +4,7 @@
 require_once __DIR__ . '/lib/secrets.php';
 require_once __DIR__ . '/lib/ratelimit.php';
 require_once __DIR__ . '/lib/firestore.php';
+require_once __DIR__ . '/lib/notify-owner.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -58,6 +59,8 @@ if (mb_strlen($topic) > 60) {
     $topic = substr($topic, 0, 60);
 }
 
+$attribution = extract_attribution_meta(is_array($input) ? $input : []);
+
 try {
     $privateKey = base64_decode($firebasePrivateKeyB64);
     $accessToken = firestore_get_access_token($firebaseClientEmail, $privateKey);
@@ -65,6 +68,9 @@ try {
     firestore_add_document($firebaseProjectId, $accessToken, 'waitlist', [
         'email' => $email,
         'topic' => $topic,
+        'trafficChannel' => $attribution['traffic_channel'],
+        'landingPage' => $attribution['landing_page'],
+        'utmSource' => $attribution['utm_source'],
         'createdAt' => gmdate('c'),
     ]);
 } catch (Throwable $e) {
@@ -73,5 +79,15 @@ try {
     echo json_encode(['error' => 'Something went wrong. Please try again.']);
     exit();
 }
+
+notify_owner_event(
+    'WAITLIST LEAD',
+    'Novo Inscrito na Lista (' . $topic . '): ' . $email,
+    [
+        'E-mail' => $email,
+        'Tópico' => $topic,
+    ],
+    $attribution
+);
 
 echo json_encode(['success' => true]);

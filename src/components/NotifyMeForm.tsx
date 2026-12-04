@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { getAttribution, trackEvent } from '@/lib/analytics';
 
 export default function NotifyMeForm({ topic }: { topic: string }) {
     const [email, setEmail] = useState('');
@@ -10,12 +11,19 @@ export default function NotifyMeForm({ topic }: { topic: string }) {
         e.preventDefault();
         setStatus('sending');
         try {
+            const attribution = getAttribution();
             const response = await fetch('https://dcprosens.com/api/notify-me.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, topic }),
+                body: JSON.stringify({ email, topic, attribution }),
             });
             if (!response.ok) throw new Error();
+            trackEvent('generate_lead', {
+                lead_type: 'waitlist',
+                topic,
+                currency: 'USD',
+                value: 1,
+            });
             setStatus('success');
         } catch {
             setStatus('error');

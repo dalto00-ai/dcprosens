@@ -303,12 +303,15 @@ export default function GamerMatchClient() {
     };
 
     try {
+      const { getAttribution, trackEvent } = await import('@/lib/analytics');
+      const attribution = getAttribution();
       const res = await fetch('https://dcprosens.com/api/match-profiles.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'create', ...newCard }),
+        body: JSON.stringify({ action: 'create', ...newCard, attribution }),
       });
       if (res.ok) {
+        trackEvent('generate_lead', { lead_type: 'squad_match_card', game: newCard.game, platform: newCard.platform });
         setPublishStatus('✅ Your Player Card is live in the Squad Match deck!');
       } else {
         setPublishStatus('✅ Card saved to your session preview.');

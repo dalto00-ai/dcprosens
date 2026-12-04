@@ -3,6 +3,7 @@
 require_once __DIR__ . '/lib/secrets.php';
 require_once __DIR__ . '/lib/ratelimit.php';
 require_once __DIR__ . '/lib/firestore.php';
+require_once __DIR__ . '/lib/notify-owner.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -48,6 +49,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit();
 }
 
+$attribution = extract_attribution_meta(is_array($input) ? $input : []);
+
 if ($firebaseClientEmail && $firebasePrivateKeyB64) {
     try {
         $privateKey = base64_decode($firebasePrivateKeyB64);
@@ -58,12 +61,28 @@ if ($firebaseClientEmail && $firebasePrivateKeyB64) {
             'email' => $email,
             'game' => mb_substr($game, 0, 40),
             'source' => 'ebook_checklist',
+            'trafficChannel' => $attribution['traffic_channel'],
+            'landingPage' => $attribution['landing_page'],
+            'utmSource' => $attribution['utm_source'],
+            'utmCampaign' => $attribution['utm_campaign'],
             'createdAt' => gmdate('c'),
         ]);
     } catch (Throwable $e) {
         error_log('lead.php: ' . $e->getMessage());
     }
 }
+
+notify_owner_event(
+    'NOVO LEAD',
+    'Lead de E-book Grátis: ' . $email,
+    [
+        'Nome' => $name !== '' ? $name : '(não informado)',
+        'E-mail' => $email,
+        'Jogo Principal' => $game,
+        'Formulário' => 'Ebook Checklist (/ebook/)',
+    ],
+    $attribution
+);
 
 echo json_encode(['success' => true]);
 

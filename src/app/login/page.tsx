@@ -12,6 +12,7 @@ import { doc, setDoc, getDoc } from "firebase/firestore";
 import { FirebaseError } from "firebase/app";
 import { auth, db } from "@/lib/firebase";
 import { useAuth } from "@/components/AuthProvider";
+import { getAttribution, trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 import styles from "./login.module.css"; // We will create this file next
 
@@ -57,11 +58,13 @@ export default function LoginPage() {
         });
         
         // Envia o e-mail de boas-vindas automático via Hostinger Agentic Mail API
+        const attribution = getAttribution();
+        trackEvent("sign_up", { method: "google" });
         try {
           fetch("/api/welcome-email.php", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: loggedUser.email, name: loggedUser.displayName || "Player" })
+            body: JSON.stringify({ email: loggedUser.email, name: loggedUser.displayName || "Player", attribution })
           }).catch(() => {});
         } catch {}
       }
@@ -102,11 +105,13 @@ export default function LoginPage() {
         });
 
         // Envia o e-mail de boas-vindas automático via Hostinger Agentic Mail API
+        const attribution = getAttribution();
+        trackEvent("sign_up", { method: "email" });
         try {
           fetch("/api/welcome-email.php", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: newUser.email, name: displayName })
+            body: JSON.stringify({ email: newUser.email, name: displayName, attribution })
           }).catch(() => {});
         } catch {}
       } else {

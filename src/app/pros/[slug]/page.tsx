@@ -102,16 +102,6 @@ export default async function ProPlayerPage({ params }: Props) {
     const gameColor = GAME_COLORS[pro.game] ?? { bg: 'rgba(255,255,255,0.08)', color: 'var(--text-secondary)' };
     const canonicalUrl = `https://dcprosens.com/pros/${pro.slug}/`;
 
-    // ─── Game ID mapping for sensitivity converter link ───────────────────────
-    const GAME_CONVERTER_MAP: Record<string, string> = {
-        valorant: 'valorant',
-        csgo:     'cs2',
-        apex:     'apex',
-        overwatch:'overwatch',
-        fortnite: 'fortnite',
-    };
-    const converterGame = GAME_CONVERTER_MAP[pro.gameId] ?? pro.gameId;
-
     // ─── JSON-LD Structured Data ──────────────────────────────────────────────
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -515,7 +505,7 @@ export default async function ProPlayerPage({ params }: Props) {
                         and see how it feels in {pro.game}. No login required.
                     </p>
                 </div>
-                <Link href={`/?game=${converterGame}`} style={{
+                <Link href={`/sens-finder/${pro.gameId}/`} style={{
                     display: 'inline-block',
                     padding: '0.75rem 1.75rem',
                     background: 'var(--primary)',

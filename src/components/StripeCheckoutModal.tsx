@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { useAuth } from '@/components/AuthProvider';
-import { trackEvent } from '@/lib/analytics';
+import { getAttribution, trackEvent } from '@/lib/analytics';
 import styles from './StripeCheckoutModal.module.css';
 
 export type CheckoutPlanId =
@@ -113,6 +113,13 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
           headers['Authorization'] = `Bearer ${idToken}`;
         }
 
+        const attribution = getAttribution();
+        try {
+          sessionStorage.setItem('dc_last_checkout', JSON.stringify({ plan, value: PLAN_PRICES[plan] || 0 }));
+        } catch {
+          // ignore storage errors
+        }
+
         const response = await fetch('https://dcprosens.com/api/create-checkout-session.php', {
           method: 'POST',
           headers,
@@ -122,6 +129,7 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
             email: user?.email || undefined,
             trial: !!trial,
             idToken: idToken || undefined,
+            attribution,
           }),
         });
 

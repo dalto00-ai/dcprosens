@@ -185,7 +185,20 @@ export default function DashboardPage() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("payment") === "success") {
       const sessionId = params.get("session_id") || undefined;
-      trackEvent("purchase", { transaction_id: sessionId });
+      let saved: { plan?: string; value?: number; title?: string } = {};
+      try {
+        saved = JSON.parse(sessionStorage.getItem("dc_last_checkout") || "{}");
+      } catch {
+        saved = {};
+      }
+      trackEvent("purchase", {
+        transaction_id: sessionId,
+        currency: "USD",
+        value: typeof saved.value === "number" ? saved.value : undefined,
+        items: saved.plan
+          ? [{ item_id: saved.plan, item_name: saved.title || `DCPROSENS — ${saved.plan}`, price: saved.value || 0 }]
+          : undefined,
+      });
       window.history.replaceState({}, "", window.location.pathname);
     }
   }, []);

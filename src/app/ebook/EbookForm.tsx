@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import styles from './EbookForm.module.css';
+import { getAttribution, trackEvent } from '@/lib/analytics';
 
 export default function EbookForm() {
     const [name, setName] = useState('');
@@ -24,12 +25,13 @@ export default function EbookForm() {
         setErrorMessage('');
 
         try {
+            const attribution = getAttribution();
             const res = await fetch('/api/lead.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ name, email, game }),
+                body: JSON.stringify({ name, email, game, attribution }),
             }).catch(() => null);
 
             // If the server responded with a validation error (e.g. invalid email)
@@ -42,6 +44,12 @@ export default function EbookForm() {
                 }
             }
 
+            trackEvent('generate_lead', {
+                lead_type: 'ebook_checklist',
+                game,
+                currency: 'USD',
+                value: 1,
+            });
             // Successfully captured or gracefully unlocked
             setStatus('success');
         } catch {

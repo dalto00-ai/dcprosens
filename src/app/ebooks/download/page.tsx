@@ -94,6 +94,17 @@ function DownloadContent() {
           if (data.customerEmail) setBuyerEmail(data.customerEmail);
           try {
             sessionStorage.setItem('dc_verified_ebook_plan', plan);
+            const firedKey = `dc_purchase_fired_${sessionId}`;
+            if (!sessionStorage.getItem(firedKey)) {
+              sessionStorage.setItem(firedKey, '1');
+              const { trackEvent } = await import('@/lib/analytics');
+              trackEvent('purchase', {
+                transaction_id: sessionId,
+                currency: (data.currency || 'USD').toUpperCase(),
+                value: typeof data.amountTotal === 'number' ? data.amountTotal : undefined,
+                items: [{ item_id: plan, item_name: `DCPROSENS Ebook — ${plan}`, price: typeof data.amountTotal === 'number' ? data.amountTotal : 0 }],
+              });
+            }
           } catch {
             // ignore
           }

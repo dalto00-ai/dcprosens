@@ -89,4 +89,6 @@ echo json_encode([
     'verified' => true,
     'plan' => $plan,
     'customerEmail' => $session['customer_details']['email'] ?? ($session['customer_email'] ?? ''),
+    'amountTotal' => isset($session['amount_total']) ? round(((float)$session['amount_total']) / 100, 2) : null,
+    'currency' => strtoupper((string)($session['currency'] ?? 'usd')),
 ]);
