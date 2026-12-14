@@ -53,8 +53,9 @@ export const postsChunk11: BlogPost[] = [
   {
     slug: 'edpi-calculator-typical-pro-ranges',
     title: 'eDPI Calculator: Typical Pro Ranges & How to Find Yours',
-    excerpt: 'Already know the eDPI formula? Skip to what actually matters: typical pro eDPI ranges by game, what pushes you higher or lower in that range, and whether ADS sensitivity counts.',
+    excerpt: 'Skip the basic eDPI formula and check real pro eDPI ranges by game, what pushes your ideal number higher or lower, and how ADS sensitivity fits in.',
     date: 'Jan 20, 2026',
+    updated: '2026-12-14',
     readTime: '6 min read',
     category: 'Guide',
     image: '/blog/edpi-explained-guide.webp',
@@ -139,8 +140,9 @@ Common max DPI ceiling on modern flagship sensors: 26,000–36,000 (rarely used 
   {
     slug: 'mouse-polling-rate-explained-125hz-vs-1000hz-vs-8000hz',
     title: 'Mouse Polling Rate Explained: 125Hz vs 1000Hz vs 8000Hz',
-    excerpt: 'Polling rate is how often your mouse reports its position to your PC each second. See exactly what changes between 125Hz, 1000Hz, and 8000Hz — and what actually matters.',
+    excerpt: 'Mouse polling rate sets how often position updates reach your PC each second. Compare 125Hz, 1000Hz, and 8000Hz latency to see what really matters.',
     date: 'Jan 21, 2026',
+    updated: '2026-12-14',
     readTime: '6 min read',
     category: 'Guide',
     image: '/blog/mouse-polling-rate-explained-guide.webp',
@@ -243,8 +245,9 @@ Common max DPI ceiling on modern flagship sensors: 26,000–36,000 (rarely used 
   {
     slug: 'v-sync-explained-competitive-fps',
     title: 'V-Sync Explained: Should You Use It for Competitive FPS?',
-    excerpt: 'V-Sync stops screen tearing by capping your frame rate to your monitor, but it adds real input lag. Here is when it helps, when it hurts, and how to turn it off.',
+    excerpt: 'V-Sync eliminates screen tearing by syncing FPS to your monitor, but adds noticeable input lag. Learn when to avoid it and how to disable it right.',
     date: 'Jan 22, 2026',
+    updated: '2026-12-14',
     readTime: '6 min read',
     category: 'Guide',
     image: '/blog/v-sync-explained-guide.webp',
@@ -301,8 +304,9 @@ Common max DPI ceiling on modern flagship sensors: 26,000–36,000 (rarely used 
   {
     slug: 'g-sync-explained-does-it-help-or-hurt-your-aim',
     title: 'G-Sync Explained: Does It Help or Hurt Your Aim?',
-    excerpt: "G-Sync syncs your monitor's refresh rate to your GPU instead of the other way around, cutting tearing without V-Sync's usual input lag penalty. Here's when to use it.",
+    excerpt: "G-Sync matches your monitor's refresh rate to your GPU to stop tearing without V-Sync's heavy input lag penalty. Learn when to enable it for FPS.",
     date: 'Jan 23, 2026',
+    updated: '2026-12-14',
     readTime: '6 min read',
     category: 'Guide',
     image: '/blog/g-sync-explained-guide.webp',
@@ -338,9 +342,10 @@ Common max DPI ceiling on modern flagship sensors: 26,000–36,000 (rarely used 
 
   {
     slug: 'what-is-logitech-g-hub-full-setup-guide',
-    title: 'What Is Logitech G HUB? Full Setup Guide for DPI & Mouse Settings',
-    excerpt: 'Logitech G HUB configures DPI, polling rate, RGB, and button mapping for Logitech gear. Here is how to install it, set it up, and fix its most common problems.',
+    title: 'Logitech G HUB Setup Guide: DPI, Polling & Mouse Fixes',
+    excerpt: 'Logitech G HUB controls DPI, polling rate, RGB, and button mapping on Logitech mice. Learn how to install it, configure settings, and fix bugs.',
     date: 'Jan 23, 2026',
+    updated: '2026-12-14',
     readTime: '5 min read',
     category: 'Guide',
     image: '/blog/what-is-logitech-g-hub-guide.webp',
@@ -382,8 +387,9 @@ Common max DPI ceiling on modern flagship sensors: 26,000–36,000 (rarely used 
   {
     slug: 'what-is-steelseries-gg-complete-software-guide',
     title: 'What Is SteelSeries GG? Complete Software Guide',
-    excerpt: 'SteelSeries GG bundles device settings, audio tools, and clip recording into one app. Here is what Engine, Sonar, and Moments each do, and whether you need it.',
+    excerpt: 'SteelSeries GG combines gear settings, audio mixing, and clip capture in one suite. See what Engine, Sonar, and Moments do and if you need them.',
     date: 'Jan 24, 2026',
+    updated: '2026-12-14',
     readTime: '5 min read',
     category: 'Guide',
     image: '/blog/what-is-steelseries-gg-guide.webp',
@@ -427,8 +433,9 @@ Common max DPI ceiling on modern flagship sensors: 26,000–36,000 (rarely used 
   {
     slug: 'what-is-wootility-keyboard-software-explained',
     title: 'Wootility Guide: Rapid Trigger Setup & Settings (2026)',
-    excerpt: 'Complete Wootility guide: How to setup Wootility for Wooting 60HE & 80HE. Optimal Rapid Trigger settings, actuation points, WebHID browser vs app, and FPS profiles.',
+    excerpt: 'Set up Wootility for Wooting 60HE and 80HE keyboards with optimal Rapid Trigger settings, actuation points, WebHID vs app tips, and FPS profiles.',
     date: 'Jan 24, 2026',
+    updated: '2026-12-14',
     readTime: '5 min read',
     category: 'Guide',
     image: '/blog/what-is-wootility-guide.webp',

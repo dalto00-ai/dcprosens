@@ -3,9 +3,10 @@ import type { BlogPost } from './types';
 export const postsChunk13: BlogPost[] = [
   {
     slug: 'best-fortnite-controller-settings',
-    title: 'Best Fortnite Controller Settings — Sensitivity, Deadzone, Curve',
+    title: 'Best Fortnite Controller Settings: Sens, Deadzone & Curve',
     excerpt: 'Master Fortnite on controller with pro-calibrated Look Sensitivity, Build/Edit Multipliers, Linear vs Exponential curves, and low-drift deadzones.',
     date: 'Jan 31, 2026',
+    updated: '2026-12-14',
     readTime: '8 min read',
     category: 'Guide',
     image: '/blog/best-fortnite-controller-settings-guide.webp',
@@ -74,9 +75,10 @@ export const postsChunk13: BlogPost[] = [
   },
   {
     slug: 'best-warzone-controller-settings',
-    title: 'Best Warzone Controller Settings — Sensitivity, Deadzone, Aim Response Curve',
+    title: 'Best Warzone Controller Settings: Sens, Deadzone & Curve',
     excerpt: 'Optimize your Warzone and MW3/BO6 controller setup. Discover the pro-standard 6-6 sensitivity, Dynamic curve, and tactical deadzone tuning.',
     date: 'Jan 31, 2026',
+    updated: '2026-12-14',
     readTime: '8 min read',
     category: 'Guide',
     image: '/blog/best-warzone-controller-settings-guide.webp',

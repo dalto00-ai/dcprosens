@@ -3,9 +3,10 @@ import type { BlogPost } from './types';
 export const postsChunk10: BlogPost[] = [
   {
     slug: 'why-aim-feels-different-after-converting-sensitivity',
-    title: 'Why Does Your Aim Feel Different After Converting Sensitivity?',
-    excerpt: "You matched your cm/360 exactly and it still feels off. Here are the 7 real reasons a mathematically correct sensitivity conversion can still feel wrong — and how to tell which one is yours.",
+    title: 'Why Aim Feels Different After Converting Sensitivity',
+    excerpt: 'Matched your cm/360 exactly and aim still feels off? Discover the 7 real reasons converted sensitivity feels wrong and how to pinpoint the cause.',
     date: 'August 19, 2026',
+    updated: '2026-12-14',
     readTime: '9 min read',
     category: 'Guide',
     image: '/blog/why-aim-feels-different-after-converting-sensitivity.webp',
@@ -127,8 +128,9 @@ export const postsChunk10: BlogPost[] = [
   {
     slug: 'do-you-have-enough-desk-space-for-low-sensitivity',
     title: 'Do You Have Enough Desk Space for Low Sensitivity?',
-    excerpt: "Pro-level cm/360 needs more physical desk room than most setups have. Here's how to check if your desk is actually the thing limiting your sensitivity, not your skill.",
+    excerpt: 'Pro-level cm/360 takes more desk space than most setups allow. Learn how to check if your mousepad width is limiting your low sensitivity aim.',
     date: 'August 19, 2026',
+    updated: '2026-12-14',
     readTime: '7 min read',
     category: 'Gear',
     image: '/blog/do-you-have-enough-desk-space-for-low-sensitivity.webp',
@@ -179,8 +181,9 @@ export const postsChunk10: BlogPost[] = [
   {
     slug: 'is-your-mouse-actually-the-dpi-it-says',
     title: 'Is Your Mouse Actually the DPI It Says? Test It',
-    excerpt: "Most gaming mice don't track at the exact DPI printed on the box or software. Here's why that gap exists and how to measure your mouse's real DPI in under two minutes.",
+    excerpt: 'Most gaming mice do not track at the exact DPI set in software. Learn why DPI deviation happens and how to measure your true DPI in two minutes.',
     date: 'August 19, 2026',
+    updated: '2026-12-14',
     readTime: '6 min read',
     category: 'Gear',
     image: '/blog/is-your-mouse-actually-the-dpi-it-says.webp',

@@ -458,9 +458,10 @@ export const postsChunk12: BlogPost[] = [
 
   {
     slug: 'rainbow-six-siege-ranks-explained',
-    title: 'Rainbow Six Siege Ranks Explained',
+    title: 'Rainbow Six Siege Ranks Explained: Ranked 3.0 Tiers',
     excerpt: "Ranked 3.0 removed R6 Siege's hidden MMR in June 2026 — Rank Points are now your real, visible rank. Here's the full 40-rank tier list.",
     date: 'Jan 29, 2026',
+    updated: '2026-12-14',
     readTime: '7 min read',
     category: 'Guide',
     image: '/blog/rainbow-six-siege-ranks-explained-guide.webp',
@@ -523,9 +524,10 @@ export const postsChunk12: BlogPost[] = [
 
   {
     slug: 'cs2-ranks-rating-system-explained',
-    title: 'CS2 Ranks & Rating System Explained',
+    title: 'CS2 Ranks & Premier CS Rating System Explained',
     excerpt: "CS2 runs two independent ranking systems: 18-tier Competitive skill groups and a numeric Premier CS Rating. Here's how each one works.",
     date: 'Jan 30, 2026',
+    updated: '2026-12-14',
     readTime: '7 min read',
     category: 'Guide',
     image: '/blog/cs2-ranks-rating-system-explained-guide.webp',

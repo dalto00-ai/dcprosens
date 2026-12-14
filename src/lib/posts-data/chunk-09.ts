@@ -5,9 +5,10 @@ export const postsChunk09: BlogPost[] = [
   {
     slug: 'wooting-80he-vs-wooting-60he-v2',
     title: 'Wooting 80HE vs Wooting 60HE v2: Which Hall Effect to Buy',
-    excerpt: 'Both are Hall Effect, both have Rapid Trigger, both are in our gear database. The real difference between Wooting\'s TKL and 60% boards comes down to layout, not switch tech.',
+    excerpt: 'Both Wooting boards pack Hall Effect switches and Rapid Trigger. See why choosing between the 80HE and 60HE v2 comes down to layout, not switch tech.',
         summary: 'Both are Hall Effect, both have Rapid Trigger, both are in our gear database. The real difference between Wooting\'s TKL and 60% boards comes down to layout, not switch tech.',
     date: 'Jan 14, 2026',
+    updated: '2026-12-14',
     readTime: '8 min read',
     category: 'Gear',
     image: '/blog/wooting-80he-vs-60he-v2-2026.webp',
@@ -255,10 +256,11 @@ export const postsChunk09: BlogPost[] = [
 
   {
     slug: 'hyperx-cloud-ii-vs-cloud-alpha',
-    title: 'HyperX Cloud II vs Cloud Alpha: The Headset CS2 Pros Actually Use',
+    title: 'HyperX Cloud II vs Cloud Alpha: Which CS2 Pros Pick',
     excerpt: 'Two of the most pro-verified headsets in our entire gear database, both from HyperX, both under $80. Here is what actually separates them.',
         summary: 'Two of the most pro-verified headsets in our entire gear database, both from HyperX, both under $80. Here is what actually separates them.',
     date: 'Jan 16, 2026',
+    updated: '2026-12-14',
     readTime: '9 min read',
     category: 'Gear',
     image: '/blog/hyperx-cloud-ii-vs-cloud-alpha-2026.webp',
@@ -321,10 +323,11 @@ export const postsChunk09: BlogPost[] = [
 
   {
     slug: 'wired-vs-wireless-headset-latency',
-    title: 'Wired vs Wireless Gaming Headset: Does Latency Actually Matter?',
+    title: 'Wired vs Wireless Gaming Headsets: Does Latency Matter?',
     excerpt: 'Modern 2.4GHz wireless headsets claim near-zero latency. We break down whether that claim holds up, and when wired still makes sense.',
         summary: 'Modern 2.4GHz wireless headsets claim near-zero latency. We break down whether that claim holds up, and when wired still makes sense.',
     date: 'Jan 16, 2026',
+    updated: '2026-12-14',
     readTime: '8 min read',
     category: 'Guide',
     image: '/blog/wired-vs-wireless-headset-latency-2026.webp',
@@ -378,10 +381,11 @@ export const postsChunk09: BlogPost[] = [
 
   {
     slug: 'arctis-nova-pro-wireless-vs-g-pro-x-2-lightspeed',
-    title: 'Arctis Nova Pro Wireless vs G Pro X 2 Lightspeed: Flagship Showdown',
+    title: 'Arctis Nova Pro Wireless vs G Pro X 2 Lightspeed',
     excerpt: 'The two most expensive headsets in our gear database, going head to head. One has more confirmed pro usage than any headset we track.',
         summary: 'The two most expensive headsets in our gear database, going head to head. One has more confirmed pro usage than any headset we track.',
     date: 'Jan 17, 2026',
+    updated: '2026-12-14',
     readTime: '9 min read',
     category: 'Gear',
     image: '/blog/arctis-nova-pro-vs-g-pro-x-2-2026.webp',
@@ -445,9 +449,10 @@ export const postsChunk09: BlogPost[] = [
   {
     slug: '540hz-vs-360hz-vs-240hz-monitor',
     title: '540Hz vs 360Hz vs 240Hz: Do You Need That Refresh Rate?',
-    excerpt: 'Real monitors from our database at each tier, and the honest answer on where the returns actually diminish.',
+    excerpt: 'Compare real 240Hz, 360Hz, and 540Hz esports monitors from our gear database and see where high refresh rate gains actually start to diminish.',
         summary: 'Real monitors from our database at each tier, and the honest answer on where the returns actually diminish.',
     date: 'Jan 17, 2026',
+    updated: '2026-12-14',
     readTime: '8 min read',
     category: 'Guide',
     image: '/blog/540hz-vs-360hz-vs-240hz-2026.webp',
@@ -704,9 +709,10 @@ export const postsChunk09: BlogPost[] = [
   {
     slug: 'complete-gaming-setup-under-500',
     title: 'Complete Gaming Setup Under $500: Keyboard to Mousepad',
-    excerpt: 'A full competitive-ready peripheral setup — keyboard, headset, monitor, mousepad — built entirely from real, verified products in our gear database, with room to spare.',
+    excerpt: 'Build a full competitive peripheral setup under $500 — keyboard, headset, monitor, and mousepad — using verified gear from our esports database.',
         summary: 'A full competitive-ready peripheral setup — keyboard, headset, monitor, mousepad — built entirely from real, verified products in our gear database, with room to spare.',
     date: 'Jan 19, 2026',
+    updated: '2026-12-14',
     readTime: '9 min read',
     category: 'Guide',
     image: '/blog/complete-gaming-setup-under-500-2026.webp',
