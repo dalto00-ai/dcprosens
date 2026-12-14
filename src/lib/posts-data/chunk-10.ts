@@ -210,31 +210,78 @@ export const postsChunk10: BlogPost[] = [
   },
   {
     slug: 'does-stretched-resolution-change-your-sensitivity',
-    title: 'Does Stretched Resolution Change Your Sensitivity?',
-    excerpt: "Playing at a stretched 4:3 resolution shifts your effective sensitivity even if the in-game slider doesn't move. Here's exactly what changes and how to compensate.",
+    title: 'Does Stretched Resolution Change Mouse Sensitivity?',
+    excerpt: 'Stretched 4:3 leaves your cm/360 untouched while magnifying horizontal motion on screen. Learn the m_yaw 0.022 geometry and whether to adjust.',
     date: 'August 19, 2026',
+    updated: '2026-12-14',
     readTime: '6 min read',
     category: 'Guide',
     image: '/blog/does-stretched-resolution-change-your-sensitivity.webp',
-    summary: "Stretched resolution changes your field of view without changing your sensitivity slider — which means the same mouse movement covers a different amount of the game world than it did at native resolution. Use the stretched resolution simulator to see the FOV shift before you decide whether to compensate.",
-    content: `<h2>Stretching Changes FOV, Not Yaw</h2>
-      <p>Running a game at a stretched resolution — a lower native resolution (like 4:3) forced to fill a widescreen monitor — doesn't change your sensitivity slider or your yaw constant. What it changes is your effective horizontal field of view: objects appear wider and closer to center, and less of the world is visible at the edges. That's a genuinely different visual experience from your sensitivity setting, even though the two get conflated constantly in FPS communities.</p>
+    summary: 'Stretched 4:3 does not alter your physical cm/360 or yaw constant, but scaling a narrower viewport across a 16:9 panel magnifies horizontal motion by 33.3%. Leave m_yaw at 0.022 unless you specifically want slower horizontal turns and asymmetric X/Y tracking.',
+    content: `<h2>Why Stretched 4:3 Alters Screen Speed Without Changing Yaw</h2>
+      <p>Switching a widescreen 16:9 display to a stretched 4:3 resolution such as <code>1280x960</code> or <code>1440x1080</code> never touches your underlying yaw constant or physical <code>cm/360</code>. Your mouse still travels the exact same distance across your desk to spin your character 360 degrees in-game. What actually shifts is the projection geometry between the game world and your glass panel.</p>
+      <p>In Source 2 titles like Counter-Strike 2, dropping from 16:9 to 4:3 crops the horizontal field of view from <code>106.26°</code> down to <code>90.0°</code> while keeping vertical FOV fixed at <code>73.74°</code>. When your GPU or monitor stretches those 4:3 pixels horizontally to fill a 16:9 screen, every horizontal pixel becomes <code>1.333x</code> wider (<code>(16/9) / (4/3) = 4/3</code>) while vertical height remains <code>1.0x</code>. Because the same degree of camera rotation now sweeps across 33.3% more physical screen width, side-to-side flicks look and feel noticeably faster than vertical aim adjustments.</p>
+      <p>Notice one major engine exception: <strong>Valorant</strong> locks its 3D viewport FOV to 103 degrees regardless of resolution. Running 4:3 stretched in Valorant expands HUD elements and crosshairs, yet leaves 3D character models and perceived horizontal turn speed completely unchanged. If you want to preview how aspect ratio cropping alters sightlines across titles, compare them in our <a href="/stretched-resolution/">stretched resolution calculator</a> and <a href="/fov-converter/">FOV converter</a>.</p>
 
-      <h2>Why It Feels Faster Even Though the Math Didn't Change</h2>
-      <p>Because a narrower effective FOV shows less world per degree of camera rotation, the same physical mouse movement produces what feels like a faster, more zoomed-in sweep across the visible scene — even though your actual angular rotation speed (the thing sensitivity conversion controls) hasn't changed at all. This is the same underlying effect that makes FOV mismatches break "correctly converted" sensitivity between two different games, just triggered by a resolution setting inside one game instead of a cross-game switch. See our <a href="/monitor-simulator/">monitor and stretched resolution simulator</a> to see the visual difference directly rather than guessing at it.</p>
+      <h2>Aspect Ratio Stretch Geometry and the m_yaw 0.022 Debate</h2>
+      <p>Every stretched aspect ratio introduces a distinct horizontal stretch multiplier and narrows horizontal FOV by a predictable amount. Some CS2 players attempt to cancel out the faster horizontal look by lowering <code>m_yaw</code> from its default <code>0.022</code> down to <code>0.0165</code> (which equals <code>0.022 × 0.75</code>).</p>
 
-      <h2>Does This Mean You Should Compensate?</h2>
-      <p>That's a personal preference call, not a math requirement. Some competitive players who stretch resolution specifically want the visual effect — bigger, more central hitboxes — and don't compensate sensitivity at all, since their target acquisition muscle memory adapts to the new visual scale over time. Others prefer to keep the visual feel of turning consistent with their native-resolution habits and adjust sensitivity slightly to compensate for the narrower effective FOV. Neither approach is objectively correct; what matters is picking one and sticking with it rather than switching back and forth, which is what actually breaks muscle memory.</p>
+      <div class="scroll-container" style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+        <thead><tr style="border-bottom:1px solid var(--border-color);">
+          <th style="text-align:left; padding:0.5rem;">Aspect Ratio (on 16:9)</th>
+          <th style="text-align:left; padding:0.5rem;">Horizontal Stretch</th>
+          <th style="text-align:left; padding:0.5rem;">CS2 Horiz. FOV</th>
+          <th style="text-align:left; padding:0.5rem;">Visual-Matched m_yaw</th>
+          <th style="text-align:left; padding:0.5rem;">Real cm/360 at m_yaw 0.022</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:0.5rem;"><strong>16:9 Native (1920x1080)</strong></td><td style="padding:0.5rem;">1.000x (Baseline)</td><td style="padding:0.5rem;">106.26°</td><td style="padding:0.5rem;">0.0220</td><td style="padding:0.5rem;">Unchanged (100%)</td></tr>
+          <tr><td style="padding:0.5rem;"><strong>16:10 Stretched (1728x1080)</strong></td><td style="padding:0.5rem;">1.111x (+11.1%)</td><td style="padding:0.5rem;">100.39°</td><td style="padding:0.5rem;">0.0198</td><td style="padding:0.5rem;">Unchanged (100%)</td></tr>
+          <tr><td style="padding:0.5rem;"><strong>4:3 Stretched (1280x960)</strong></td><td style="padding:0.5rem;">1.333x (+33.3%)</td><td style="padding:0.5rem;">90.00°</td><td style="padding:0.5rem;">0.0165</td><td style="padding:0.5rem;">Unchanged (100%)</td></tr>
+          <tr><td style="padding:0.5rem;"><strong>5:4 Stretched (1350x1080)</strong></td><td style="padding:0.5rem;">1.422x (+42.2%)</td><td style="padding:0.5rem;">86.07°</td><td style="padding:0.5rem;">0.0155</td><td style="padding:0.5rem;">Unchanged (100%)</td></tr>
+        </tbody>
+      </table>
+      </div>
 
-      <h2>How This Interacts With Cross-Game Sensitivity Conversion</h2>
-      <p>If you use a converted sensitivity from another game and also play at a stretched resolution, you're stacking two variables that both affect perceived aim speed — the yaw-based conversion, and the FOV shift from stretching. If a converted sensitivity feels off specifically in a title where you stretch resolution but not in others, that's very likely the FOV effect described above, not an error in the conversion itself. Isolate it by briefly testing at native resolution before concluding the sensitivity math is wrong.</p>
+      <p>Although <code>m_yaw 0.0165</code> makes horizontal crosshair travel across your monitor glass feel closer to native 16:9, it introduces a severe mechanical side effect: your vertical <code>m_pitch</code> stays locked at <code>0.022</code>. That creates asymmetric X/Y sensitivity where horizontal turns require 33% more mousepad distance than vertical movements, distorting diagonal spray control and breaking muscle memory whenever you switch back to native-aspect shooters. For that reason, almost all professional CS2 players keep <code>m_yaw 0.022</code> untouched and let their eyes adapt to the stretched visual cadence within a few days.</p>
+
+      <h2>DPI Equivalence Table for Stretched Setups (m_yaw 0.022)</h2>
+      <p>Whether you prefer 400, 800, or 1600 DPI, your physical rotation distance on stretched 4:3 stays identical whenever your effective DPI (eDPI) and <code>m_yaw 0.022</code> remain constant. Use our <a href="/dpi/">DPI calculator</a> or <a href="/">sensitivity converter</a> to match these exact CS2 baselines across hardware:</p>
+
+      <div class="scroll-container" style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+        <thead><tr style="border-bottom:1px solid var(--border-color);">
+          <th style="text-align:left; padding:0.5rem;">Physical cm/360</th>
+          <th style="text-align:left; padding:0.5rem;">eDPI (CS2)</th>
+          <th style="text-align:left; padding:0.5rem;">400 DPI Sens</th>
+          <th style="text-align:left; padding:0.5rem;">800 DPI Sens</th>
+          <th style="text-align:left; padding:0.5rem;">1600 DPI Sens</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:0.5rem;"><strong>34.6 cm/360 (Agile Entry)</strong></td><td style="padding:0.5rem;">1200</td><td style="padding:0.5rem;">3.00</td><td style="padding:0.5rem;">1.50</td><td style="padding:0.5rem;">0.75</td></tr>
+          <tr><td style="padding:0.5rem;"><strong>43.3 cm/360 (Hybrid Rifler)</strong></td><td style="padding:0.5rem;">960</td><td style="padding:0.5rem;">2.40</td><td style="padding:0.5rem;">1.20</td><td style="padding:0.5rem;">0.60</td></tr>
+          <tr><td style="padding:0.5rem;"><strong>51.9 cm/360 (Classic Pro)</strong></td><td style="padding:0.5rem;">800</td><td style="padding:0.5rem;">2.00</td><td style="padding:0.5rem;">1.00</td><td style="padding:0.5rem;">0.50</td></tr>
+          <tr><td style="padding:0.5rem;"><strong>65.0 cm/360 (Low-Sens Anchor)</strong></td><td style="padding:0.5rem;">640</td><td style="padding:0.5rem;">1.60</td><td style="padding:0.5rem;">0.80</td><td style="padding:0.5rem;">0.40</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>Practical Steps Before Tweaking Sensitivity on Stretched Res</h2>
+      <p>Before changing any slider or console variable after switching to 4:3 stretched, walk through this quick verification checklist:</p>
+      <ol>
+        <li><strong>Configure Full-Screen Scaling cleanly:</strong> In NVIDIA Control Panel or AMD Adrenalin, select <em>Full-screen</em> scaling on the GPU (or display) so black bars disappear without adding frame buffering.</li>
+        <li><strong>Keep m_yaw locked at 0.022:</strong> Open the console and confirm <code>m_yaw</code> reads <code>0.022</code> so horizontal and vertical axes stay 1:1.</li>
+        <li><strong>Check scoped ADS zoom separately:</strong> Narrowing hipfire FOV also shifts how AWP or scout scopes feel relative to hipfire; fine-tune <code>zoom_sensitivity_ratio</code> with our <a href="/ads/">ADS sensitivity calculator</a>.</li>
+        <li><strong>Give visual adaptation three sessions:</strong> Play deathmatch or aim drills for 45–60 minutes across a couple of days before lowering your base sensitivity. If you still overshoot micro-corrections, drop your overall sensitivity by 5–10% symmetrically rather than distorting <code>m_yaw</code>.</li>
+      </ol>
 
       <h2>Frequently Asked Questions</h2>
     `,
     faqs: [
-      { q: 'Does stretched resolution actually change my sensitivity number?', a: "No — your sensitivity slider and yaw constant stay exactly the same. What changes is your effective field of view, which makes the same mouse movement feel like it covers more of the screen." },
-      { q: 'Should I lower my sensitivity when I switch to stretched resolution?', a: "Only if you want to compensate for the narrower FOV making things feel faster. It's a personal preference, not something the underlying sensitivity math requires you to correct." },
-      { q: 'Why does my converted sensitivity feel wrong only on games where I use stretched res?', a: "That's very likely the FOV shift from stretching, not a conversion error — test the same converted sensitivity at native resolution to isolate the variable." },
+      { q: 'Should I change m_yaw to 0.0165 when playing 4:3 stretched in CS2?', a: 'Most competitive players should leave m_yaw at 0.022. Setting m_yaw to 0.0165 matches horizontal monitor-space motion visually, but it slows your actual 360-degree turn by 33% while leaving vertical m_pitch at 0.022, which throws off diagonal recoil control and cross-game muscle memory.' },
+      { q: 'Does 4:3 stretched change sensitivity or target width in Valorant?', a: 'No. Valorant locks its 3D field of view to 103 degrees across aspect ratios, so 4:3 stretched only widens the HUD and crosshair without stretching enemy hitboxes or altering how fast your camera feels.' },
+      { q: 'Why does my converted sensitivity feel faster only in games where I stretch resolution?', a: 'You are stacking a valid yaw conversion on top of a narrower horizontal FOV and a 1.333x horizontal pixel stretch. Test the exact same sensitivity at native 16:9 for five minutes to confirm the conversion math is accurate before adjusting anything.' },
     ],
   },
 ];
