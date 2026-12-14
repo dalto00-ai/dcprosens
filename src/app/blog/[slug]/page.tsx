@@ -5,10 +5,11 @@ import type { Metadata } from 'next';
 import SEOImage from '@/components/SEOImage';
 import { resolveBlogImage } from '@/utils/blogImageResolver';
 import { seoTitle, seoDescription } from '@/utils/seoText';
-import { mouseProducts, keyboardProduct } from '@/lib/affiliates';
+import { getContextualGearShelf } from '@/lib/affiliates';
 import '../prose.css';
 import AffiliateDisclosure from '@/components/AffiliateDisclosure';
 import ArticleEbookFunnel from '@/components/ArticleEbookFunnel';
+import QuickLeadCapture from '@/components/QuickLeadCapture';
 
 interface TocEntry {
     id: string;
@@ -143,6 +144,7 @@ export default async function BlogPost({ params }: Props) {
     // reflects a real revision the moment `updated` is set on the post.
     const modifiedDate = post.updated ? new Date(post.updated).toISOString() : publishDate;
     const { toc, html: anchoredContent } = buildTocAndAnchoredContent(post.content);
+    const gearShelf = getContextualGearShelf(post.slug);
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -404,57 +406,60 @@ export default async function BlogPost({ params }: Props) {
                 </div>
             )}
 
-            {/* Programmatic Amazon Affiliate Products Integration */}
-            {(post.slug.includes('mouse') || post.slug.includes('weight') || post.slug.includes('setup')) && (
+            {/* Contextual Amazon Affiliate Gear Integration (Tracking ID: dcprosens-20) */}
+            {gearShelf && (
                 <div style={{
-                    marginTop: '3.5rem',
-                    background: 'rgba(255, 255, 255, 0.01)',
+                    marginTop: '3.25rem',
+                    background: 'rgba(255, 255, 255, 0.015)',
                     border: '1px solid var(--border-color)',
                     borderRadius: 'var(--radius-lg, 12px)',
-                    padding: '2rem',
+                    padding: '1.75rem',
                     boxShadow: '0 4px 20px rgba(0, 0, 0, 0.2)'
                 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <span style={{ fontSize: '1.5rem' }}>🔥</span>
-                        <h3 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                            Pro-Recommended Esports Gear
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.45rem' }}>
+                        <span style={{ fontSize: '1.4rem' }}>{gearShelf.icon}</span>
+                        <h3 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                            {gearShelf.heading}
                         </h3>
                     </div>
-                    <p style={{ margin: '0 0 2rem 0', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.5' }}>
-                        Top-tier ultralight mice recommended for tournament sensor precision and mousepad tracking consistency:
+                    <p style={{ margin: '0 0 1.5rem 0', color: 'var(--text-secondary)', fontSize: '0.93rem', lineHeight: '1.5' }}>
+                        {gearShelf.subheading}
                     </p>
 
                     <div style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                        gap: '1.5rem'
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                        gap: '1.25rem'
                     }}>
-                        {mouseProducts.map((prod) => (
+                        {gearShelf.products.map((prod) => (
                             <div key={prod.id} style={{
-                                background: 'rgba(0,0,0,0.3)',
+                                background: 'rgba(0,0,0,0.32)',
                                 border: '1px solid var(--border-color)',
                                 borderRadius: '8px',
-                                padding: '1.25rem',
+                                padding: '1.2rem',
                                 display: 'flex',
                                 flexDirection: 'column',
                                 justifyContent: 'space-between',
-                                gap: '1rem'
+                                gap: '0.9rem'
                             }}>
                                 <div>
                                     <span style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: 'var(--primary)', fontWeight: 700, letterSpacing: '0.05em' }}>
                                         {prod.badge}
                                     </span>
-                                    <h4 style={{ margin: '0.25rem 0', fontSize: '1.1rem', fontWeight: 700, color: '#fff' }}>
+                                    <h4 style={{ margin: '0.25rem 0 0.4rem 0', fontSize: '1.05rem', fontWeight: 700, color: '#fff' }}>
                                         {prod.title}
                                     </h4>
-                                    <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
+                                    <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: '1.45' }}>
                                         {prod.description}
                                     </p>
                                 </div>
-                                <a 
-                                    href={prod.link} 
-                                    target="_blank" 
+                                <a
+                                    href={prod.link}
+                                    target="_blank"
                                     rel="noopener noreferrer sponsored"
+                                    data-affiliate-id={prod.id}
+                                    data-affiliate-name={prod.title}
+                                    data-affiliate-category={prod.category}
                                     style={{
                                         display: 'block',
                                         textAlign: 'center',
@@ -468,7 +473,7 @@ export default async function BlogPost({ params }: Props) {
                                         transition: 'transform 0.2s'
                                     }}
                                 >
-                                    Check Price on Amazon 🛒
+                                    {gearShelf.ctaLabel}
                                 </a>
                             </div>
                         ))}
@@ -476,71 +481,11 @@ export default async function BlogPost({ params }: Props) {
                 </div>
             )}
 
-            {/* Keyboard Rapid Trigger Affiliate Integration */}
-            {(post.slug.includes('keyboard') || post.slug.includes('keybind')) && (
-                <div style={{
-                    marginTop: '3.5rem',
-                    background: 'rgba(255, 255, 255, 0.01)',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: 'var(--radius-lg, 12px)',
-                    padding: '2rem',
-                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.2)'
-                }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <span style={{ fontSize: '1.5rem' }}>⌨️</span>
-                        <h3 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                            Pro-Recommended Magnetic Keyboard
-                        </h3>
-                    </div>
-                    <p style={{ margin: '0 0 1.5rem 0', color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.5' }}>
-                        For pixel-perfect counter-strafing and instant movement reset, analog magnetic <strong>Rapid Trigger</strong> switches are essential in competitive FPS:
-                    </p>
-
-                    <div style={{
-                        background: 'rgba(0,0,0,0.3)',
-                        border: '1px solid var(--border-color)',
-                        borderRadius: '8px',
-                        padding: '1.5rem',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '1rem'
-                    }}>
-                        <div>
-                            <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--primary)', fontWeight: 700, letterSpacing: '0.05em' }}>
-                                {keyboardProduct.badge}
-                            </span>
-                            <h4 style={{ margin: '0.25rem 0 0.5rem 0', fontSize: '1.2rem', fontWeight: 800, color: '#fff' }}>
-                                {keyboardProduct.title}
-                            </h4>
-                            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
-                                {keyboardProduct.description}
-                            </p>
-                        </div>
-                        <a 
-                            href={keyboardProduct.link} 
-                            target="_blank" 
-                            rel="noopener noreferrer sponsored"
-                            style={{
-                                display: 'inline-block',
-                                alignSelf: 'flex-start',
-                                padding: '0.75rem 2rem',
-                                background: 'var(--primary)',
-                                color: '#000',
-                                fontWeight: 700,
-                                borderRadius: '6px',
-                                textDecoration: 'none',
-                                fontSize: '0.9rem',
-                                transition: 'transform 0.2s'
-                            }}
-                        >
-                            Check Keyboard on Amazon 🛒
-                        </a>
-                    </div>
-                </div>
-            )}
-
             {/* Dynamic Contextual eBook Conversion Funnel */}
             <ArticleEbookFunnel slug={post.slug} category={post.category} />
+
+            {/* Clean Free Cheat-Sheet Lead Capture */}
+            <QuickLeadCapture source="blog_cheat_sheet" game={post.category || 'fps'} />
 
 
             {/* Author Bio Section (E-E-A-T) */}

@@ -932,7 +932,7 @@ export const postsChunk07: BlogPost[] = [
       <h2>Who This Mouse Actually Fits</h2>
       <p>At 126.5mm long with a rounded rear hump, this is a mouse built for <strong>palm and claw grip</strong> players with medium to large hands — it's close enough to the G Pro X Superlight 2's footprint that anyone coming from that shape will adjust instantly. Fingertip grip players with small hands will find the length working against them; look at something under 120mm instead, like the G-Wolves HTS+ 4K or Xtrfy M8 Wireless in our database.</p>
 
-      <p><a href="https://amzn.to/3TYPkGG" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
+      <p><a href="https://www.amazon.com/s?k=Razer+Viper+V2+Pro+Wireless+Gaming+Mouse&tag=dcprosens-20&linkCode=ll2&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
 
       <h2>Pro-Level Testing & Empirical Analysis</h2>
       <p>Before this mouse went into our <a href="/mouse-database/">mouse database</a>, we resolved the purchase link to its final Amazon product page and matched the listing title, weight claim, and sensor spec against the manufacturer's own page — not against a search snippet or an older press release. That check matters here specifically: Razer's naming across the Viper line (Mini, Mini Signature Edition, V2 Pro, V3 Pro, V4 Pro, 8K Hz) is dense enough that a mislabeled search result is easy to miss. The V2 Pro passed on every point — correct weight, correct sensor, correct wireless spec.</p>
@@ -1003,7 +1003,7 @@ export const postsChunk07: BlogPost[] = [
       <h2>Why Wired-Only Is the Point, Not a Downside</h2>
       <p>Unlike every other mouse in this batch, the Viper 8K Hz has no wireless mode at all — and that's deliberate. Sustaining a genuine 8000Hz signal wirelessly is still a battery and interference challenge even in 2026; going wired removes that variable entirely. If you're not running a 360Hz+ monitor, the extra polling is mostly theoretical. If you are, this is one of the more affordable ways to actually use it.</p>
 
-      <p><a href="https://amzn.to/4zlU35p" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
+      <p><a href="https://www.amazon.com/s?k=Razer+Viper+8KHz+Wired+Gaming+Mouse&tag=dcprosens-20&linkCode=ll2&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
 
       <h2>Pro-Level Testing & Empirical Analysis</h2>
       <p>We resolved this mouse's purchase link to its actual Amazon listing and cross-checked the title, weight, and sensor claim against Razer's own product page before adding it to our <a href="/mouse-database/">mouse database</a>. The listing matched cleanly — correct 71g weight, correct Focus+ 20K sensor, correct 8000Hz spec — no generation mismatch, which is common enough with Razer's dense Viper naming that we check it explicitly on every entry.</p>
@@ -1074,7 +1074,7 @@ export const postsChunk07: BlogPost[] = [
       <h2>From Boutique Import to Regular Listing</h2>
       <p>G-Wolves has historically sat in the same category as brands like VAXEE and Ninjutso — small-run "boutique" mice that competitive players sourced through importers or niche storefronts because they weren't sold through mainstream retail. The HTS+ 4K being a standard Amazon listing is itself notable: sub-50g weight with a modern PAW3399 sensor used to mean either paying import markup or waiting on a limited restock.</p>
 
-      <p><a href="https://amzn.to/4gvdBNf" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
+      <p><a href="https://www.amazon.com/s?k=G-Wolves+HTS+Plus+4K+Wireless+Mouse&tag=dcprosens-20&linkCode=ll2&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
 
       <h2>Pro-Level Testing & Empirical Analysis</h2>
       <p>We resolved this mouse's purchase link to its final Amazon page and matched the listing title, weight, and sensor against G-Wolves' own product page before it went into our <a href="/mouse-database/">mouse database</a>. This check specifically caught two other G-Wolves candidates from the same research batch — a mouse listed as "HSK Pro" and another listed as "Skoll SK" — that both actually resolved to different HTS+ variant listings instead of the models requested; both were excluded rather than published under the wrong name. The 4K model's link matched cleanly on every point.</p>
@@ -1146,7 +1146,7 @@ export const postsChunk07: BlogPost[] = [
       <h2>What "PRX Edition" Actually Means</h2>
       <p>PRX is a collaboration colorway of Pulsar's standard X2 v1 Mini — same internal sensor, same switches, same shell dimensions as the base model. What changes is the shell finish and packaging, and the price sits meaningfully above the standard version as a result. If you don't specifically want the collab aesthetic, the base X2 v1 Mini gets you identical performance for less.</p>
 
-      <p><a href="https://amzn.to/4xFd40V" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
+      <p><a href="https://www.amazon.com/s?k=Pulsar+X2+Mini+Wireless+Gaming+Mouse&tag=dcprosens-20&linkCode=ll2&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
 
       <h2>Pro-Level Testing & Empirical Analysis</h2>
       <p>We resolved this mouse's purchase link to its final Amazon listing and matched the product title against Pulsar's official spec page before adding it to our <a href="/mouse-database/">mouse database</a>. This check specifically flagged two other candidates from the same research batch — links submitted as "Xlite V2 Wireless" and "Xlite V3 Wireless" — that actually resolved to different X2 Mini colorway listings instead of the Xlite line requested; both were excluded. The PRX Edition's own link matched cleanly against its actual product page.</p>
@@ -1217,7 +1217,7 @@ export const postsChunk07: BlogPost[] = [
       <h2>What You're Actually Getting for the Price</h2>
       <p>At its current listing price, the M8 Wireless is by a wide margin the cheapest mouse in our database — and it's not cutting the sensor to get there. The PixArt 3395 is the same sensor family used in mice costing three to four times as much on this list. What you're not getting at this price: the battery capacity, build materials, and software ecosystem of a flagship. For raw tracking performance, it's one of the most efficient dollar-for-sensor picks available right now.</p>
 
-      <p><a href="https://amzn.to/45tCClS" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
+      <p><a href="https://www.amazon.com/s?k=Xtrfy+M8+Wireless+Gaming+Mouse&tag=dcprosens-20&linkCode=ll2&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
 
       <h2>Pro-Level Testing & Empirical Analysis</h2>
       <p>We resolved this mouse's purchase link to its final Amazon page and matched the listing title against the sensor and weight claims before it went into our <a href="/mouse-database/">mouse database</a>. Unlike several other candidates from the same research batch, the M8 Wireless link resolved cleanly on the first check — correct product, correct sensor, correct weight — with no generation mismatch to filter out.</p>
@@ -1297,7 +1297,7 @@ export const postsChunk07: BlogPost[] = [
       <h2>The Finalmouse Air58 Connection</h2>
       <p>The M3's shape closely mirrors the Finalmouse Air58 — right down to hitting the same 58g weight target despite being wireless and having no honeycomb cutouts, where the Air58 relies partly on its holes to hit that number. Finalmouse's releases sell through limited drops that routinely disappear in minutes and resell well above retail; the M3 gets a very similar shape and weight class as a standard, always-available listing.</p>
 
-      <p><a href="https://amzn.to/4zgVbY5" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
+      <p><a href="https://www.amazon.com/s?k=Darmoshark+M3+Wireless+Gaming+Mouse&tag=dcprosens-20&linkCode=ll2&language=en_US&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer sponsored">Check current price on Amazon →</a></p>
 
       <h2>Pro-Level Testing & Empirical Analysis</h2>
       <p>We resolved this mouse's purchase link to its final Amazon listing and matched the title, weight, and sensor claim against Darmoshark's product line before adding it to our <a href="/mouse-database/">mouse database</a>. This check matters more than usual with Darmoshark specifically — the brand sells several close variants (M3, M3-S, M3 Micro, M3 Pro) with different dimensions and weights under very similar names, and we confirmed the specific listing behind this link is the standard M3, not one of its siblings.</p>

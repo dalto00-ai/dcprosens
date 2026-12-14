@@ -44,7 +44,7 @@ const FEATURED_DEALS: GearDeal[] = [
         specs: '60g • Hero 2 32k DPI • 4000Hz Polling • Hybrid Optical Switches',
         proUsage: 'Used by TenZ, s1mple, Aspas, Demon1',
         priceEstimate: 'Check Amazon Deal',
-        amazonUrl: 'https://www.amazon.com/s?k=Logitech+G+PRO+X+Superlight+2&tag=dcoutlier-20',
+        amazonUrl: 'https://www.amazon.com/s?k=Logitech+G+PRO+X+Superlight+2&tag=dcprosens-20',
         accentColor: '#00ff9d',
     },
     {
@@ -56,7 +56,7 @@ const FEATURED_DEALS: GearDeal[] = [
         specs: '54g • Focus Pro 35K • True 8000Hz Wireless • Gen-3 Optical',
         proUsage: 'Used by Zellsis, cryocells, Victor',
         priceEstimate: 'Check Amazon Deal',
-        amazonUrl: 'https://www.amazon.com/s?k=Razer+Viper+V3+Pro&tag=dcoutlier-20',
+        amazonUrl: 'https://www.amazon.com/s?k=Razer+Viper+V3+Pro&tag=dcprosens-20',
         accentColor: '#00e5ff',
     },
     {
@@ -68,7 +68,7 @@ const FEATURED_DEALS: GearDeal[] = [
         specs: 'Analog Hall Effect • 0.1mm Rapid Trigger • 0 Debounce Delay',
         proUsage: 'Used by 70%+ of VCT Valorant Champions',
         priceEstimate: 'Check Amazon Deal',
-        amazonUrl: 'https://www.amazon.com/s?k=Wooting+60HE+keyboard&tag=dcoutlier-20',
+        amazonUrl: 'https://www.amazon.com/s?k=Wooting+60HE+keyboard&tag=dcprosens-20',
         accentColor: '#ff0055',
     },
     {
@@ -80,7 +80,7 @@ const FEATURED_DEALS: GearDeal[] = [
         specs: 'HyperMagnetic Switches • OLED Smart Display • Rapid Tap',
         proUsage: 'Used by FaZe Clan, karrigan, rain',
         priceEstimate: 'Check Amazon Deal',
-        amazonUrl: 'https://www.amazon.com/s?k=SteelSeries+Apex+Pro+TKL&tag=dcoutlier-20',
+        amazonUrl: 'https://www.amazon.com/s?k=SteelSeries+Apex+Pro+TKL&tag=dcprosens-20',
         accentColor: '#ff7700',
     },
     {
@@ -92,7 +92,7 @@ const FEATURED_DEALS: GearDeal[] = [
         specs: 'Micro-weave cloth • Perfect stopping power • Zero humidity slowdown',
         proUsage: 'Used by TenZ, Boaster, aspas',
         priceEstimate: 'Check Amazon Deal',
-        amazonUrl: 'https://www.amazon.com/s?k=Artisan+Zero+FX+mousepad&tag=dcoutlier-20',
+        amazonUrl: 'https://www.amazon.com/s?k=Artisan+Zero+FX+mousepad&tag=dcprosens-20',
         accentColor: '#a855f7',
     },
     {
@@ -104,7 +104,7 @@ const FEATURED_DEALS: GearDeal[] = [
         specs: '24.5" 1080p • 240Hz Fast-TN • 0.5ms • Shield & S-Switch',
         proUsage: 'Official tournament monitor of CS2 Majors',
         priceEstimate: 'Check Amazon Deal',
-        amazonUrl: 'https://www.amazon.com/s?k=BenQ+ZOWIE+XL2546K&tag=dcoutlier-20',
+        amazonUrl: 'https://www.amazon.com/s?k=BenQ+ZOWIE+XL2546K&tag=dcprosens-20',
         accentColor: '#ef4444',
     },
 ];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { captureAttribution } from "@/lib/analytics";
+import { captureAttribution, trackEvent } from "@/lib/analytics";
 
 const GA_MEASUREMENT_ID = "G-Y4EJZ062FD";
 const GTM_CONTAINER_ID = "GTM-PLJ3LS29";
@@ -99,8 +99,57 @@ export default function AnalyticsLoader() {
     // Load quickly (1.2s fallback) so short visits and direct landing sessions are recorded
     const timeoutId = setTimeout(loadAnalytics, 1200);
 
+    // Site-wide delegated click tracking for Amazon affiliate links (dcprosens-20)
+    // and internal monetization CTAs (/ebooks/, /pricing/) so GA4 always shows
+    // which exact page and traffic source (Bing, Google, AI, etc.) drove each revenue click.
+    const handleRevenueClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      if (!href) return;
+
+      if (/amazon\.|amzn\.to/i.test(href)) {
+        let affiliateTag = "dcprosens-20";
+        try {
+          const parsed = new URL(href, window.location.origin);
+          affiliateTag = parsed.searchParams.get("tag") || affiliateTag;
+        } catch {
+          // ignore malformed href
+        }
+        const productId = anchor.dataset.affiliateId || "";
+        const productName =
+          anchor.dataset.affiliateName ||
+          (anchor.textContent || "").trim().slice(0, 80) ||
+          "Amazon Product";
+        const productCategory = anchor.dataset.affiliateCategory || "gear";
+        trackEvent("affiliate_click", {
+          affiliate_network: "amazon",
+          affiliate_tag: affiliateTag,
+          product_id: productId,
+          product_name: productName,
+          product_category: productCategory,
+          destination_url: href.slice(0, 200),
+        });
+      } else if (/^\/(ebooks|pricing|vip-overhaul)(\/|$)/i.test(href)) {
+        const promoId = anchor.dataset.promoId || href.replace(/^\/|\/$/g, "").replace(/\//g, "_");
+        const promoName =
+          anchor.dataset.promoName ||
+          (anchor.textContent || "").trim().slice(0, 80) ||
+          href;
+        trackEvent("select_promotion", {
+          promotion_id: promoId,
+          promotion_name: promoName,
+          destination_path: href,
+        });
+      }
+    };
+
+    document.addEventListener("click", handleRevenueClick, { capture: true });
+
     return () => {
       clearTimeout(timeoutId);
+      document.removeEventListener("click", handleRevenueClick, { capture: true });
       window.removeEventListener("scroll", loadAnalytics);
       window.removeEventListener("click", loadAnalytics);
       window.removeEventListener("mousemove", loadAnalytics);

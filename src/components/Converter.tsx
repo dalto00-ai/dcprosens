@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
+import Link from 'next/link';
 import { games } from '@/lib/games';
 import { calculateCmPer360, convertSensitivity } from '@/lib/converter';
+import QuickLeadCapture from '@/components/QuickLeadCapture';
 import styles from './Converter.module.css';
 
 const QUICK_GAMES = [
@@ -442,6 +444,70 @@ export default function Converter({ initialFromGame, initialToGame, initialSens,
                         {showAllEquivalents ? 'Show less' : `View all ${equivalenceList.length} games`}
                     </button>
                 )}
+            </div>
+
+            {/* POST-RESULT CONVERSION & LEAD CAPTURE */}
+            <div style={{
+                marginTop: '1.75rem',
+                padding: '1.25rem 1.4rem',
+                borderRadius: '10px',
+                background: 'rgba(18, 18, 22, 0.85)',
+                border: '1px solid var(--border-color, #27272a)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.85rem'
+            }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                    <div>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#00ff9d' }}>
+                            NEXT STEP — LOCK IN YOUR NEW SENSITIVITY
+                        </span>
+                        <h3 style={{ margin: '0.2rem 0 0.2rem 0', fontSize: '1.08rem', fontWeight: 800, color: '#fff' }}>
+                            Master Your {games.find(g => g.id === toGame)?.name || 'FPS'} Aim &amp; Scope Multipliers
+                        </h3>
+                        <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary, #a1a1aa)' }}>
+                            Your converted sens is <strong style={{ color: '#00ff9d' }}>{resultSens}</strong> ({fromCm360} cm/360°). Grab our pro aim playbooks or unlock the Complete Esports Bundle.
+                        </p>
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+                        <Link
+                            href="/ebooks/"
+                            data-promo-id={`converter_ebooks_${toGame}`}
+                            data-promo-name={`Converter Post-Result eBooks (${toGame})`}
+                            style={{
+                                padding: '0.62rem 1.15rem',
+                                borderRadius: '7px',
+                                background: '#00ff9d',
+                                color: '#050507',
+                                fontWeight: 800,
+                                fontSize: '0.86rem',
+                                textDecoration: 'none',
+                                whiteSpace: 'nowrap'
+                            }}
+                        >
+                            Explore Pro Aim Guides →
+                        </Link>
+                        <Link
+                            href="/pricing/"
+                            data-promo-id={`converter_pro_pass_${toGame}`}
+                            data-promo-name={`Converter Post-Result Pro Pass (${toGame})`}
+                            style={{
+                                padding: '0.62rem 1.1rem',
+                                borderRadius: '7px',
+                                background: 'rgba(255,255,255,0.06)',
+                                border: '1px solid rgba(255,255,255,0.18)',
+                                color: '#fff',
+                                fontWeight: 700,
+                                fontSize: '0.86rem',
+                                textDecoration: 'none',
+                                whiteSpace: 'nowrap'
+                            }}
+                        >
+                            View Pro Pass
+                        </Link>
+                    </div>
+                </div>
+                <QuickLeadCapture compact source="converter_post_result" game={toGame} />
             </div>
         </div>
     );

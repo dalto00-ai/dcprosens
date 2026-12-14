@@ -34,7 +34,7 @@ const AMAZON_DEALS: Deal[] = [
     oldPrice: "$159.00",
     newPrice: "$139.00",
     discount: "-12%",
-    amazonLink: "https://www.amazon.com/dp/B09NBWL8J5?tag=dcoutlier-20&linkCode=ll1&language=en_US&ref_=as_li_ss_tl",
+    amazonLink: "https://www.amazon.com/dp/B09NBWL8J5?tag=dcprosens-20&linkCode=ll1&language=en_US&ref_=as_li_ss_tl",
   },
   {
     id: "mouse-2",
@@ -43,7 +43,7 @@ const AMAZON_DEALS: Deal[] = [
     oldPrice: "$149.99",
     newPrice: "$119.99",
     discount: "-20%",
-    amazonLink: "https://www.amazon.com/s?k=Razer+DeathAdder+V3+Pro+Wireless+%28Black%29&crid=3DQOSSMWJEAGM&sprefix=razer+deathadder+v3+pro+wireless+black+%2Caps%2C259&linkCode=ll2&tag=dcoutlier-20&linkId=6a04f97b9033f881e70900725fa4e61b&language=en_US&ref_=as_li_ss_tl",
+    amazonLink: "https://www.amazon.com/s?k=Razer+DeathAdder+V3+Pro+Wireless+%28Black%29&crid=3DQOSSMWJEAGM&sprefix=razer+deathadder+v3+pro+wireless+black+%2Caps%2C259&linkCode=ll2&tag=dcprosens-20&linkId=6a04f97b9033f881e70900725fa4e61b&language=en_US&ref_=as_li_ss_tl",
   },
   {
     id: "mousepad-1",
@@ -52,7 +52,7 @@ const AMAZON_DEALS: Deal[] = [
     oldPrice: "$65.00",
     newPrice: "$55.00",
     discount: "-15%",
-    amazonLink: "https://www.amazon.com/s?k=Artisan+Hayate+Otsu+FX+Soft+%28XL%29&crid=1V29ZYRW8B42W&sprefix=artisan+hayate+otsu+fx+soft+xl+%2Caps%2C283&linkCode=ll2&tag=dcoutlier-20&linkId=5bc32080d13a6165e5550f3c9786a8ec&language=en_US&ref_=as_li_ss_tl",
+    amazonLink: "https://www.amazon.com/s?k=Artisan+Hayate+Otsu+FX+Soft+%28XL%29&crid=1V29ZYRW8B42W&sprefix=artisan+hayate+otsu+fx+soft+xl+%2Caps%2C283&linkCode=ll2&tag=dcprosens-20&linkId=5bc32080d13a6165e5550f3c9786a8ec&language=en_US&ref_=as_li_ss_tl",
   },
   {
     id: "keyboard-1",
@@ -61,7 +61,7 @@ const AMAZON_DEALS: Deal[] = [
     oldPrice: "$199.99",
     newPrice: "$179.99",
     discount: "-10%",
-    amazonLink: "https://www.amazon.com/s?k=Wooting+60HE%2B+%28Hall+Effect%29&crid=15R1U294Q27PF&sprefix=wooting+60he%2B+hall+effect+%2Caps%2C292&linkCode=ll2&tag=dcoutlier-20&linkId=628a90123a31c2316b53c00f8f656579&language=en_US&ref_=as_li_ss_tl",
+    amazonLink: "https://www.amazon.com/s?k=Wooting+60HE%2B+%28Hall+Effect%29&crid=15R1U294Q27PF&sprefix=wooting+60he%2B+hall+effect+%2Caps%2C292&linkCode=ll2&tag=dcprosens-20&linkId=628a90123a31c2316b53c00f8f656579&language=en_US&ref_=as_li_ss_tl",
   },
   {
     id: "mouse-3",
@@ -70,7 +70,7 @@ const AMAZON_DEALS: Deal[] = [
     oldPrice: "$189.00",
     newPrice: "$179.00",
     discount: "-5%",
-    amazonLink: "https://www.amazon.com/s?k=Finalmouse+UltralightX+Cheetah&crid=EIOQ001K8OY3&sprefix=finalmouse+ultralight+x+cheetah%2Caps%2C277&linkCode=ll2&tag=dcoutlier-20&linkId=fd63fc5293172ab391d4a79f3c19fdae&language=en_US&ref_=as_li_ss_tl",
+    amazonLink: "https://www.amazon.com/s?k=Finalmouse+UltralightX+Cheetah&crid=EIOQ001K8OY3&sprefix=finalmouse+ultralight+x+cheetah%2Caps%2C277&linkCode=ll2&tag=dcprosens-20&linkId=fd63fc5293172ab391d4a79f3c19fdae&language=en_US&ref_=as_li_ss_tl",
   },
   {
     id: "accessories-1",
@@ -79,7 +79,7 @@ const AMAZON_DEALS: Deal[] = [
     oldPrice: "$29.99",
     newPrice: "$24.99",
     discount: "-16%",
-    amazonLink: "https://www.amazon.com/s?k=Superglide+Glass+Skates+%28GPX2%29&crid=2ALGR31EHLFYW&sprefix=superglide+glass+skates+gpx2+%2Caps%2C267&linkCode=ll2&tag=dcoutlier-20&linkId=6e5e8f91ef366cd4fbae28366782bd54&language=en_US&ref_=as_li_ss_tl",
+    amazonLink: "https://www.amazon.com/s?k=Superglide+Glass+Skates+%28GPX2%29&crid=2ALGR31EHLFYW&sprefix=superglide+glass+skates+gpx2+%2Caps%2C267&linkCode=ll2&tag=dcprosens-20&linkId=6e5e8f91ef366cd4fbae28366782bd54&language=en_US&ref_=as_li_ss_tl",
   },
   {
     id: "mousepad-2",
@@ -88,7 +88,7 @@ const AMAZON_DEALS: Deal[] = [
     oldPrice: "$54.99",
     newPrice: "$49.99",
     discount: "-9%",
-    amazonLink: "https://www.amazon.com/s?k=Lethal+Gaming+Gear+Saturn+Pro+%28XL%29&crid=35ABEB9GC7N2K&sprefix=lethal+gaming+gear+saturn+pro+xl+%2Caps%2C303&linkCode=ll2&tag=dcoutlier-20&linkId=83d8a627d57c9950d4002de331dca9eb&language=en_US&ref_=as_li_ss_tl",
+    amazonLink: "https://www.amazon.com/s?k=Lethal+Gaming+Gear+Saturn+Pro+%28XL%29&crid=35ABEB9GC7N2K&sprefix=lethal+gaming+gear+saturn+pro+xl+%2Caps%2C303&linkCode=ll2&tag=dcprosens-20&linkId=83d8a627d57c9950d4002de331dca9eb&language=en_US&ref_=as_li_ss_tl",
   },
   {
     id: "monitor-1",
@@ -97,7 +97,7 @@ const AMAZON_DEALS: Deal[] = [
     oldPrice: "$499.00",
     newPrice: "$429.00",
     discount: "-14%",
-    amazonLink: "https://www.amazon.com/s?k=ZOWIE+XL2546K+24.5%5C&crid=XBRA3Q6475TH&sprefix=zowie+xl2546k+24.5+%2Caps%2C342&linkCode=ll2&tag=dcoutlier-20&linkId=b6f4bd4ede43cde82da31c46471f671d&language=en_US&ref_=as_li_ss_tl",
+    amazonLink: "https://www.amazon.com/s?k=ZOWIE+XL2546K+24.5%5C&crid=XBRA3Q6475TH&sprefix=zowie+xl2546k+24.5+%2Caps%2C342&linkCode=ll2&tag=dcprosens-20&linkId=b6f4bd4ede43cde82da31c46471f671d&language=en_US&ref_=as_li_ss_tl",
   }
 ];
 

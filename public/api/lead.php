@@ -42,6 +42,9 @@ if (!$input) {
 $name = isset($input['name']) ? trim((string)$input['name']) : '';
 $email = isset($input['email']) ? trim((string)$input['email']) : '';
 $game = isset($input['game']) ? trim((string)$input['game']) : 'valorant';
+$allowedSources = ['ebook_checklist', 'blog_cheat_sheet', 'converter_post_result'];
+$rawSource = isset($input['source']) ? trim((string)$input['source']) : 'ebook_checklist';
+$leadSource = in_array($rawSource, $allowedSources, true) ? $rawSource : 'ebook_checklist';
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(400);
@@ -60,7 +63,7 @@ if ($firebaseClientEmail && $firebasePrivateKeyB64) {
             'name' => mb_substr($name, 0, 80),
             'email' => $email,
             'game' => mb_substr($game, 0, 40),
-            'source' => 'ebook_checklist',
+            'source' => $leadSource,
             'trafficChannel' => $attribution['traffic_channel'],
             'landingPage' => $attribution['landing_page'],
             'utmSource' => $attribution['utm_source'],
@@ -79,7 +82,7 @@ notify_owner_event(
         'Nome' => $name !== '' ? $name : '(não informado)',
         'E-mail' => $email,
         'Jogo Principal' => $game,
-        'Formulário' => 'Ebook Checklist (/ebook/)',
+        'Formulário' => $leadSource,
     ],
     $attribution
 );
