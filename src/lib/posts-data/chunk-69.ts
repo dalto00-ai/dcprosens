@@ -264,7 +264,7 @@ export const postsChunk69: BlogPost[] = [
 <ul>
 <li><strong>The Bottleneck Is the CPU, Not the GPU:</strong> While the PS5 Pro received a massive GPU upgrade and Sony's AI-driven PSSR upscaling, its <strong>Zen 2 CPU architecture is nearly identical to the base 2020 PS5</strong> (with only a modest ~10% high-frequency clock bump).</li>
 <li><strong>Simulation Load Scales With Frame Rate:</strong> Doubling frame rate from 30 FPS to 60 FPS halves the CPU frame budget from <strong>33.3 milliseconds to 16.6 milliseconds</strong>. In a game simulating dense Vice City traffic, persistent police recognition, dynamic weather, wildlife ecosystems, and hundreds of independent NPC routines simultaneously, cutting CPU time in half without stripping out crowds is physically impossible on Zen 2 silicon.</li>
-<li>**What PS5 Pro <em>Does</em> Give You:** Higher native internal resolution, cleaner image reconstruction via PSSR, denser ray-traced lighting stability, and rock-solid frame pacing at 30 FPS.</li>
+<li><strong>What PS5 Pro <em>Does</em> Give You:</strong> Higher native internal resolution, cleaner image reconstruction via PSSR, denser ray-traced lighting stability, and rock-solid frame pacing at 30 FPS.</li>
 </ul>
 <h2>Understanding the CPU vs. GPU Wall in Leonida</h2>
 <p>Most gamers assume that if a console has a stronger graphics card, it should automatically run games at a higher frame rate. That holds true in corridor shooters or linear action games where the GPU is doing 90% of the heavy lifting drawing pixels and shaders.</p>
@@ -510,8 +510,8 @@ export const postsChunk69: BlogPost[] = [
 <h2>Why Scoring 99 in 2026 Is Statistically Harder Than 1998</h2>
 <p>Before nostalgia debates take over every corner of social media, it helps to look at the math behind Metacritic's aggregator—because hitting 99 today is a completely different mathematical feat than it was in the Nintendo 64 era:</p>
 <ul>
-<li>**1998 (<em>Ocarina of Time</em>):<strong> Averaged across </strong>22 critic reviews**, mostly from a tight-knit group of print magazines and early web outlets.</li>
-<li>**2026 (<em>Grand Theft Auto VI</em>):<strong> Aggregated across </strong>over 100+ global digital publications** spanning North America, Europe, Latin America, and Asia—each with different scoring scales, stricter technical scrutiny, and zero hesitation about handing out an 8/10 for contrarian clicks.</li>
+<li><strong>1998 (<em>Ocarina of Time</em>):</strong> Averaged across <strong>22 critic reviews</strong>, mostly from a tight-knit group of print magazines and early web outlets.</li>
+<li><strong>2026 (<em>Grand Theft Auto VI</em>):</strong> Aggregated across <strong>over 100+ global digital publications</strong> spanning North America, Europe, Latin America, and Asia—each with different scoring scales, stricter technical scrutiny, and zero hesitation about handing out an 8/10 for contrarian clicks.</li>
 </ul>
 <p>When you have 100+ weighted reviews feeding into an average, even a handful of 85s or 90s drags a game down to 96 or 97 almost instantly. Holding a <strong>99</strong> under modern review volume requires near-universal 10/10 consensus across the entire planet.</p>
 <h2>All-Time Highest-Rated Games on Metacritic</h2>

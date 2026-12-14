@@ -12,6 +12,7 @@ import PartnerBanner from "@/components/PartnerBanner";
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const isEmbed = pathname?.startsWith("/embed");
+    const isBlog = pathname?.startsWith("/blog");
 
     if (isEmbed) {
         return <>{children}</>;
@@ -26,14 +27,12 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
                 Skip to content
             </a>
             <Navbar />
-            <PartnerBanner slot="leaderboard" />
+            {!isBlog && <PartnerBanner slot="leaderboard" />}
             <main className="main-content" id="main-content" tabIndex={-1}>
                 {children}
             </main>
-            <PartnerBanner slot="bottomRail" />
+            {!isBlog && <PartnerBanner slot="bottomRail" />}
             <Footer />
-            <PartnerBanner slot="sideRailLeft" />
-            <PartnerBanner slot="sideRailRight" />
             <BottomNav />
         </div>
     );

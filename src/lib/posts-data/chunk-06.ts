@@ -13,11 +13,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'Why is the Valorant number so much smaller?', a: 'Because Valorant rotates the camera about twelve and a half times further per mouse count. The slider values are on completely different scales, which is why comparing them directly is meaningless and comparing cm/360 is not.' },
         { q: 'Do build and edit sensitivity convert to Valorant?', a: 'No. Those are Fortnite-specific multipliers with no equivalent in Valorant, which has no building. Convert your hipfire value and leave the Fortnite-only settings alone.' },
     ],
-    title: 'Fortnite to Valorant Sensitivity Conversion',
-    excerpt: 'Moving from The Island to Future Earth? Learn why 3rd person conversion is tricky and how to match your aim perfectly.',
-        summary: 'Moving from The Island to Future Earth? Learn why 3rd person conversion is tricky and how to match your aim perfectly.',
+    title: 'Fortnite to Valorant Sensitivity Converter & FOV Guide',
+    excerpt: 'Convert Fortnite third-person sensitivity to Valorant with exact yaw math, 0% monitor distance FOV scaling, ADS multipliers, and transition drills.',
+    summary: 'Convert Fortnite third-person sensitivity to Valorant with exact yaw math, 0% monitor distance FOV scaling, ADS multipliers, and transition drills.',
     date: 'February 08, 2026',
-    readTime: '12 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Guide',
     image: '/blog/fortnite-to-valorant-sensitivity-2026.webp',
     content: `<h2>The Third-Person Paradox</h2>
@@ -44,44 +45,48 @@ export const postsChunk06: BlogPost[] = [
       <p>Don't forget your scope! Valorant's Operator requires a 0.847 multiplier to match 1:1 monitor distance with hipfire. 
       In Fortnite, this varies by weapon. We recommend setting Valorant ADS to <strong>0.847</strong> if you want consistent tracking speed.</p>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>Exact Yaw Math vs. Practical Tactical Scaling</h2>
+      <p>Fortnite's modern percentage slider uses an internal yaw of <code>0.005555°</code> per mouse count, while Valorant's Unreal Engine camera rotates at <code>0.07°</code> per count. Dividing those constants gives the exact <strong>cm/360 parity multiplier of 0.07936</strong> (the older 0.253 figure comes from legacy pre-Chapter 2 config scales). Even when you preserve physical turn distance down to the millimeter, however, most Fortnite transplants discover their building-ready hipfire (often 20–30 cm/360) feels hyperactive during 40-meter Vandal duels where pixel-wide headshots decide rounds.</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Fortnite X/Y % (800 DPI)</th>
+            <th style="text-align:left; padding: 0.65rem;">Physical cm/360</th>
+            <th style="text-align:left; padding: 0.65rem;">Exact Valorant Match</th>
+            <th style="text-align:left; padding: 0.65rem;">Tactical Comfort Band (-15%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">4.5%</td><td style="padding:0.65rem;">45.7 cm</td><td style="padding:0.65rem;">0.357</td><td style="padding:0.65rem;">0.305 – 0.357</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">6.0%</td><td style="padding:0.65rem;">34.3 cm</td><td style="padding:0.65rem;">0.476</td><td style="padding:0.65rem;">0.405 – 0.440</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">8.0%</td><td style="padding:0.65rem;">25.7 cm</td><td style="padding:0.65rem;">0.635</td><td style="padding:0.65rem;">0.500 – 0.540</td></tr>
+          <tr><td style="padding:0.65rem;">10.0%</td><td style="padding:0.65rem;">20.6 cm</td><td style="padding:0.65rem;">0.794</td><td style="padding:0.65rem;">0.580 – 0.650</td></tr>
+        </tbody>
+      </table>
+      <p>Notice that Fortnite's Build and Edit multipliers (commonly 1.5× to 2.2×) exist strictly for 360-degree box-fighting and have no counterpart in Valorant. Always convert exclusively from your base hipfire X/Y percentage, never from your boosted build speed.</p>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Transitioning From Shoulder Parallax to Eye-Level Crosshair Discipline</h2>
+      <p>In Fortnite, the camera sits behind your character's right shoulder, allowing you to gather angle information before exposing your hitbox. Valorant removes that safety net: your camera is centered at eye level, meaning pre-aiming head height and minimizing raw flick distance matter far more than rapid spin speed. Follow this four-step transition drill before queueing competitive:</p>
+      <ol>
+        <li><strong>Start at exact cm/360, then test 10–15% slower:</strong> Load The Range on Medium Bots from 20 meters. If your crosshair consistently bounces past bot heads on micro-adjustments, step down by 0.03–0.05 until single-tap stops land cleanly.</li>
+        <li><strong>Separate hipfire from ADS and Operator zoom:</strong> Valorant's Phantom and Vandal apply a subtle 1.25× zoom in ADS, while the Operator jumps to 2.5× and 5.0×. Setting Scope Sensitivity Multiplier between <code>0.847</code> (0% focal speed match) and <code>1.0</code> keeps long-angle flicks predictable.</li>
+        <li><strong>Keep your existing DPI untouched:</strong> Whether you run 800 or 1600 DPI in Fortnite, hold that hardware DPI constant and scale only the Valorant slider so your desktop and micro-tracking feel stay intact.</li>
+        <li><strong>Enable Raw Input Buffer in Valorant:</strong> Under Settings → General → Mouse, turn Raw Input Buffer ON—especially if you play on a 2000Hz–8000Hz wireless mouse—so high-frequency packets never stutter during spray transfers.</li>
+      </ol>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
-
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>Fortnite to Valorant Conversion FAQ</h2>
+      <div class="faq-item">
+        <h3>Why does my converted Fortnite sensitivity still feel twitchy in Valorant?</h3>
+        <p>Most Fortnite players run 20–32 cm/360 to edit walls and track close-range shotgun jumps. At Valorant's 30–50 meter sightlines, that same physical travel magnifies tiny wrist tremors across a much smaller head hitbox, which is why dropping 10–15% after converting often stabilizes burst accuracy.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I convert my Fortnite Targeting or Scope percentage to Valorant ADS?</h3>
+        <p>Only approximately, because Fortnite's Targeting percentage scales differently per weapon class and dynamic camera zoom. It is cleaner to establish your Valorant hipfire first, then lock Valorant ADS/Scope multipliers to 0.847 or 1.0 for uniform focal tracking.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I run different X and Y sensitivities in Valorant like some Fortnite players do?</h3>
+        <p>Valorant intentionally exposes a single unified sensitivity slider (1:1 horizontal and vertical pitch) so vertical recoil control and elevated angle clears stay mathematically uniform. Leave external mouse-driver Y-axis scaling off and train with Valorant's native 1:1 ratio.</p>
+      </div>`
   },
   {
     slug: 'deadlock-valve-sensitivity-converter',
@@ -90,11 +95,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'Why does Deadlock feel different despite the same yaw?', a: 'Because it is a third-person game. The camera sits behind and above your character rather than at eye level, so the same rotation produces a different visual result and targets move across your screen differently. The number is right; the perspective is not the one your hands learned it in.' },
         { q: 'Should I use a faster sensitivity in Deadlock?', a: 'Many players do, because the third-person camera and MOBA-style lane movement reward faster repositioning than a tactical shooter. If you split your time between Deadlock and CS2, keeping them identical is worth more than optimising each separately.' },
     ],
-    title: 'Deadlock Sensitivity Explained: Source 2 Yaw and Third-Person Aim',
-    excerpt: 'Valve\'s new hero shooter "Deadlock" is here. Learn how to convert your aim from CS2 and Overwatch 2 to dominate in 2026.',
-        summary: 'Valve\'s new hero shooter "Deadlock" is here. Learn how to convert your aim from CS2 and Overwatch 2 to dominate in 2026.',
+    title: 'Deadlock Sensitivity Converter: Source 2 Yaw & Aim Guide',
+    excerpt: 'Convert CS2, Valorant, and Overwatch 2 aim to Deadlock using Source 2 yaw math, third-person camera tips, zoom ratios, and hero cm/360 targets.',
+    summary: 'Convert CS2, Valorant, and Overwatch 2 aim to Deadlock using Source 2 yaw math, third-person camera tips, zoom ratios, and hero cm/360 targets.',
     date: 'January 25, 2026',
-    readTime: '8 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Guide',
     image: '/blog/deadlock-valve-sensitivity.webp',
     content: `<h2>Valve's New Challenger</h2>
@@ -113,44 +119,56 @@ export const postsChunk06: BlogPost[] = [
       <h3>Tracking vs. Clicking</h3>
       <p>Deadlock is tracking-heavy. A slightly higher cm/360 (25-35cm) is recommended compared to the tactical precision of CS (45-55cm).</p>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>Cross-Game Conversion Reference for Source 2</h2>
+      <p>Because Deadlock inherits Source 2's <code>m_yaw 0.022</code> input pipeline, any game built on Source or Respawn's modified Source engine transfers 1:1 at the same hardware DPI. Players migrating from Unreal or Blizzard engines simply multiply by the exact yaw ratio:</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Origin Game</th>
+            <th style="text-align:left; padding: 0.65rem;">Multiplier to Deadlock</th>
+            <th style="text-align:left; padding: 0.65rem;">Example @ 800 DPI</th>
+            <th style="text-align:left; padding: 0.65rem;">Resulting cm/360</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">CS2 / Apex Legends</td><td style="padding:0.65rem;">× 1.0000</td><td style="padding:0.65rem;">1.20 → 1.20</td><td style="padding:0.65rem;">43.3 cm</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Valorant</td><td style="padding:0.65rem;">× 3.1818</td><td style="padding:0.65rem;">0.40 → 1.273</td><td style="padding:0.65rem;">40.8 cm</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Overwatch 2</td><td style="padding:0.65rem;">× 0.3000</td><td style="padding:0.65rem;">5.00 → 1.500</td><td style="padding:0.65rem;">34.6 cm</td></tr>
+          <tr><td style="padding:0.65rem;">Fortnite (%)</td><td style="padding:0.65rem;">× 0.2525</td><td style="padding:0.65rem;">6.0% → 1.515</td><td style="padding:0.65rem;">34.3 cm</td></tr>
+        </tbody>
+      </table>
+      <p>Even with identical angular rotation, Deadlock's camera floats above and slightly right of your hero's shoulder, and pulls back further during dash-jumps, zipline dismounts, and heavy melee swings. Close-range targets cross a wider arc of your screen than in CS2, so a strict 55 cm/360 rifler setup can feel pinned down when a Pocket or Yamato teleports behind you in lane.</p>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Hero Archetype Ranges, Soul Orbs &amp; Zoom Sensitivity Ratio</h2>
+      <p>Deadlock demands three distinct motor skills inside a single laning phase: sustained mid-range tracking, snappy vertical flicks to confirm or deny floating soul orbs, and rapid 180-degree turns when escaping ganks. Tuning your configuration around your hero pool pays immediate dividends:</p>
+      <ul>
+        <li><strong>Continuous Trackers (Haze, Wraith, Ivy, Vyper):</strong> 28–36 cm/360 balances sustained headshot tracking during dash-strafe duels with effortless 180° escape turns.</li>
+        <li><strong>Long-Range Marksmen (Vindicta, Grey Talon):</strong> 36–46 cm/360 stabilizes distant airborne shots while keeping soul-deny flicks sharp.</li>
+        <li><strong>Close-Range Brawlers (Abrams, Shiv, Lash):</strong> 24–32 cm/360 helps track enemies diving overhead, snapping Lash ground-slams, and parrying melee flanks.</li>
+      </ul>
+      <p>Inside Deadlock's mouse settings, pay close attention to <strong>Zoom Sensitivity Ratio</strong>. Leaving it at <code>1.0</code> keeps right-click ADS feeling snappy for rapid close-to-mid tracking, whereas setting <code>0.82</code> (mirroring CS2's 0.8189 focal-length ratio) slows down Vindicta's scope and high-magnification right-clicks to match screen-center visual speed. Always test your soul-orb confirmation cadence against bots in Sandbox Mode for ten minutes before locking a final value.</p>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
+      <h2>Sandbox Calibration Routine &amp; Source 2 Console Checks</h2>
+      <p>Because Deadlock combines horizontal lane strafing with steep vertical engagements on rooftops, zip-lines, and air-dashes, testing purely on eye-level targets hides sensitivity flaws. Run this quick five-minute Sandbox verification before queueing a live match:</p>
+      <ol>
+        <li><strong>Confirm raw input and clean Source 2 sensitivity:</strong> Open the developer console (<code>F7</code> by default) and verify your exact <code>sensitivity</code> decimal rather than relying on the rounded UI slider, keeping <code>m_yaw</code> at its native <code>0.022</code>.</li>
+        <li><strong>Run alternating high-low soul-orb snaps:</strong> Spawn lane troopers in Sandbox Mode and practice killing a trooper, immediately flicking upward to pop the rising soul orb, and snapping back to a strafing hero dummy without overshooting.</li>
+        <li><strong>Stress-test dash-jump 180-degree turns:</strong> Execute a forward dash-jump and whip your camera 180 degrees mid-air to land a shot behind you; if you run out of desk space or lose crosshair smoothness on landing, lower your cm/360 by 10% until aerial turns feel effortless.</li>
+      </ol>
 
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>Deadlock Sensitivity &amp; Aim FAQ</h2>
+      <div class="faq-item">
+        <h3>Should I increase my CS2 sensitivity specifically for Deadlock?</h3>
+        <p>Only if your CS2 sensitivity sits slower than 45 cm/360 and you run out of mousepad during dash-jumps or vertical fights. Players already around 30–40 cm/360 gain more consistency by keeping CS2 and Deadlock strictly 1:1.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does Deadlock support per-hero sensitivity profiles?</h3>
+        <p>Deadlock allows hero-specific keybinds and camera overrides, though maintaining one unified hipfire sensitivity across your roster prevents hand recalibration penalties when flexing from Haze to Vindicta between matches.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do my close-range shots miss to the left in Deadlock?</h3>
+        <p>Deadlock's right-shoulder third-person camera introduces slight close-quarters parallax—projectiles originate from your hero's weapon model toward the crosshair ray. When fighting within five meters, track the target's center mass rather than grazing their left edge.</p>
+      </div>`
   },
   {
     slug: 'gta-vi-aim-settings-pc',
@@ -159,11 +177,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'Will DCPROSENS support GTA VI conversion?', a: 'Yes, once there is a real, checkable yaw value to convert with — an engine confirmation or a reproducible measurement. Games are not added to the converter on estimates, because a guessed constant builds muscle memory on a number nobody can stand behind.' },
         { q: 'Should I use aim assist in GTA VI on PC?', a: 'For mouse, no. Aim assist is designed to compensate for a controller stick\'s lower precision, and applied to a mouse it fights the input you are already making. Turn it off before spending any time tuning sensitivity.' },
     ],
-    title: 'GTA VI PC Aim Settings Guide',
-    excerpt: 'GTA 6 comes to PC later this year. Here is how to prepare your mouse settings for Vice City\'s open world combat.',
-        summary: 'GTA 6 comes to PC later this year. Here is how to prepare your mouse settings for Vice City\'s open world combat.',
+    title: 'GTA VI PC Aim Settings: Raw Input, FOV & Mouse Guide',
+    excerpt: 'Prepare your PC mouse setup for GTA VI with RAGE engine raw input fixes, free-aim configuration, third-person vs FPP FOV scaling, and ruler cm/360 tests.',
+    summary: 'Prepare your PC mouse setup for GTA VI with RAGE engine raw input fixes, free-aim configuration, third-person vs FPP FOV scaling, and ruler cm/360 tests.',
     date: 'January 24, 2026',
-    readTime: '6 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'News',
     image: '/blog/gta-vi-aim-settings.webp',
     content: `<h2>Vice City Awaits</h2>
@@ -174,44 +193,51 @@ export const postsChunk06: BlogPost[] = [
       <p>Leaks suggest GTA VI will support Raw Input by default, bypassing the terrible Windows acceleration that plagued GTA V. 
       We recommend sticking to a consistent eDPI of around 800-1200 for third-person control.</p>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>How Rockstar's RAGE Engine Handles Mouse Input</h2>
+      <p>To configure GTA VI accurately on PC launch day, you need to understand the input quirks inherited from earlier RAGE engine builds in GTA V and Red Dead Redemption 2. Historically, Rockstar exposed three separate mouse backends—<strong>Windows</strong>, <strong>DirectInput</strong>, and <strong>Raw Input</strong>—and only Raw Input bypassed OS cursor acceleration and frame-coupled camera smoothing cleanly. Even then, older RAGE titles exhibited negative acceleration or erratic camera jumps when paired with 4000Hz–8000Hz polling mice or uneven GPU frame pacing.</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">RAGE Input Backend</th>
+            <th style="text-align:left; padding: 0.65rem;">OS Acceleration Risk</th>
+            <th style="text-align:left; padding: 0.65rem;">High-Polling Stability</th>
+            <th style="text-align:left; padding: 0.65rem;">PC Aim Recommendation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Raw Input</td><td style="padding:0.65rem;">None (reads HID directly)</td><td style="padding:0.65rem;">Best (verify above 1000Hz)</td><td style="padding:0.65rem;">Always select first</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">DirectInput</td><td style="padding:0.65rem;">Low, but buffered</td><td style="padding:0.65rem;">Prone to sluggish lag</td><td style="padding:0.65rem;">Fallback only if Raw bugs</td></tr>
+          <tr><td style="padding:0.65rem;">Windows Mouse</td><td style="padding:0.65rem;">High (cursor-clamped)</td><td style="padding:0.65rem;">Poor; edge-clipping risk</td><td style="padding:0.65rem;">Never use for gunplay</td></tr>
+        </tbody>
+      </table>
+      <p>Rockstar's third-person camera also historically applied asymmetric pitch damping—making vertical look slightly slower than horizontal look—and smoothed camera pivots when entering or exiting cover. Checking whether GTA VI separates horizontal/vertical look scaling and toggling off camera auto-centering will make a bigger difference to snappy target acquisition than any single slider tick.</p>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Day-One GTA VI PC Calibration Protocol</h2>
+      <p>Because Rockstar has not published a verified PC yaw constant ahead of the PC release, no honest sensitivity converter can invent an exact slider number beforehand. Instead, use this reproducible five-minute calibration sequence on launch day to lock in your exact physical turn distance:</p>
+      <ol>
+        <li><strong>Lock Targeting Mode to Free Aim:</strong> Enter single-player or Settings → Controls before joining online lobbies and switch Targeting Mode from Assisted Aim to <em>Free Aim</em>. This keeps mouse input 100% manual and places you in Free Aim online sessions without controller auto-lock opponents.</li>
+        <li><strong>Set Windows Pointer Speed to 6/11 (10/20):</strong> Uncheck Enhance Pointer Precision in Windows so menus, weapon wheels, and fallback cursor layers stay linear.</li>
+        <li><strong>Measure Your Exact cm/360 With a Ruler:</strong> Stand in an open street facing a distinct streetlight or doorframe, align your mouse edge against a millimeter ruler, and sweep horizontally until your character completes one full 360-degree rotation. Nudge the On-Foot Look slider until that distance matches your target band—typically <strong>28–38 cm/360</strong> for agile open-world combat.</li>
+        <li><strong>Separate Look, Aim (ADS), and Vehicle Turret Sliders:</strong> Match On-Foot Aiming slightly slower than free-look (roughly 0.75×–0.85× visual speed) for clean headshots from cover, and disable <em>Vehicle Camera Auto-Center</em> so drive-by aiming never fights your hand.</li>
+        <li><strong>Cap Frame Rate and Enable Low-Latency Sync:</strong> Dense Vice City traffic and ray-traced reflections can swing GPU frame times wildly. Pairing NVIDIA Reflex (or AMD Anti-Lag) with a steady FPS cap just below your 95th-percentile frame rate keeps RAGE camera rotation smooth during shootouts.</li>
+      </ol>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
+      <h2>First-Person vs. Third-Person FOV Parity</h2>
+      <p>Rockstar titles routinely ship with narrow default Fields of View—especially in First-Person Mode, where the default slider often sits near 55°–65° vertical. Maxing out the First-Person On-Foot FOV slider widens peripheral awareness in indoor firefights and reduces the zoomed-in sluggishness that makes first-person aiming feel disconnected from third-person combat. Once the PC build ships and its exact yaw constant is measured reproducibly, DCPROSENS will add direct one-click conversion from CS2, Valorant, and Apex Legends.</p>
 
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>GTA VI PC Mouse Settings FAQ</h2>
+      <div class="faq-item">
+        <h3>Why did GTA V and RDR2 feel sluggish at 4000Hz or 8000Hz polling?</h3>
+        <p>Older RAGE input loops processed HID messages on the main render thread, causing dropped counts or micro-stutters when flooded with 4,000–8,000 packets per second. If GTA VI feels choppy during fast sweeps on PC, test 1000Hz first before assuming a GPU bottleneck.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should my GTA VI third-person and first-person sensitivities be identical?</h3>
+        <p>Start with the same measured cm/360 for both perspectives, then verify in close-quarters alleys. Because third-person cameras sit behind your character with wider situational sightlines, many players keep third-person roughly 10% faster while running their tactical FPS cm/360 in first-person.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I stop drive-by shooting from feeling floaty on mouse?</h3>
+        <p>Turn off Vehicle Camera Auto-Center, raise the Vehicle Camera Height to High for better horizon visibility, and match your Vehicle Aim sensitivity closer to your On-Foot ADS speed so transitioning out of a car into a firefight feels seamless.</p>
+      </div>`
   },
   {
     slug: '8khz-wireless-mouse-worth-it',
@@ -220,11 +246,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'Does 8K polling drain wireless battery?', a: 'Severely. Expect well under half the runtime of the same mouse at 1000 Hz, often much less. For a wireless mouse used daily, that trade is rarely worth an improvement below the perception threshold.' },
         { q: 'Can my monitor even show the difference?', a: 'Only indirectly. Polling affects when the game samples your input, not when the screen updates, so higher polling can make motion feel smoother between frames even at a fixed refresh rate. The effect is real and small, and it shrinks as refresh rate rises.' },
     ],
-    title: 'Is 8000Hz Polling Rate Worth It in 2026?',
-    excerpt: 'With the release of the Logitech G Pro X Superlight 3 and Razer Viper V4, 8KHz is standard. But can you feel it?',
-        summary: 'With the release of the Logitech G Pro X Superlight 3 and Razer Viper V4, 8KHz is standard. But can you feel it?',
+    title: 'Is an 8000Hz Wireless Mouse Worth It? Latency & CPU Test',
+    excerpt: 'See the real latency math, DPI saturation thresholds, CPU 1% low impact, and battery trade-offs of 8000Hz vs 2000Hz and 1000Hz wireless gaming mice.',
+    summary: 'See the real latency math, DPI saturation thresholds, CPU 1% low impact, and battery trade-offs of 8000Hz vs 2000Hz and 1000Hz wireless gaming mice.',
     date: 'January 22, 2026',
-    readTime: '10 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Gear',
     image: '/blog/8khz-wireless-mouse.webp',
     content: `<h2>The New Standard</h2>
@@ -234,44 +261,52 @@ export const postsChunk06: BlogPost[] = [
       <h3>Battery Life Concerns?</h3>
       <p>New efficiency chips mean 8KHz mice now last 60+ hours. There is literally no downside besides CPU usage, which is negligible on modern Ryzen 9000 / Intel Ultra chips.</p>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>Polling Interval Math, Motion Smoothness &amp; DPI Saturation</h2>
+      <p>To judge whether 8000Hz actually improves your aim rather than just your spec sheet, look at the raw timing numbers. Moving from 1000Hz to 8000Hz cuts the worst-case USB reporting interval from <code>1.00ms</code> to <code>0.125ms</code>—an average latency reduction of just <strong>0.4375 milliseconds</strong>. Nobody perceives 0.44ms of click delay directly; what players on 360Hz–540Hz OLED panels notice instead is reduced <em>beat-frequency jitter</em> between asynchronous USB mouse reports and display refresh frames.</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Polling Rate</th>
+            <th style="text-align:left; padding: 0.65rem;">Report Interval</th>
+            <th style="text-align:left; padding: 0.65rem;">Avg Wait Delay</th>
+            <th style="text-align:left; padding: 0.65rem;">DPI to Saturate @ 5 IPS</th>
+            <th style="text-align:left; padding: 0.65rem;">Typical Wireless Runtime</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">1000 Hz</td><td style="padding:0.65rem;">1.000 ms</td><td style="padding:0.65rem;">0.500 ms</td><td style="padding:0.65rem;">200+ DPI</td><td style="padding:0.65rem;">70 – 95 hours</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">2000 Hz</td><td style="padding:0.65rem;">0.500 ms</td><td style="padding:0.65rem;">0.250 ms</td><td style="padding:0.65rem;">400+ DPI</td><td style="padding:0.65rem;">45 – 65 hours</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">4000 Hz</td><td style="padding:0.65rem;">0.250 ms</td><td style="padding:0.65rem;">0.125 ms</td><td style="padding:0.65rem;">800+ DPI</td><td style="padding:0.65rem;">22 – 38 hours</td></tr>
+          <tr><td style="padding:0.65rem;">8000 Hz</td><td style="padding:0.65rem;">0.125 ms</td><td style="padding:0.65rem;">0.0625 ms</td><td style="padding:0.65rem;">1600 – 3200 DPI</td><td style="padding:0.65rem;">12 – 24 hours</td></tr>
+        </tbody>
+      </table>
+      <p>The fourth column exposes the most overlooked bottleneck in high-polling setups: <strong>DPI saturation</strong>. A mouse can only transmit a new displacement packet when your sensor records at least one count. At <code>400 DPI</code>, saturating 8000Hz requires moving your hand at <code>20 inches per second</code>—far faster than smooth mid-range tracking. Stepping up to <code>1600</code> or <code>3200 DPI</code> (and scaling your in-game sensitivity down proportionally so cm/360 stays unchanged) feeds continuous displacement counts into every high-frequency poll.</p>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Real-World Trade-Offs: CPU 1% Lows, Engine Quirks &amp; The 2K/4K Sweet Spot</h2>
+      <p>Despite marketing claims, 8000Hz wireless is not free on every PC or game engine. Processing 8,000 USB HID interrupts per second triggers constant kernel-mode context switches on CPU core 0. On flagship X3D or recent desktop processors, the hit may be only 2–5% of peak FPS; on mid-range CPUs, laptops, or older Unreal Engine 4 titles, 8KHz can chop <strong>1% low frame rates by 15–30%</strong> during rapid mouse swipes, turning a theoretical 0.44ms input gain into visible 8ms frame stutters.</p>
+      <p>Battery draw tells a similar diminishing-returns story: stepping from 1000Hz to <strong>2000Hz</strong> eliminates half of all polling latency while preserving strong multi-day wireless endurance, and <strong>4000Hz</strong> captures 75% of the possible reduction. Unless you own a 360Hz+ monitor, run 1600+ DPI, and do not mind charging every two or three sessions, 2000Hz or 4000Hz is the smarter daily competitive profile.</p>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
+      <h2>How to Benchmark 8000Hz Stability on Your Rig</h2>
+      <ol>
+        <li><strong>Plug the 8K dongle into a rear CPU-lane USB port:</strong> Avoid front-panel case headers, monitor hubs, or shared USB docks, which add bus arbitration jitter and drop effective polling rate.</li>
+        <li><strong>Enable Raw Input Buffer in Valorant and modern engines:</strong> Without Valorant's Raw Input Buffer, Windows message-queue overhead causes severe FPS drops the instant you swipe at 4KHz or 8KHz.</li>
+        <li><strong>Test 1% lows while swirling the mouse:</strong> Launch CapFrameX or your in-game frame-time graph in an offline server and trace fast figure-eights for 30 seconds at 1000Hz, 2000Hz, 4000Hz, and 8000Hz. If 1% lows dip noticeably at 8KHz, step down one tier immediately.</li>
+        <li><strong>Verify real saturation in a polling checker:</strong> Confirm your sensor consistently hits 7500–8000Hz at normal tracking velocity; if it hovers near 2500Hz, raise hardware DPI to 1600 or 3200 and adjust in-game sensitivity to keep cm/360 locked.</li>
+      </ol>
 
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>8000Hz Wireless Mouse FAQ</h2>
+      <div class="faq-item">
+        <h3>Why does Valorant lag or drop frames when I turn on 8000Hz?</h3>
+        <p>Valorant requires <em>Raw Input Buffer</em> (Settings → General → Mouse) to process 4000Hz and 8000Hz input threads cleanly. Leaving it off forces Windows to push thousands of legacy input messages per second through the main game loop, causing immediate stutters during flicks.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can a 144Hz or 240Hz monitor benefit from 8000Hz polling?</h3>
+        <p>Only marginally. Polling rate reduces variance between hand motion and when the engine samples your next frame, so 2000Hz still smooths frame-to-frame micro-jitter on 240Hz displays, but jumping from 2000Hz to 8000Hz is virtually imperceptible below 360Hz.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does lowering from 8000Hz to 2000Hz change my sensitivity or cm/360?</h3>
+        <p>No. Polling rate controls reporting frequency (time), not sensor resolution (counts per inch). Your cm/360 and eDPI stay 100% identical across 1000Hz, 2000Hz, 4000Hz, and 8000Hz.</p>
+      </div>`
   },
   {
     slug: 'glass-mousepad-vs-cloth-2026',
@@ -280,11 +315,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'Do glass pads wear out mouse skates faster?', a: 'Standard PTFE skates wear noticeably quicker on glass. Most glass pad owners move to glass or ceramic skates, which last far longer on that surface and preserve the intended glide instead of gradually changing it as the PTFE flattens.' },
         { q: 'Does a glass pad change my sensitivity?', a: 'Not the number. But the drastically lower friction means the same sensitivity feels much faster, and overshooting for the first week is normal. Do not lower your sensitivity to compensate — give your hand the week and it recalibrates.' },
     ],
-    title: 'Glass Pads vs. Cloth: The Speed Meta Shift',
-    excerpt: 'Why pros are abandoning traditional cloth pads for SkyPAD and Superglide glass surfaces.',
-        summary: 'Why pros are abandoning traditional cloth pads for SkyPAD and Superglide glass surfaces.',
+    title: 'Glass Mousepad vs. Cloth: Friction, Stopping Power & Skates',
+    excerpt: 'Compare glass mousepad vs cloth static and dynamic friction, humidity resistance, PTFE vs UHMWPE skate wear, arm sleeves, and stopping-power tips.',
+    summary: 'Compare glass mousepad vs cloth static and dynamic friction, humidity resistance, PTFE vs UHMWPE skate wear, arm sleeves, and stopping-power tips.',
     date: 'January 21, 2026',
-    readTime: '7 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Gear',
     image: '/blog/glass-vs-cloth-mousepad.webp',
     content: `<h2>Friction is the Enemy</h2>
@@ -295,44 +331,55 @@ export const postsChunk06: BlogPost[] = [
       <p>It sounds impossible, but arm sleeves and "Control" glass textures have made stopping power possible. 
       If you haven't switched to glass in 2026, you are playing with brakes on.</p>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>Static vs. Dynamic Friction: The Real Physics of Glass and Cloth</h2>
+      <p>Every mousepad shapes your aim through three distinct mechanical forces: <strong>static friction</strong> (the initial tug required to break a stationary mouse free for a 2-pixel micro-correction), <strong>dynamic friction</strong> (the sustained drag felt while tracking a strafing target), and <strong>base plushness</strong> (how far you can push your skates into a soft foam backing to brake at the end of a flick). Tempered aluminosilicate glass strips away nearly all static breakaway force and offers zero vertical compression, creating a razor-flat friction curve where tiny adjustments start effortlessly—but every micro-tremor in your hand shows up on screen.</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Surface Type</th>
+            <th style="text-align:left; padding: 0.65rem;">Static Friction</th>
+            <th style="text-align:left; padding: 0.65rem;">Dynamic Glide</th>
+            <th style="text-align:left; padding: 0.65rem;">Humidity Impact</th>
+            <th style="text-align:left; padding: 0.65rem;">Skate Wear &amp; Noise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Speed Glass (SP-004 / Superglide)</td><td style="padding:0.65rem;">Ultra-low</td><td style="padding:0.65rem;">Fast, effortless</td><td style="padding:0.65rem;">None (skin sticks if bare)</td><td style="padding:0.65rem;">High PTFE wear; audible</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Micro-Etched Control Glass</td><td style="padding:0.65rem;">Very low</td><td style="padding:0.65rem;">Balanced, textured</td><td style="padding:0.65rem;">None</td><td style="padding:0.65rem;">Moderate-high; louder</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Hybrid Cloth (Hien / Cordura)</td><td style="padding:0.65rem;">Low-medium</td><td style="padding:0.65rem;">Fast with light tug</td><td style="padding:0.65rem;">Very low</td><td style="padding:0.65rem;">Low wear; mild hiss</td></tr>
+          <tr><td style="padding:0.65rem;">Control Cloth (Zero / G-SR)</td><td style="padding:0.65rem;">Medium-high</td><td style="padding:0.65rem;">Controlled, plush stop</td><td style="padding:0.65rem;">Moderate to high</td><td style="padding:0.65rem;">Minimal wear; silent</td></tr>
+        </tbody>
+      </table>
+      <p>Cloth pads shine in tactical shooters precisely because their woven fibers and 3–4mm Poron or rubber bases create forgiving deceleration: pressing down slightly with your fingertips adds instant braking force when stopping a long flick on a head hitbox. Over six to twelve months, however, skin oils, dead cells, and high summer humidity build a "muddy slow spot" in the center of cloth pads—an inconsistency glass never suffers.</p>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Mouse Skates, Arm Sleeves &amp; Micro-Etched Control Glass</h2>
+      <p>Pairing the wrong feet or playing bare-armed is the top reason players abandon glass pads within a week. Follow three hardware rules to keep glide smooth and quiet:</p>
+      <ul>
+        <li><strong>Use hardened PTFE or UHMWPE dots—never glass skates on a glass pad:</strong> Pure virgin PTFE feels buttery on day one but abrades flat rapidly on textured glass. Hardened PTFE (such as Obsidian Pro) or UHMWPE dot skates resist wear for months, damp scraping noise, and add subtle dynamic feedback. Glass-on-glass contact grinds both surfaces and creates unpredictable stalling.</li>
+        <li><strong>Wear a low-friction synthetic arm sleeve:</strong> While glass itself ignores ambient humidity, warm skin moisture suction-locks your forearm to bare glass mid-swipe. A lightweight polyester/spandex sleeve covering wrist to elbow eliminates stick-slip drag completely.</li>
+        <li><strong>Choose micro-etched glass for tactical hybrids:</strong> Newer micro-etched glass surfaces introduce microscopic surface roughness that increases kinetic feedback during sustained drags without bringing back cloth's sticky static breakaway wall.</li>
+      </ul>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
+      <h2>14-Day Transition Protocol Without Wrecking Stopping Power</h2>
+      <ol>
+        <li><strong>Do not slash your cm/360 on day one:</strong> Overshooting during your first few matches comes from missing cloth braking resistance, not an incorrect sensitivity. Keep your existing cm/360 locked for two full weeks so your wrist learns active tension stopping.</li>
+        <li><strong>Wipe dust before every single queue:</strong> A single microscopic grit particle on a glass pad scratches beneath skates like sandpaper and feels like sensor stutter. Keep a dry microfiber cloth beside your monitor for five-second sweeps.</li>
+        <li><strong>Train decelerated stops, not raw speed:</strong> Spend ten minutes daily on pokeball target-switching and smooth horizontal tracking drills, relaxing your grip immediately after each micro-stop to prevent jitter on low-friction surfaces.</li>
+      </ol>
 
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>Glass Mousepad Friction &amp; Maintenance FAQ</h2>
+      <div class="faq-item">
+        <h3>Can you play Valorant or CS2 competitively on a glass mousepad?</h3>
+        <p>Yes, provided you have disciplined tension control and prefer lower sensitivities (40–55 cm/360) where low static friction makes micro-adjustments effortless. Players who rely heavily on pressing their mouse into a plush pad for flick braking generally stay more consistent on balanced or control cloth.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How often do mouse skates need replacing on a glass mousepad?</h3>
+        <p>Standard white PTFE skates often flatten and lose edge rounding within 4–8 weeks of daily FPS play on glass. Switching to four or six hardened UHMWPE dot skates typically stretches replacement intervals to 3–6 months and costs pennies per set.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does glass wear out or lose its coating over time?</h3>
+        <p>Uncoated chemically etched aluminosilicate glass retains the exact same glide profile for years with basic glass-cleaner or water-and-microfiber wipes. Only spray-coated glass pads risk developing uneven patches after heavy friction wear.</p>
+      </div>`
   },
   {
     slug: 'snap-tap-rapid-trigger-keyboards',
@@ -341,11 +388,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'Is Snap Tap banned?', a: 'It has been banned in several competitive contexts, including by Valve for Counter-Strike, on the basis that it automates an input a human physically cannot make. Rapid trigger, which only shortens the release travel, is generally still allowed. Check your specific tournament rules — this line has moved before.' },
         { q: 'Is rapid trigger the same as Snap Tap?', a: 'No, and the distinction is what decides legality. Rapid trigger changes when a single key registers release based on travel; Snap Tap changes what the keyboard reports when two keys are pressed together. One shortens your input, the other replaces it.' },
     ],
-    title: 'Snap Tap & Rapid Trigger Explained',
-    excerpt: 'Wooting started it. Razer perfected it. Now everyone has it. How SOCD and Rapid Trigger changed strafing forever.',
-        summary: 'Wooting started it. Razer perfected it. Now everyone has it. How SOCD and Rapid Trigger changed strafing forever.',
+    title: 'Snap Tap vs. Rapid Trigger: Hall Effect Guide & Ban Rules',
+    excerpt: 'Learn how Hall Effect Rapid Trigger and SOCD Snap Tap work, where CS2 and tournament rules ban SOCD, and optimal millimeter actuation settings.',
+    summary: 'Learn how Hall Effect Rapid Trigger and SOCD Snap Tap work, where CS2 and tournament rules ban SOCD, and optimal millimeter actuation settings.',
     date: 'January 20, 2026',
-    readTime: '9 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Gear',
     image: '/blog/snap-tap-rapid-trigger.webp',
     content: `<h2>Perfect Counter-Strafing</h2>
@@ -357,51 +405,60 @@ export const postsChunk06: BlogPost[] = [
       <p>Valve kicked users. Riot embraced it. Now it's a hardware standard. 
       If your keyboard doesn't have Hall Effect switches in 2026, you are at a movement disadvantage.</p>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>Hall Effect Physics: Rapid Trigger vs. SOCD / Snap Tap</h2>
+      <p>Players constantly lump <strong>Rapid Trigger</strong> and <strong>Snap Tap (SOCD)</strong> into one buzzword, yet they solve completely different mechanical bottlenecks and carry completely different competitive legality. A conventional mechanical switch relies on a physical metal contact leaf with fixed hysteresis: it might actuate at <code>2.0mm</code> downward travel, then force you to lift back past <code>1.5mm</code> before releasing. Magnetic Hall Effect and inductive analog switches measure continuous stem height down to <code>0.1mm</code> increments, unlocking two separate firmware behaviors:</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Keyboard Tech</th>
+            <th style="text-align:left; padding: 0.65rem;">How Key Release Works</th>
+            <th style="text-align:left; padding: 0.65rem;">A + D Overlap Behavior</th>
+            <th style="text-align:left; padding: 0.65rem;">CS2 / FACEIT Legality</th>
+            <th style="text-align:left; padding: 0.65rem;">Valorant Legality</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Standard Mechanical</td><td style="padding:0.65rem;">Fixed reset point (~1.5mm)</td><td style="padding:0.65rem;">Both sent; neutral stop</td><td style="padding:0.65rem;">Legal</td><td style="padding:0.65rem;">Legal</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Hall Effect + Rapid Trigger</td><td style="padding:0.65rem;">Dynamic reset after 0.1–0.2mm lift</td><td style="padding:0.65rem;">Both sent until you release</td><td style="padding:0.65rem;">100% Legal</td><td style="padding:0.65rem;">100% Legal</td></tr>
+          <tr><td style="padding:0.65rem;">SOCD / Snap Tap / Snappy Tappy</td><td style="padding:0.65rem;">Software/firmware override</td><td style="padding:0.65rem;">Last-key-pressed cancels older key</td><td style="padding:0.65rem;">Banned (auto-kick)</td><td style="padding:0.65rem;">Permitted in ranked</td></tr>
+        </tbody>
+      </table>
+      <p>Notice the core line tournament organizers draw: <strong>Rapid Trigger only reports your real finger motion faster</strong> by eliminating dead upward travel before a key deactivates. <strong>SOCD (Simultaneous Opposing Cardinal Directions)</strong> actively intercepts two keys you are physically holding together and fabricates an instant release of the earlier key—automating zero-overlap counter-strafing.</p>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Competitive Rulebooks: Why CS2 Kicks SOCD While Rapid Trigger Stays Safe</h2>
+      <p>Valve's input-automation update explicitly prohibited both console null-binds and hardware SOCD features (Razer Snap Tap, Wooting Snappy Tappy / Rappy Snappy SOCD mode, SteelSeries Rapid Tap) on official Counter-Strike 2 servers, with ESL, BLAST, and FACEIT enforcing identical bans. Detection flags statistically impossible zero-tick A/D overlap patterns and kicks players mid-match—so disable SOCD globally before launching CS2.</p>
+      <p>Valorant takes a more permissive stance largely because its movement physics already have higher ground deceleration: simply releasing <code>A</code> with Rapid Trigger at <code>0.15mm</code> stops your agent nearly as fast as tapping <code>D</code>, making SOCD far less decisive than in CS2's ice-like momentum model. Even in Valorant, most high-Elo players gain their real jiggle-peek crispness from Rapid Trigger rather than SOCD.</p>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
+      <h2>Optimal Actuation &amp; Rapid Trigger Settings by Key Group</h2>
+      <p>Setting every key on a Hall Effect board to <code>0.1mm</code> is a classic beginner trap that causes accidental stray steps, mis-timed jumps, and wasted ultimates whenever your fingertips rest naturally on keycaps. Split your keyboard into three calibrated zones:</p>
+      <ol>
+        <li><strong>Movement Cluster (W, A, S, D):</strong> Set initial actuation to <code>0.3mm–0.5mm</code> with Rapid Trigger release sensitivity at <code>0.15mm–0.25mm</code> and press sensitivity at <code>0.20mm</code>. This delivers instant stop responsiveness without phantom micro-steps when breathing or gripping your desk.</li>
+        <li><strong>Precision &amp; Utility Keys (Q, E, C, X, R, F, 1–4):</strong> Raise actuation to <code>1.2mm–1.6mm</code> and turn Rapid Trigger <strong>OFF</strong> so resting fingers never accidentally trigger a flashbang, reload, or ultimate mid-clutch.</li>
+        <li><strong>Thumb &amp; Pinky Modifiers (Space, Shift, Ctrl):</strong> Use <code>1.4mm–1.8mm</code> actuation with Rapid Trigger OFF; thumbs carry heavier resting weight and constantly cause unintended bunny-hops below 0.8mm.</li>
+        <li><strong>Enable Continuous Rapid Trigger &amp; High Scan Rate:</strong> Turn on Continuous Rapid Trigger on WASD (resets cleanly until key reaches top dead-zone) and enable 4000Hz–8000Hz keyboard scanning / Tachyon mode to trim switch debounce delay below 1ms.</li>
+      </ol>
 
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>Snap Tap &amp; Rapid Trigger Keyboard FAQ</h2>
+      <div class="faq-item">
+        <h3>Can using Rapid Trigger alone get me kicked or VAC-banned in CS2?</h3>
+        <p>No. Valve's input-automation detection targets SOCD / Last-Input-Priority overrides and multi-action macros that rewrite overlapping key states. Standard adjustable actuation and Rapid Trigger remain fully legal across CS2 matchmaking, FACEIT, and LAN events.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do my WASD keys accidentally actuate on a new Hall Effect keyboard?</h3>
+        <p>Default competitive presets often ship at 0.1mm actuation, which is thinner than a sheet of paper and trips under normal finger resting weight. Raising WASD actuation to 0.4mm while keeping Rapid Trigger release at 0.15mm preserves stop speed while eliminating stray inputs.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does Rapid Trigger help outside tactical shooters like Apex Legends or Overwatch 2?</h3>
+        <p>Yes—rapid A/D dodge-strafing in Overwatch 2 (Tracer, Cassidy, Kiriko) and tight tap-strafing or super-glide timing in Apex Legends feel noticeably snappier with Rapid Trigger because directional changes register the instant your finger lifts instead of waiting for a fixed mechanical reset point.</p>
+      </div>`
   },
   {
     slug: 'valorant-to-cs2-sensitivity',
-    title: 'How to Convert Valorant Sensitivity to CS2',
-    excerpt: 'The exact formula and step-by-step process to carry your Valorant muscle memory into CS2, plus why the raw numbers never look alike.',
+    title: 'Valorant to CS2 Sensitivity Converter: Exact 3.1818 Formula',
+    excerpt: 'Convert Valorant sensitivity to CS2 using the exact 3.1818 yaw multiplier, preserve your cm/360 muscle memory, and compare pro benchmarks.',
     date: 'January 14, 2026',
-    readTime: '9 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Guide',
     image: '/blog/valorant-to-cs2.webp',
     summary: 'Valorant and CS2 use completely different internal yaw constants (0.07 vs 0.022), so the same raw sensitivity number produces wildly different in-game turn speed. Multiply your Valorant sensitivity by 3.1818 to get the CS2 value that preserves your exact physical cm/360 — or just run both through the converter above to skip the math entirely.',
@@ -472,10 +529,11 @@ export const postsChunk06: BlogPost[] = [
   },
   {
     slug: 'what-is-edpi-gaming-guide',
-    title: 'What is eDPI? The Complete Guide',
-    excerpt: "eDPI is the one number that actually tells you how fast your aim is — not DPI alone, not sensitivity alone. Here's how to calculate it and what range to aim for.",
+    title: 'What Is eDPI? Formula, Pro Ranges & Why cm/360 Beats It',
+    excerpt: 'Learn the eDPI formula (DPI × sensitivity), compare Valorant and CS2 pro eDPI ranges, and see why cm/360 is required for cross-game aim conversion.',
     date: 'January 13, 2026',
-    readTime: '8 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Guide',
     image: '/blog/what-is-edpi.webp',
     summary: 'eDPI (Effective DPI) is simply your mouse DPI multiplied by your in-game sensitivity — a single number that lets you compare raw cursor speed between two setups, even at different DPI. It is useful for quick comparisons but is not perfectly interchangeable between games, since each game engine scales sensitivity differently. For cross-game comparisons, cm/360 is more precise.',
@@ -573,11 +631,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'How do I know when a sensitivity is right?', a: 'You stop noticing it. If you consistently overshoot flicks and correct back, it is too fast; if you run out of pad or undershoot, too slow. The correct sensitivity is the one where neither happens often enough for you to think about it.' },
         { q: 'How often should I change my sensitivity?', a: 'As rarely as possible, and never on a day you played badly. Every change resets the calibration your hands have built, and the freshness that follows a change is routinely mistaken for improvement. Change in 10% steps, and give each step at least a week.' },
     ],
-    title: 'How to Find Your Perfect Mouse Sensitivity',
-    excerpt: 'Struggling to hit shots? Try the PSA method to find your aimbot settings.',
-        summary: 'Struggling to hit shots? Try the PSA method to find your aimbot settings.',
+    title: 'How to Find Your Perfect Mouse Sensitivity: PSA Method',
+    excerpt: 'Find your ideal FPS mouse sensitivity using the 7-step PSA bracketing method, grip-style cm/360 ranges, overshoot diagnostics, and pad-width math.',
+    summary: 'Find your ideal FPS mouse sensitivity using the 7-step PSA bracketing method, grip-style cm/360 ranges, overshoot diagnostics, and pad-width math.',
     date: 'January 12, 2026',
-    readTime: '10 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Guide',
     image: '/blog/perfect-sensitivity.webp',
     content: `<h2>The Quest for the Perfect Sensitivity</h2>
@@ -597,51 +656,63 @@ export const postsChunk06: BlogPost[] = [
       <h3>Never Chase Pro Settings</h3>
       <p>Do not blindly copy pro settings. s1mple trained with his 1236 eDPI for years. Your muscle memory is unique. Find YOUR sensitivity and commit to it for at least 30 days before judging.</p>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>How the 7-Iteration PSA Bracketing Method Actually Works</h2>
+      <p>Instead of guessing random numbers after a bad match, the true <strong>Perfect Sensitivity Approximation (PSA)</strong> protocol uses binary-style narrowing to zero in on your natural hand-eye tracking speed in under 25 minutes. First, establish your starting <em>Base</em> value by adjusting sensitivity until one comfortable edge-to-edge swipe across your usable mousepad completes a single 360-degree turn. Next, enter an offline range, pick a stationary bot head or thin wall pillar at mid-range, and strafe continuously left and right while keeping your crosshair glued to the target.</p>
+      <p>Across seven rounds, you test a <strong>Low</strong> candidate and a <strong>High</strong> candidate around your current midpoint, pick whichever kept your crosshair steadier without jitters or lag, and update the midpoint using the average of the winner and your prior Base. You can automate the exact arithmetic with our <a href="/psa-calculator/"><strong>interactive PSA Sensitivity Calculator</strong></a>—here is how a player starting at <code>1.20</code> in CS2 converges cleanly to <code>0.94</code>:</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Iteration</th>
+            <th style="text-align:left; padding: 0.65rem;">Spread</th>
+            <th style="text-align:left; padding: 0.65rem;">Lower Test</th>
+            <th style="text-align:left; padding: 0.65rem;">Base Midpoint</th>
+            <th style="text-align:left; padding: 0.65rem;">Higher Test</th>
+            <th style="text-align:left; padding: 0.65rem;">Winner Selected</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Round 1</td><td style="padding:0.65rem;">±50%</td><td style="padding:0.65rem;">0.60</td><td style="padding:0.65rem;">1.20</td><td style="padding:0.65rem;">1.80</td><td style="padding:0.65rem;">Lower (0.60)</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Round 2</td><td style="padding:0.65rem;">±40%</td><td style="padding:0.65rem;">0.54</td><td style="padding:0.65rem;">0.90</td><td style="padding:0.65rem;">1.26</td><td style="padding:0.65rem;">Higher (1.26)</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Round 3</td><td style="padding:0.65rem;">±30%</td><td style="padding:0.65rem;">0.76</td><td style="padding:0.65rem;">1.08</td><td style="padding:0.65rem;">1.40</td><td style="padding:0.65rem;">Lower (0.76)</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Round 4</td><td style="padding:0.65rem;">±20%</td><td style="padding:0.65rem;">0.74</td><td style="padding:0.65rem;">0.92</td><td style="padding:0.65rem;">1.10</td><td style="padding:0.65rem;">Higher (1.10)</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Round 5</td><td style="padding:0.65rem;">±10%</td><td style="padding:0.65rem;">0.91</td><td style="padding:0.65rem;">1.01</td><td style="padding:0.65rem;">1.11</td><td style="padding:0.65rem;">Lower (0.91)</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Round 6</td><td style="padding:0.65rem;">±5%</td><td style="padding:0.65rem;">0.91</td><td style="padding:0.65rem;">0.96</td><td style="padding:0.65rem;">1.01</td><td style="padding:0.65rem;">Lower (0.91)</td></tr>
+          <tr><td style="padding:0.65rem;">Final Lock</td><td style="padding:0.65rem;">Converged</td><td style="padding:0.65rem;">—</td><td style="padding:0.65rem;"><strong>0.94</strong></td><td style="padding:0.65rem;">—</td><td style="padding:0.65rem;">Lock for 14+ days</td></tr>
+        </tbody>
+      </table>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Objective Diagnostic Signals: Too Fast vs. Too Slow</h2>
+      <p>Once your PSA number is set, judge it over real matches by concrete mechanical evidence rather than scoreboard emotions:</p>
+      <ul>
+        <li><strong>Clear signs your sensitivity is too high:</strong> Your crosshair repeatedly flies past stationary heads on 25–40m flicks and forces a secondary pullback; micro-corrections jitter vertically when spraying; smooth horizontal tracking looks jagged instead of fluid.</li>
+        <li><strong>Clear signs your sensitivity is too low:</strong> You slam your mouse into your keyboard edge during routine 135° corner clears; close-range fast strafers routinely outrun your wrist; your shoulder or forearm aches within 45 minutes of deathmatch.</li>
+        <li><strong>The desk-geometry boundary rule:</strong> Measure your clear mousepad width (subtracting 5cm clearance from your keyboard). Your final <code>cm/360</code> should allow a full <strong>180-degree turn from center to edge</strong>—meaning <code>cm/360 ≤ usable_pad_width × 0.9</code>—so you never need two swipes to turn around on a flank.</li>
+      </ul>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
+      <h2>Mouse Control Beats Rigid "Muscle Memory"</h2>
+      <p>Top aim coaches emphasize that good aim is active <strong>mouse control</strong> across three coordinated muscle groups—shoulder/forearm for large angle sweeps, wrist for medium flicks, and fingertips for final 3-pixel micro-adjustments—rather than a single fragile number. After locking your PSA result, spend 15 minutes daily for two weeks cycling three drills: smooth horizontal tracking (5 min), wide flick-and-stop pokeball targets (5 min), and small static micro-clusters (5 min). That routine builds repeatable stopping accuracy so your aim holds up even when fatigued.</p>
 
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>Finding Your Ideal Sensitivity FAQ</h2>
+      <div class="faq-item">
+        <h3>Should I change my sensitivity if I upgrade from a 24-inch to a 27-inch monitor?</h3>
+        <p>No. Camera rotation in 3D shooters is driven by angular degrees per mouse count, not monitor inches or pixel resolution (1080p vs 1440p). Keep your cm/360 identical; your visual perception will adapt to the larger screen within a few sessions.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can wrist-only players compete without switching to 50cm/360 arm aiming?</h3>
+        <p>Absolutely. Many elite Valorant and Overwatch players compete between 24–34 cm/360 using claw or fingertip grips with crisp wrist and finger micro-control. Only drop into the 45–60 cm/360 arm-aim band if you have an XL mousepad (490×420mm+) and genuinely struggle to keep long-range flicks steady.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When should I re-run the PSA method?</h3>
+        <p>Only after a major hardware change—such as switching to a dramatically lighter mouse (e.g., 95g down to 48g), moving from a muddy cloth pad to glass, or jumping genres from tactical shooters to fast arena tracking. Never re-run PSA simply because you had an off evening.</p>
+      </div>`
   },
   {
     slug: 'dpi-vs-sensitivity-difference',
-    title: 'DPI vs. Sensitivity: What is the Difference?',
-    excerpt: 'DPI is hardware, sensitivity is software — and mixing them up is why your aim feels inconsistent. Here is exactly how they interact, and what to actually set.',
+    title: 'DPI vs. Sensitivity: Hardware Counts vs. Game Multiplier',
+    excerpt: 'Understand the real difference between hardware mouse DPI and in-game sensitivity, why 400 vs 1600 DPI feels identical at equal eDPI, and what to set.',
     date: 'January 10, 2026',
-    readTime: '9 min read',
+    updated: '2026-12-14',
+    readTime: '6 min read',
     category: 'Guide',
     image: '/blog/dpi-vs-sensitivity.webp',
     summary: 'DPI is a fixed hardware setting on your mouse; in-game sensitivity is a software multiplier applied on top of it. Two very different DPI/sensitivity combinations can produce the exact same cm/360 — what matters for your aim is the final physical distance, not either number alone. Pick a DPI once (800 is a safe, well-supported default), then use sensitivity to fine-tune.',
@@ -739,10 +810,11 @@ export const postsChunk06: BlogPost[] = [
         { q: 'Why does Apex feel harder after Overwatch?', a: 'Overwatch has a fixed FOV, no bullet drop on most hitscan heroes and much shorter engagement ranges. Apex adds projectile travel, recoil patterns and vertical movement, so the same hand skill has more to compensate for. The conversion is right; the demands increased.' },
         { q: 'Do I need to relearn tracking?', a: 'Partly. Overwatch tracking is close-range and continuous; Apex tracking includes targets sliding, ziplining and changing elevation. The underlying hand control transfers, the prediction does not — expect a few weeks of reading movement rather than a sensitivity problem.' },
     ],
-    title: 'Transfer Aim from Overwatch 2 to Apex Legends',
-    excerpt: 'How to sync your tracking aim between OW2 and Apex.',
-        summary: 'How to sync your tracking aim between OW2 and Apex.',
+    title: 'Overwatch 2 to Apex Legends Sensitivity & Per-Optic Guide',
+    excerpt: 'Convert Overwatch 2 sensitivity to Apex Legends with the exact 0.3x yaw formula, FOV parity tips, and per-optic ADS multipliers for tracking aim.',
+    summary: 'Convert Overwatch 2 sensitivity to Apex Legends with the exact 0.3x yaw formula, FOV parity tips, and per-optic ADS multipliers for tracking aim.',
     date: 'January 09, 2026',
+    updated: '2026-12-14',
     readTime: '5 min read',
     category: 'Guide',
     image: '/blog/overwatch-to-apex.webp',
@@ -759,44 +831,45 @@ export const postsChunk06: BlogPost[] = [
         <li><strong>Give it 2 weeks</strong> — your brain needs ~14 days to fully adapt</li>
       </ul>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>Exact 0.3× Yaw Math &amp; The Hidden Apex FOV Trap</h2>
+      <p>Dividing Overwatch 2's yaw (<code>0.0066°</code>) by Apex Legends' modified Source yaw (<code>0.022°</code>) yields one of the cleanest ratios in FPS conversion: <strong>exactly 0.3</strong>. Keep your mouse DPI unchanged and multiply your Overwatch 2 sensitivity by <code>0.3</code> (or divide your Apex sensitivity by <code>0.3</code> going back) to preserve cm/360 down to the last decimal:</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Overwatch 2 Sens (800 DPI)</th>
+            <th style="text-align:left; padding: 0.65rem;">Exact Apex Legends Sens</th>
+            <th style="text-align:left; padding: 0.65rem;">Physical cm/360</th>
+            <th style="text-align:left; padding: 0.65rem;">Typical Role Fit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">3.00</td><td style="padding:0.65rem;">0.90</td><td style="padding:0.65rem;">57.7 cm</td><td style="padding:0.65rem;">Long-range poke / Ashe / Marksman</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">4.00</td><td style="padding:0.65rem;">1.20</td><td style="padding:0.65rem;">43.3 cm</td><td style="padding:0.65rem;">Hitscan anchor / Soldier: 76 / R-301</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">5.00</td><td style="padding:0.65rem;">1.50</td><td style="padding:0.65rem;">34.6 cm</td><td style="padding:0.65rem;">Flex tracker / Sojourn / Flatline</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">6.00</td><td style="padding:0.65rem;">1.80</td><td style="padding:0.65rem;">28.9 cm</td><td style="padding:0.65rem;">Close-range SMG / Tracer / R-99</td></tr>
+          <tr><td style="padding:0.65rem;">8.00</td><td style="padding:0.65rem;">2.40</td><td style="padding:0.65rem;">21.6 cm</td><td style="padding:0.65rem;">Hyper-mobile flanker / Genji / Pathfinder</td></tr>
+        </tbody>
+      </table>
+      <p>The catch almost everyone misses is <strong>Field of View scaling</strong>. Overwatch 2 locks horizontal FOV to <code>103°</code> on 16:9 displays (<code>70.53°</code> vertical). Apex Legends' FOV slider uses Source's 4:3-based scaling—so setting Apex to <code>104</code> actually renders roughly <code>119°</code> horizontal on 16:9, shrinking enemy silhouettes and making the exact same cm/360 feel noticeably faster at screen center. If you want true visual parity with Overwatch 2's 103° FOV, set Apex's in-game FOV slider to <strong>88–90</strong> (or accept a short visual adjustment at 104–110 for wider battle-royale awareness).</p>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Translating OW2 Relative Zoom to Apex Per-Optic ADS</h2>
+      <p>Overwatch 2 relies on hero-specific relative zoom percentages—<code>37.89%</code> for Widowmaker and Ana, and <code>51.47%</code> for Ashe to achieve 0% Monitor Distance focal speed matching. Apex Legends automatically applies 0% Monitor Distance focal scaling whenever its global ADS multiplier sits at <strong>1.0</strong>! That means an Apex 1x HCOG, 2x Bruiser, or 3x Ranger at <code>1.0</code> already matches the screen-center tracking cadence of 37.89% Widowmaker and 51.47% Ashe.</p>
+      <p>If higher-zoom optics (3x, 4x, 6x) feel too sluggish when tracking sliding or jump-padding enemies across mid-range hills, open Apex's <strong>Per-Optic ADS Sensitivity Settings</strong> and keep <code>1x</code> and <code>2x</code> at <code>1.0</code> while bumping <code>3x</code> and <code>4x</code> up to <code>1.10–1.15</code>. Finally, lean into Apex's built-in <strong>recoil smoothing</strong> mechanic: keeping your crosshair moving smoothly past ~4°/sec while strafing counter-directionally cancels vertical gun kick on automatic rifles, directly rewarding smooth Soldier: 76 and Tracer tracking habits.</p>
+      <p>To bridge both games cleanly during a single week, warm up with five minutes of continuous strafe tracking on Apex's red-armored Firing Range dummies at 20 meters using an unattached R-301 and Volt. Focus on matching the dummy's horizontal speed smoothly rather than fighting the recoil pattern vertically—once your tracking velocity locks in, your Overwatch hitscan consistency will carry straight into mid-range beams and close-range SMG one-clips.</p>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
-
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>Overwatch 2 to Apex Aim Transfer FAQ</h2>
+      <div class="faq-item">
+        <h3>What Apex FOV matches Overwatch 2's locked 103° FOV?</h3>
+        <p>Because Apex measures its FOV slider on a 4:3 basis before expanding horizontally to 16:9, an Apex FOV of roughly 87–90 matches Overwatch 2's 103° 16:9 horizontal view. Most competitive Apex players still run 104–110 FOV for peripheral spotting and simply let their eyes adjust over a week.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does Apex tracking feel harder even when my cm/360 is identical?</h3>
+        <p>Overwatch hitscan rifles have zero bullet travel time and minimal weapon recoil, whereas Apex mixes projectile travel velocity, vertical/horizontal recoil patterns, and slide-jump momentum bursts. Your raw tracking control transfers cleanly—you only need time to learn leading distance and recoil counter-pulls.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I change my sensitivity when switching between Apex's Firing Range and ranked?</h3>
+        <p>Never. Warm up in Apex's Firing Range for ten minutes with live red-strafe dummies at 25 meters using your exact converted hipfire and per-optic multipliers so your wrist warms up to Apex's projectile lead before dropping.</p>
+      </div>`
   },
   {
     slug: 'games-factory-sens-perfect-aim-guide',
@@ -805,11 +878,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'Is one sensitivity across all games actually better?', a: 'For players who split time across several shooters, clearly yes. The alternative is several partially-trained calibrations that interfere with each other. The exception is a game with genuinely different demands — a third-person or building game — where a deliberate second setting can be worth the switching cost.' },
         { q: 'How do I set this up?', a: 'Pick your main game and settle the sensitivity there. Convert that cm/360 into every other game you play, set Windows pointer speed to 6/11, enable raw input everywhere, and then set each game\'s ADS multiplier for a focal-length match. After that, change nothing for a month.' },
     ],
-    title: 'Games Factory Sens: The Guide',
-    excerpt: 'Unlock the secrets of the "Games Factory" sensitivity method.',
-        summary: 'Unlock the secrets of the "Games Factory" sensitivity method.',
+    title: 'Games Factory Sens Method: Lock One Consistent FPS Aim',
+    excerpt: 'Build an esports-grade sensitivity system with the Games Factory method: lock one cm/360 baseline, document an aim spec sheet, and stop tilt-tweaking.',
+    summary: 'Build an esports-grade sensitivity system with the Games Factory method: lock one cm/360 baseline, document an aim spec sheet, and stop tilt-tweaking.',
     date: 'January 17, 2026',
-    readTime: '9 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Esports',
     image: '/blog/games-factory-sens.webp',
     content: `<h2>What is the Games Factory Sens Method?</h2>
@@ -830,44 +904,50 @@ export const postsChunk06: BlogPost[] = [
         <li><strong>Fragger (Apex):</strong> 800 DPI, 1.0–1.5 sens, ~25–40cm/360</li>
       </ul>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>Building Your Master Aim Specification Sheet</h2>
+      <p>In manufacturing, a single master blueprint governs every workstation so parts fit without hand-filing. Your <strong>Aim Spec Sheet</strong> applies that exact discipline to PC gaming: you lock one hardware stack (measured mouse DPI, polling rate, skate material, mousepad, and desk height) and one master physical distance—say, <strong>38.0 cm/360 at 1600 DPI</strong>—then derive every game's slider mathematically via the <a href="/">DCPROSENS converter</a> instead of tuning each title by mood.</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Game Title</th>
+            <th style="text-align:left; padding: 0.65rem;">Engine Yaw</th>
+            <th style="text-align:left; padding: 0.65rem;">Derived Slider (1600 DPI)</th>
+            <th style="text-align:left; padding: 0.65rem;">Verified cm/360</th>
+            <th style="text-align:left; padding: 0.65rem;">ADS / Scope Lock</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Valorant</td><td style="padding:0.65rem;">0.0700°</td><td style="padding:0.65rem;">0.215</td><td style="padding:0.65rem;">38.0 cm</td><td style="padding:0.65rem;">0.847 (or 1.0)</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">CS2 / Deadlock</td><td style="padding:0.65rem;">0.0220°</td><td style="padding:0.65rem;">0.684</td><td style="padding:0.65rem;">38.0 cm</td><td style="padding:0.65rem;">0.8189 (or 1.0)</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Apex Legends</td><td style="padding:0.65rem;">0.0220°</td><td style="padding:0.65rem;">0.684</td><td style="padding:0.65rem;">38.0 cm</td><td style="padding:0.65rem;">1.00 per-optic</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Overwatch 2</td><td style="padding:0.65rem;">0.0066°</td><td style="padding:0.65rem;">2.28</td><td style="padding:0.65rem;">38.0 cm</td><td style="padding:0.65rem;">37.89% / 51.47%</td></tr>
+          <tr><td style="padding:0.65rem;">Fortnite (%)</td><td style="padding:0.65rem;">0.005555°</td><td style="padding:0.65rem;">2.71%</td><td style="padding:0.65rem;">38.0 cm</td><td style="padding:0.65rem;">Targeting ~70–85%</td></tr>
+        </tbody>
+      </table>
+      <p>Keep this specification in a simple text note alongside your launch options, chair armrest height, and monitor distance. Whenever you install a new shooter or reinstall Windows, you restore your entire mechanical environment in ninety seconds flat.</p>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Change-Control Rules &amp; Weekly Performance Audits</h2>
+      <p>The hardest part of the Games Factory method is enforcing <strong>change control</strong> during a losing streak. After two bad matches, changing your slider produces a brief "honeymoon focus spike" because your brain pays extra conscious attention to the unfamiliar speed—tricking you into thinking the new setting fixed your aim until the illusion fades three days later. Academy coaches break that cycle with three strict rules:</p>
+      <ol>
+        <li><strong>Audit weekly medians, never single matches:</strong> Every Sunday, log three objective figures—headshot percentage, average time-to-damage (or first-bullet accuracy), and your five-run <em>median</em> score across two aim-trainer benchmarks (one static clicking, one smooth tracking).</li>
+        <li><strong>Run an ergonomic checklist before blaming sensitivity:</strong> Nine times out of ten, a sudden aim slump traces back to chair height drifting 2cm lower, cold hands, a humid cloth mousepad slow spot, or worn skates—not your cm/360.</li>
+        <li><strong>Require a 30-day freeze before any 10% revision:</strong> Only edit your master cm/360 after a full month of logged data reveals a persistent directional bias (such as chronic micro-overshoot or repeated pad-edge runouts).</li>
+      </ol>
+      <p>Pair those change-control rules with consistent physical setup hygiene: keep the front edge of your mousepad aligned with the same desk seam, match your monitor viewing distance within a couple of centimeters, and avoid swapping mouse shapes or skate materials mid-season. When every mechanical variable stays repeatable from session to session, your brain stops re-learning cursor velocity and devotes 100% of its bandwidth to crosshair placement, positioning, and mid-round reads.</p>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
-
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>Games Factory Sensitivity FAQ</h2>
+      <div class="faq-item">
+        <h3>Does locking one cm/360 across every FPS ever hurt performance?</h3>
+        <p>For 90% of multi-game players, one unified cm/360 accelerates mechanical improvement dramatically. The sole exception is pairing an ultra-slow tactical sensitivity (55+ cm/360 in CS2) with a vertical arena shooter like Apex or Overwatch 2—in that case, maintaining two deliberate, documented factory presets (e.g., 52cm Tactical and 34cm Tracking) beats chaotic weekly tweaking.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do I hit crazy shots immediately after changing my sensitivity?</h3>
+        <p>Novelty forces deliberate conscious tracking instead of autopilot lazy peeking. That temporary focus boost lasts 1–3 sessions before your uncalibrated motor timing shows up under high-pressure clutches—which is why disciplined pros ignore short-term placebo spikes.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How long should daily aim training last inside the Games Factory routine?</h3>
+        <p>Keep structured aim training to 20–30 focused minutes—10 minutes of warmup before ranked and 15–20 minutes of targeted weakness drills afterward. Marathon two-hour trainer grinds fatigue wrist stabilizers and degrade real-match crosshair discipline.</p>
+      </div>`
   },
   {
     slug: 'riot-games-sensitivity-mastery',
@@ -876,11 +956,12 @@ export const postsChunk06: BlogPost[] = [
         { q: 'What makes Valorant\'s sensitivity scale unusual?', a: 'Its yaw of 0.07 degrees per count is the highest of any major competitive shooter — roughly three times CS2\'s. Every mouse count rotates the camera further, which is why Valorant sensitivities are expressed in small decimals while Overwatch uses whole numbers for the same physical speed.' },
         { q: 'What is the single most important Valorant setting?', a: 'Raw input on and Windows pointer speed at 6/11, before any sensitivity number. Those two decide whether the sensitivity you set is the sensitivity the game receives; every other setting is downstream of them.' },
     ],
-    title: 'Riot Games Sensitivity Mastery',
-    excerpt: 'Dominate the Riot ecosystem. From League of Legends to Valorant.',
-        summary: 'Dominate the Riot ecosystem. From League of Legends to Valorant.',
+    title: 'Riot Games Sensitivity Guide: Valorant, LoL & TFT Setup',
+    excerpt: 'Master mouse settings across Valorant, League of Legends, and TFT with onboard DPI profiles, 1:1 LoL cursor math, and Valorant Raw Input Buffer setup.',
+    summary: 'Master mouse settings across Valorant, League of Legends, and TFT with onboard DPI profiles, 1:1 LoL cursor math, and Valorant Raw Input Buffer setup.',
     date: 'January 16, 2026',
-    readTime: '11 min read',
+    updated: '2026-12-14',
+    readTime: '5 min read',
     category: 'Esports',
     image: '/blog/riot-games-sensitivity.webp',
     content: `<h2>The Riot Games Ecosystem</h2>
@@ -903,43 +984,46 @@ export const postsChunk06: BlogPost[] = [
         <li>Check our Pro Settings database for Faker, TenZ, Aspas, and Gumayusi settings</li>
       </ul>
 
-    <h2>Mathematical Mechanics & Engine Formulas</h2>
-    <p>Understanding aim physics requires breaking down how rendering engines calculate rotation vectors. In 3D space, mouse movement inputs map to angular rotation per count based on the game engine's specific yaw constant:</p>
-    <div class="code-block">
-    • Valorant Yaw Constant: 0.07° per count<br>
-    • CS2 / Source Engine Yaw Constant: 0.022° per count<br>
-    • Apex Legends Yaw Constant: 0.022° per count<br>
-    • Overwatch 2 Yaw Constant: 0.0066° per count<br>
-    • Fortnite Yaw Constant: 0.005555° per count<br>
-    • Formula: eDPI = Hardware DPI × In-Game Sensitivity<br>
-    • Formula: cm/360 = (360 × 2.54) / (DPI × Sensitivity × Yaw)
-    </div>
-    <p>By keeping your physical centimeters per 360 rotation (cm/360) consistent, you maintain identical physical hand travel across titles. However, when switching between different aspect ratios (16:9 vs 4:3 stretched) or vertical FOVs, you must apply 0% Monitor Distance Matching (Focal Length Scaling) to match optical tracking speed at screen center.</p>
+      <h2>3D Angular Aim vs. 2D Screen-Space Cursor Math</h2>
+      <p>The fundamental reason players mess up their Riot setup is treating League of Legends' in-game <em>Mouse Speed</em> slider like an FPS sensitivity multiplier. In <strong>Valorant</strong>, the game reads raw HID sensor deltas and converts counts directly into 3D camera degrees (<code>0.07°</code> per count), completely ignoring your Windows pointer speed. In <strong>League of Legends</strong> and <strong>Teamfight Tactics</strong>, however, the client moves a 2D OS cursor—and setting LoL's in-game Mouse Speed anywhere other than <strong>50</strong> silently modifies your Windows pointer multiplier behind the scenes! Values above 50 skip pixels to accelerate cursor travel, while values below 50 discard counts.</p>
+      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="border-bottom: 2px solid #333;">
+            <th style="text-align:left; padding: 0.65rem;">Riot Title</th>
+            <th style="text-align:left; padding: 0.65rem;">Input Model</th>
+            <th style="text-align:left; padding: 0.65rem;">Recommended DPI Profile</th>
+            <th style="text-align:left; padding: 0.65rem;">In-Game Slider Rule</th>
+            <th style="text-align:left; padding: 0.65rem;">Polling Sweet Spot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">Valorant</td><td style="padding:0.65rem;">3D Raw HID (0.07° yaw)</td><td style="padding:0.65rem;">800 or 1600 DPI (Profile 1)</td><td style="padding:0.65rem;">0.15–0.45 @ 800 (200–360 eDPI)</td><td style="padding:0.65rem;">1000–4000 Hz + Raw Buffer</td></tr>
+          <tr style="border-bottom: 1px solid #222;"><td style="padding:0.65rem;">League of Legends</td><td style="padding:0.65rem;">2D Pixel Cursor</td><td style="padding:0.65rem;">1600–3200 DPI (Profile 2)</td><td style="padding:0.65rem;">Lock strictly at 50 (1:1 OS)</td><td style="padding:0.65rem;">1000 Hz (avoids UI stutter)</td></tr>
+          <tr><td style="padding:0.65rem;">Teamfight Tactics</td><td style="padding:0.65rem;">2D Drag &amp; Roll Cursor</td><td style="padding:0.65rem;">1600–2400 DPI (Profile 2)</td><td style="padding:0.65rem;">Lock strictly at 50 (1:1 OS)</td><td style="padding:0.65rem;">1000 Hz</td></tr>
+        </tbody>
+      </table>
 
-    <h2>Esports Meta & Pro Player Benchmark Data</h2>
-    <p>Looking at publicly available pro settings and general esports sensitivity trends:</p>
-    <ul>
-      <li><strong>Tactical Shooters (Valorant / CS2):</strong> The median pro eDPI sits between 200 and 320 eDPI (approx. 40cm/360 to 65cm/360). Pro players prefer lower sensitivity to maximize micro-correction accuracy and first-bullet headshot precision.</li>
-      <li><strong>Tracking & Dynamic Shooters (Apex / OW2 / Fortnite):</strong> The median pro eDPI ranges from 2400 to 4800 eDPI in Source/OW2 terms (approx. 28cm/360 to 38cm/360). Higher sensitivity allows rapid 180° sweeps and smooth target tracking during erratic movement.</li>
-    </ul>
+      <h2>Onboard Mouse Profiles &amp; Riot Client Hygiene</h2>
+      <p>Running heavy peripheral suites in the background alongside Riot Vanguard occasionally triggers unreliable auto-profile switching—dropping you into a Valorant pistol round stuck on your 3200 DPI League profile. Flash your settings directly onto your mouse's <strong>Onboard Memory</strong> instead:</p>
+      <ol>
+        <li><strong>Flash exactly two onboard slots:</strong> Assign Slot 1 (e.g., cyan LED) to your Valorant DPI (800 or 1600 DPI at 2000–4000Hz) and Slot 2 (amber LED) to your League/TFT DPI (1600–3200 DPI at 1000Hz). Disable every unused slot so a single bottom-button click toggles cleanly between FPS and MOBA.</li>
+        <li><strong>Lock LoL Mouse Speed at 50 permanently:</strong> Inside League of Legends → Settings → Game, set Mouse Speed to <code>50</code> and leave Windows Pointer Speed at <code>6/11</code> (10/20 on Windows 11) with Enhance Pointer Precision OFF. Change cursor speed exclusively through your Slot 2 hardware DPI so pixel tracking stays 1:1.</li>
+        <li><strong>Tune Camera Move Speed separately from cursor speed:</strong> In League, adjust <em>Camera Move Speed (Mouse)</em> between 40 and 60 to control screen-edge panning velocity without altering orb-walking or skillshot cursor precision.</li>
+        <li><strong>Close peripheral bloat before ranked:</strong> Once onboard memory is active, exit Logitech G Hub, Razer Synapse, or Corsair iCUE completely so background telemetry processes never steal frame consistency from Valorant.</li>
+      </ol>
 
-    <h2>Step-by-Step Calibration & Actionable Implementation</h2>
-    <ol>
-      <li><strong>Disable Windows Mouse Acceleration:</strong> Open Windows Control Panel → Mouse Properties → Pointer Options → Uncheck "Enhance Pointer Precision". This ensures 1:1 raw input without non-linear velocity scaling.</li>
-      <li><strong>Set Native Mouse DPI:</strong> Use 800 or 1600 DPI on modern optical sensors (PMW3395 / HERO 25K) to minimize sensor input latency by up to 2.5ms compared to 400 DPI while avoiding sensor smoothing.</li>
-      <li><strong>Calibrate Desk Space:</strong> Ensure your mousepad offers at least 450mm × 400mm of dynamic space. Your cm/360 should allow a full 180° turn from center to pad edge without lifting.</li>
-      <li><strong>Verify in Aim Trainers:</strong> Benchmark your target acquisition in KovaaK's or Aim Lab (Gridshot / Microflex) for 15 minutes to confirm zero overshoot or undershoot before entering ranked queues.</li>
-    </ol>
-
-    <h2>Frequently Asked Questions (FAQ)</h2>
-    <div class="faq-item">
-      <h3>Is higher DPI always better for aim?</h3>
-      <p>Higher DPI (such as 1600 DPI) reduces input latency because the sensor sends motion packets more frequently per millimeter. However, going above 3200 DPI can introduce unwanted sensor noise or smoothing on certain optical sensors.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Should I match my hipfire sensitivity to my ADS sensitivity?</h3>
-      <p>Yes! Utilizing 1:1 focal matching (0.847 in Valorant, 1.0 in CS2/Apex) aligns your focal muscle memory between hipfire aiming and scoped targeting.</p>
-    </div>
-`
+      <h2>Riot Ecosystem Mouse Settings FAQ</h2>
+      <div class="faq-item">
+        <h3>Does playing League of Legends at 3200 DPI ruin my Valorant aim?</h3>
+        <p>No—your brain cleanly separates 2D desktop/MOBA cursor clicking from 3D first-person camera rotation as long as you keep your Valorant DPI and cm/360 locked and run five minutes of The Range or Deathmatch to re-engage 3D arm tracking before queueing.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does League of Legends cursor speed feel weird when set to 55 or 60?</h3>
+        <p>Because League's slider hooks into Windows pointer scaling rather than applying native sub-pixel math. Any value above 50 multiplies raw counts above 1.0×, causing skipped pixels during rapid ADC kiting and tight skillshot placement—always leave it at 50 and raise mouse DPI instead.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I turn on Raw Input Buffer in Valorant if my mouse is only 1000Hz?</h3>
+        <p>Yes. While Raw Input Buffer is essential for 4000Hz–8000Hz mice to prevent FPS drops, it also streamlines Valorant's Windows input thread on standard 1000Hz mice with zero latency penalty.</p>
+      </div>`
   }
 ];

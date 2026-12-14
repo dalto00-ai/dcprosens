@@ -56,7 +56,7 @@ export const postsChunk67: BlogPost[] = [
   },
   {
     slug: "fortnite-pro-sensitivity-edpi-building-editing-2027",
-    title: "Fortnite Pro Sensitivity & eDPI Guide (2027)",
+    title: "Fortnite Pro Sensitivity & eDPI Guide (2026)",
     excerpt: "How Fortnite pros pair low shotgun eDPI like Bugha's 400 DPI 8.0% with fast Building and Editing multipliers for box-fights and piece control.",
     date: "November 15, 2026",
     updated: "2026-11-15",
@@ -279,7 +279,7 @@ export const postsChunk67: BlogPost[] = [
   },
   {
     slug: "best-valorant-sensitivity-by-agent-role-duelist-sentinel",
-    title: "Best Valorant Sensitivity by Role (2027 Guide)",
+    title: "Best Valorant Sensitivity by Role (2026 Guide)",
     excerpt: "Should Duelists run higher eDPI than Sentinels in Valorant? Compare VCT pro averages for TenZ, Aspas, Demon1, Boaster, and nAts by agent role.",
     date: "November 15, 2026",
     updated: "2026-11-15",
@@ -328,7 +328,7 @@ export const postsChunk67: BlogPost[] = [
   },
   {
     slug: "deadlock-pro-settings-sensitivity-crosshairs-2027",
-    title: "Deadlock Pro Settings, Sens & Crosshairs (2027)",
+    title: "Deadlock Pro Settings, Sens & Crosshairs (2026)",
     excerpt: "Dial in your Deadlock sensitivity, 0.022 Source 2 yaw conversions from CS2 and Valorant, and clean static crosshairs for lane tracking and soul denies.",
     date: "November 15, 2026",
     updated: "2026-11-15",
@@ -383,7 +383,7 @@ export const postsChunk67: BlogPost[] = [
   },
   {
     slug: "marvel-rivals-pro-sensitivity-crosshair-settings-2027",
-    title: "Marvel Rivals Pro Sensitivity & Crosshairs (2027)",
+    title: "Marvel Rivals Pro Sensitivity & Crosshairs (2026)",
     excerpt: "Master Marvel Rivals sensitivity math (yaw 0.022), Overwatch 2 x0.3 conversions, and hero-specific sensitivity & crosshair settings for Hitscan and Dive.",
     date: "November 15, 2026",
     updated: "2026-11-15",
@@ -435,7 +435,7 @@ export const postsChunk67: BlogPost[] = [
   },
   {
     slug: "most-used-esports-gaming-gear-statistics-2027",
-    title: "Most Used Esports Gaming Gear Stats (2027)",
+    title: "Most Used Esports Gaming Gear Stats (2026)",
     excerpt: "See which mice, 240Hz-540Hz monitors, Rapid Trigger keyboards, and mousepads dominate pro esports setups—and how hardware weight pairs with cm/360.",
     date: "November 15, 2026",
     updated: "2026-11-15",

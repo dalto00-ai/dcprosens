@@ -6,8 +6,6 @@ import SEOImage from '@/components/SEOImage';
 import { resolveBlogImage } from '@/utils/blogImageResolver';
 import { seoTitle, seoDescription } from '@/utils/seoText';
 import { mouseProducts, keyboardProduct } from '@/lib/affiliates';
-import AdvertiseBanner from '@/components/AdvertiseBanner';
-import PartnerBanner from '@/components/PartnerBanner';
 import '../prose.css';
 import AffiliateDisclosure from '@/components/AffiliateDisclosure';
 import ArticleEbookFunnel from '@/components/ArticleEbookFunnel';
@@ -368,8 +366,6 @@ export default async function BlogPost({ params }: Props) {
                 </nav>
             )}
 
-            <PartnerBanner slot="inContent" />
-
             <div
                 className="prose"
                 dangerouslySetInnerHTML={{ __html: anchoredContent }}
@@ -613,8 +609,6 @@ export default async function BlogPost({ params }: Props) {
                     </div>
                 </div>
             </div>
-
-            <AdvertiseBanner />
 
             {/* Related Articles Section */}
             <div style={{ marginTop: '4rem' }}>

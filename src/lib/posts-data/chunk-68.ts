@@ -124,7 +124,7 @@ export const postsChunk68: BlogPost[] = [
   },
   {
     slug: "cs2-essential-binds-autoexec-cfg-generator-2027",
-    title: "CS2 Autoexec & Essential Pro Binds Guide (2027)",
+    title: "CS2 Autoexec & Essential Pro Binds Guide (2026)",
     excerpt: "Build a clean CS2 autoexec.cfg with reliable scroll-jump, radar zoom, utility, and quick-switch binds that work cleanly with Source 2 sub-tick.",
     date: "November 15, 2026",
     updated: "2026-11-15",
@@ -146,7 +146,7 @@ export const postsChunk68: BlogPost[] = [
         a: "Either host_writeconfig is missing from the last line of your autoexec.cfg, or Steam Cloud is overwriting your local user config. Add +exec autoexec.cfg to Steam Launch Options and end the file with host_writeconfig."
       },
       {
-        q: "Should I keep desubticked movement aliases in my 2027 config?",
+        q: "Should I keep desubticked movement aliases in my 2026 config?",
         a: "No. Valve patched multi-command +jump/-jump alias chaining on official matchmaking and FACEIT servers, so keeping outdated desubtick scripts triggers kicks for input automation."
       }
     ],
@@ -714,8 +714,8 @@ host_writeconfig</code></pre>
   },
   {
     slug: "valorant-best-competitive-settings-pro-config-2027",
-    title: "Valorant Best Competitive Settings & Pro Config (2027)",
-    excerpt: "Lock in the fastest Valorant settings for 2027. Pro video presets, RawInputBuffer, yellow enemy outlines, HRTF audio, minimap scale, and eDPI targets.",
+    title: "Valorant Best Competitive Settings & Pro Config (2026)",
+    excerpt: "Lock in the fastest Valorant settings for 2026. Pro video presets, RawInputBuffer, yellow enemy outlines, HRTF audio, minimap scale, and eDPI targets.",
     date: "November 15, 2026",
     updated: "2026-11-15",
     readTime: "6 min read",
@@ -776,8 +776,8 @@ host_writeconfig</code></pre>
   },
   {
     slug: "cs2-best-competitive-settings-pro-config-2027",
-    title: "CS2 Best Competitive Settings & Pro Config (2027)",
-    excerpt: "Configure CS2 like Tier-1 pros in 2027. Compare 1280×960 stretched vs 16:9, MSAA 4x, dynamic shadows, Reflex Boost, audio EQ, and scope ratios.",
+    title: "CS2 Best Competitive Settings & Pro Config (2026)",
+    excerpt: "Configure CS2 like Tier-1 pros in 2026. Compare 1280×960 stretched vs 16:9, MSAA 4x, dynamic shadows, Reflex Boost, audio EQ, and scope ratios.",
     date: "November 15, 2026",
     updated: "2026-11-15",
     readTime: "6 min read",
