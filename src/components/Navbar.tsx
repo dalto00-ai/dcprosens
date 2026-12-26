@@ -11,8 +11,8 @@ export default function Navbar() {
     const pathname = usePathname();
     const { user, loading } = useAuth();
 
-    const [loginUrl, setLoginUrl] = useState('/login');
-    const [dashboardUrl, setDashboardUrl] = useState('/dashboard');
+    const [loginUrl, setLoginUrl] = useState('/login/');
+    const [dashboardUrl, setDashboardUrl] = useState('/dashboard/');
     const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
     useEffect(() => {
@@ -59,7 +59,7 @@ export default function Navbar() {
 
     return (
         <header className={styles.header}>
-            <nav className={`container ${styles.navbar}`}>
+            <nav className={`container ${styles.navbar}`} aria-label="Primary">
                 <Link href="/" className={styles.logo} onClick={closeDrawer}>
                     DC<span>PROSENS</span>
                 </Link>

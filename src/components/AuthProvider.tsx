@@ -77,12 +77,47 @@ const AuthContext = createContext<AuthContextType>({
   logout: async () => {},
 });
 
+const AUTH_ROUTES = [
+  "/login",
+  "/dashboard",
+  "/aim-lab",
+  "/community",
+  "/match",
+  "/viral-studio",
+  "/pricing",
+  "/ebooks",
+  "/vip-overhaul",
+];
+
+function shouldInitializeFirebaseAuth(): boolean {
+  if (typeof window === "undefined") return false;
+  const path = window.location.pathname || "/";
+  if (AUTH_ROUTES.some((prefix) => path.startsWith(prefix))) {
+    return true;
+  }
+  try {
+    if (localStorage.getItem("dc_auth_hint") === "1") return true;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("firebase:authUser:")) return true;
+    }
+  } catch {
+    // ignore storage access errors
+  }
+  return false;
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!shouldInitializeFirebaseAuth()) {
+      setLoading(false);
+      return;
+    }
+
     let cancelled = false;
     let unsubscribeAuth: (() => void) | undefined;
 
@@ -95,6 +130,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       unsubscribeAuth = onAuthStateChanged(auth, (firebaseUser) => {
         setUser(firebaseUser);
+        try {
+          if (firebaseUser) {
+            localStorage.setItem("dc_auth_hint", "1");
+          } else {
+            localStorage.removeItem("dc_auth_hint");
+          }
+        } catch {
+          // ignore
+        }
         if (!firebaseUser) {
           setUserData(null);
           setLoading(false);

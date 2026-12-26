@@ -161,7 +161,26 @@ export default function Home() {
                 "@type": "Organization",
                 "@id": "https://dcprosens.com#organization",
                 "name": "DCPROSENS",
+                "alternateName": "DC Pro Sens",
                 "url": "https://dcprosens.com/",
+                "description": `Competitive gaming sensitivity converter and aim calibration platform supporting ${gameCount}+ FPS titles, pro player setups, mouse & peripheral specs, and neuromuscular aim calibration tools.`,
+                "email": "support@dcprosens.com",
+                "foundingDate": "2026-01-01",
+                "founder": {
+                    "@type": "Person",
+                    "name": "Dalto Cardoso",
+                    "url": "https://dcprosens.com/about/",
+                    "sameAs": "https://www.linkedin.com/in/dalto-cardoso-2a47ab122/",
+                },
+                "contactPoint": [
+                    {
+                        "@type": "ContactPoint",
+                        "contactType": "customer support",
+                        "email": "support@dcprosens.com",
+                        "url": "https://dcprosens.com/contact/",
+                        "availableLanguage": ["English", "Portuguese"],
+                    },
+                ],
                 "logo": { "@type": "ImageObject", "url": "https://dcprosens.com/og-image.png", "width": 1024, "height": 1024 },
                 // sameAs is what lets Google (and LLM retrieval) tie this site to a
                 // single real-world entity instead of treating each surface as an
@@ -572,7 +591,14 @@ export default function Home() {
                         </p>
                         <a href="https://viberank.dev/apps/DCPROSENS" target="_blank" rel="noopener noreferrer">
                             {/* eslint-disable-next-line @next/next/no-img-element -- external badge that updates itself server-side on viberank.dev, next/image's domain allowlist adds no value here */}
-                            <img src="https://viberank.dev/badge?app=DCPROSENS&theme=dark" alt="DCPROSENS on VibeRank" />
+                            <img
+                                src="https://viberank.dev/badge?app=DCPROSENS&theme=dark"
+                                alt="DCPROSENS on VibeRank"
+                                width={250}
+                                height={54}
+                                loading="lazy"
+                                decoding="async"
+                            />
                         </a>
                     </section>
                 </ScrollReveal>

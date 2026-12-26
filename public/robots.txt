@@ -3,6 +3,7 @@ User-agent: Mediapartners-Google
 Allow: /
 
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
 # /dashboard, /login and /embed are deliberately NOT disallowed here.

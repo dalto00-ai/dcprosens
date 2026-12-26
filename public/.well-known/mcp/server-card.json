@@ -1,0 +1,128 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "dcprosens-sensitivity-tools",
+    "title": "DCPROSENS Sensitivity Converter & Aim Calibration Tools",
+    "version": "1.0.0",
+    "description": "Browser-native WebMCP and structured reference endpoints for 1:1 mouse sensitivity conversion across 87 FPS/TPS games, eDPI and cm/360 calculations, pro player setups, and gaming peripheral specifications.",
+    "websiteUrl": "https://dcprosens.com/"
+  },
+  "contact": {
+    "name": "Dalto Cardoso — DCPROSENS Support",
+    "email": "support@dcprosens.com",
+    "url": "https://dcprosens.com/contact/"
+  },
+  "documentationUrl": "https://dcprosens.com/llms.txt",
+  "transport": {
+    "type": "webmcp",
+    "endpoint": "https://dcprosens.com/"
+  },
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "convert_sensitivity",
+      "description": "Convert mouse sensitivity 1:1 between 87 supported FPS/TPS games preserving physical cm/360 using exact per-game yaw constants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from_game": {
+            "type": "string",
+            "description": "Source game id or name (e.g., 'valorant', 'csgo', 'apex', 'overwatch', 'fortnite')."
+          },
+          "to_game": {
+            "type": "string",
+            "description": "Target game id or name (e.g., 'csgo', 'valorant', 'cod', 'rainbow6')."
+          },
+          "sensitivity": {
+            "type": "number",
+            "description": "Current in-game sensitivity in from_game."
+          },
+          "dpi": {
+            "type": "number",
+            "description": "Mouse hardware DPI (default 800)."
+          }
+        },
+        "required": ["from_game", "to_game", "sensitivity"]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "calculate_edpi_and_cm360",
+      "description": "Calculate Effective DPI (eDPI) and physical cm/360 mouse turn distance for a game, sensitivity, and mouse DPI.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string",
+            "description": "Game id or name (e.g., 'valorant', 'csgo', 'apex')."
+          },
+          "sensitivity": {
+            "type": "number",
+            "description": "In-game mouse sensitivity."
+          },
+          "dpi": {
+            "type": "number",
+            "description": "Mouse DPI setting (e.g., 400, 800, 1600)."
+          }
+        },
+        "required": ["game", "sensitivity", "dpi"]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_supported_games",
+      "description": "List or search the 87 games supported by DCPROSENS along with each game's exact physical yaw value.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional case-insensitive filter (e.g., 'valorant', 'counter', 'quake')."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://dcprosens.com/llms.txt",
+      "name": "DCPROSENS LLM Index",
+      "mimeType": "text/markdown",
+      "description": "Concise index of DCPROSENS calculators, databases, pro setups, and field guides."
+    },
+    {
+      "uri": "https://dcprosens.com/llms-full.txt",
+      "name": "DCPROSENS Full Yaw & Tool Reference",
+      "mimeType": "text/plain",
+      "description": "Complete game yaw table, formulas, and sourcing notes."
+    },
+    {
+      "uri": "https://dcprosens.com/llms.json",
+      "name": "DCPROSENS Structured JSON Dataset",
+      "mimeType": "application/json",
+      "description": "Machine-readable JSON dataset of supported games, yaw constants, and tools."
+    }
+  ]
+}

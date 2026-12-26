@@ -384,8 +384,10 @@ export default function Converter({ initialFromGame, initialToGame, initialSens,
             {/* POLLING RATE CALCULATOR */}
             <div className={styles.pollingSection}>
                 <div className={styles.pollingSectionHeader}>
-                    <span className={styles.pollingSectionTitle}>📡 Polling Rate Impact</span>
+                    <label htmlFor="polling-rate-select" className={styles.pollingSectionTitle}>📡 Polling Rate Impact</label>
                     <select
+                        id="polling-rate-select"
+                        aria-label="Mouse Polling Rate"
                         className={styles.pollingSelect}
                         value={pollingRate}
                         onChange={(e) => setPollingRate(Number(e.target.value))}

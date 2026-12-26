@@ -59,8 +59,9 @@ export default function CookieConsentBanner() {
     if (!visible) return null;
 
     return (
-        <aside
+        <div
             role="dialog"
+            aria-modal="false"
             aria-label="Cookie Consent"
             style={{
                 position: 'fixed',
@@ -73,11 +74,11 @@ export default function CookieConsentBanner() {
                 WebkitBackdropFilter: 'blur(16px)',
                 borderTop: '1px solid rgba(0, 255, 157, 0.25)',
                 boxShadow: '0 -10px 40px rgba(0, 0, 0, 0.6)',
-                padding: '1.25rem 1.5rem',
+                padding: '0.85rem 1.25rem',
                 color: '#e2e8f0',
                 fontFamily: 'inherit',
-                fontSize: '0.88rem',
-                lineHeight: 1.5,
+                fontSize: '0.8rem',
+                lineHeight: 1.4,
             }}
         >
             <div
@@ -88,31 +89,26 @@ export default function CookieConsentBanner() {
                     flexWrap: 'wrap',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: '1.25rem',
+                    gap: '0.85rem',
                 }}
             >
-                <div style={{ flex: '1 1 500px', minWidth: '280px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                        <span style={{ fontSize: '1.1rem' }}>🍪</span>
-                        <strong style={{ color: '#ffffff', fontSize: '0.95rem' }}>
-                            Cookie &amp; Privacy Choices
-                        </strong>
-                    </div>
-                    <p style={{ margin: 0, color: '#94a3b8' }}>
-                        We use essential cookies to operate our gaming tools, and optional cookies to analyze traffic and personalize ads via Google AdSense &amp; DoubleClick DART. You can accept all or keep essential cookies only. Learn more in our{' '}
+                <div style={{ flex: '1 1 420px', minWidth: '240px' }}>
+                    <p style={{ margin: 0, color: '#cbd5e1' }}>
+                        <strong style={{ color: '#ffffff' }}>Cookies &amp; Privacy:</strong>{' '}
+                        We use essential cookies for our tools and optional cookies for analytics &amp; ads.{' '}
                         <Link
                             href="/privacy/"
                             style={{ color: 'var(--primary, #00ff9d)', textDecoration: 'underline' }}
                         >
-                            Privacy Policy
+                            Privacy
                         </Link>{' '}
-                        and{' '}
+                        &middot;{' '}
                         <Link
                             href="/terms/"
                             style={{ color: 'var(--primary, #00ff9d)', textDecoration: 'underline' }}
                         >
-                            Terms of Service
-                        </Link>.
+                            Terms
+                        </Link>
                     </p>
                 </div>
 
@@ -177,7 +173,7 @@ export default function CookieConsentBanner() {
                     </button>
                 </div>
             </div>
-        </aside>
+        </div>
     );
 }
 

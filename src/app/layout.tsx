@@ -3,6 +3,7 @@ import { Outfit } from "next/font/google";
 import SiteChrome from "@/components/SiteChrome";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
+import WebMcpProvider from "@/components/WebMcpProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 import "./globals.css";
 
@@ -117,17 +118,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1743865545749571"
-          crossOrigin="anonymous"
-        />
+        <link rel="describedby" type="text/markdown" href="https://dcprosens.com/llms.txt" />
+        <link rel="service-desc" type="application/json" href="https://dcprosens.com/.well-known/mcp/server-card.json" />
       </head>
       <body className={`${outfit.variable}`}>
         <AuthProvider>
           <SiteChrome>{children}</SiteChrome>
           <CookieConsentBanner />
           <AnalyticsLoader />
+          <WebMcpProvider />
         </AuthProvider>
       </body>
     </html>

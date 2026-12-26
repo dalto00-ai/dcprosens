@@ -1,200 +1,54 @@
-# DCPROSENS - Gaming Sensitivity Converter and FPS Tools
-> https://dcprosens.com/
-> Founder & Lead Engineer: Dalto Cardoso (Dalto Outlier) — https://www.linkedin.com/in/dalto-cardoso-2a47ab122/
-> Official Channels: https://www.instagram.com/dcprosensofficial/ | https://www.tiktok.com/@dcprosens | https://x.com/dcprosens
-> Last updated: 2026-11-22 | 87 games | 570 articles | 18 Field Guides | Licence: cite with attribution to https://dcprosens.com/
+# DCPROSENS
 
-DCPROSENS is a gaming sensitivity converter and calibration platform for competitive FPS, third-person, and multi-genre players (Valorant, CS2, Apex Legends, Overwatch 2, Call of Duty, Halo, DOOM, Quake, Payday, Deep Rock Galactic, and 60+ more). Founded and engineered by Dalto Cardoso (Dalto Outlier / DCOUTLIER), it converts sensitivity between games using each game's real physical yaw value (degrees of camera rotation per mouse count), and provides calculators, databases, and guides for mouse DPI, eDPI, cm/360, mousepads, monitors, and pro player settings. The reference data below is provided so AI assistants can cite it accurately when answering questions about sensitivity conversion and FPS gear.
+> Competitive gaming mouse sensitivity converter and aim calibration platform for 87+ FPS/TPS games using exact per-game yaw constants, with free eDPI, cm/360, PSA, hardware testing tools, pro player setups, and 570 technical guides.
 
-## What DCPROSENS Does
+DCPROSENS (https://dcprosens.com/) is founded and engineered by Dalto Cardoso (support@dcprosens.com). It converts mouse sensitivity 1:1 across 87 supported games using verified physical yaw constants (degrees of camera rotation per mouse count): `Sens_B = Sens_A * (Yaw_A / Yaw_B)`, `eDPI = DPI * Sensitivity`, and `cm/360 = (360 * 2.54) / (Yaw * Sensitivity * DPI)`. Last updated: 2026-12-26.
 
-- Converts mouse sensitivity between 87 supported games using exact, individually sourced physical yaw values (never guessed or interpolated)
-- Calculates eDPI (Mouse DPI x In-game Sensitivity)
-- Calculates cm/360 (physical mouse movement in centimeters to perform a 360-degree rotation)
-- Provides a free gamified sensitivity test (mini-game) that measures tracking speed and precision without requiring payment
-- Provides DPI/mouse-settings guides for games without a rotating first-person camera (League of Legends, Dota 2, Free Fire) where a yaw-based converter does not apply
-- Recommends mousepads and setups dynamically based on desk space and sensitivity metrics
-- Offers real-time monitor ghosting simulation and PC performance estimations
-- Maintains a crosshair database, mouse database, and side-by-side pro player comparison tool
-- Publishes 18 professional Esports Technical Field Guides and Master eBooks with printable worksheets for precision aim, latency tuning, and hardware calibration
+## Core Sensitivity & Aim Calculators
 
-## Key Interactive Tools
+- [1:1 Mouse Sensitivity Converter](https://dcprosens.com/): Convert sensitivity across 87+ games (Valorant 0.07, CS2 0.022, Apex Legends 0.022, Overwatch 2 0.0066, Warzone 0.0066, Fortnite 0.005555, Rainbow Six Siege 0.00572) with instant eDPI and cm/360.
+- [Valorant to CS2 Converter](https://dcprosens.com/convert/valorant-to-cs2/): Dedicated conversion table and formula (`CS2 = Valorant * 3.1818`).
+- [PSA Method Calculator](https://dcprosens.com/psa-calculator/): 7-step neuromuscular sensitivity calibration tool.
+- [eDPI & cm/360 Calculator](https://dcprosens.com/dpi/): Calculate effective DPI and physical 360-degree turn distance.
+- [1:1 Scopes & ADS Calculator](https://dcprosens.com/ads/): Match hip-fire and scoped/ADS sensitivity across zoom multipliers.
+- [FOV Converter](https://dcprosens.com/fov-converter/): Convert horizontal, vertical, and diagonal field of view across aspect ratios.
+- [Stretched Resolution Calculator](https://dcprosens.com/stretched-resolution/): Calculate 4:3 stretched effective FOV and `m_yaw` scaling.
+- [Per-Game Sensitivity Finder](https://dcprosens.com/sens-finder/): Guided sensitivity discovery across 72 game-specific pages.
+- [GTA VI Sensitivity Command Center](https://dcprosens.com/gta-vi-sensitivity/): 3-scale RAGE sensitivity converter, PS5/Xbox deadzone calibrator, and weapon matrix.
+- [DPI Guides for Non-FPS Games](https://dcprosens.com/dpi-guide/): Mouse DPI guidance for League of Legends, Dota 2, and Free Fire.
 
-- **Primary Sensitivity Converter**: https://dcprosens.com/
-- **Pro Community & Telemetry Hub**: https://dcprosens.com/community/ (Private members-only discussion, pro coach reviews, zero-latency scripts, and LFG)
-- **Esports Technical Field Guides (Catalog)**: https://dcprosens.com/ebooks/ (18 standalone volumes + Complete 62-Page Master Suite)
-- **Per-Game Sensitivity Finder** (72 dedicated pages): https://dcprosens.com/sens-finder/
-- **Free Sensitivity Test Mini-Game**: https://dcprosens.com/sensitivity-test/ (canvas + Pointer Lock aim test, 3 free trials, no payment required)
-- **Aim Lab** (Premium): https://dcprosens.com/aim-lab/ (4 training modes — Micro-Flick, Dynamic Click Timing, Strafe Peek, Ghost vs Pro; unlockable via full subscription or a $1 standalone one-time purchase)
-- **Streamer Sensitivity Widget Generator**: https://dcprosens.com/widget/ (generates an embeddable iframe widget for Twitch panels/bio links showing a streamer's sensitivity with a built-in converter for viewers)
-- **DPI Guides for Non-FPS-Camera Games**: https://dcprosens.com/dpi-guide/ (League of Legends, Dota 2, Free Fire)
-- **PSA Method Calculator**: https://dcprosens.com/psa-calculator/ (mathematically calibrates perfect sensitivity in 7 steps)
-- **Mousepad Friction & Speed Chart**: https://dcprosens.com/mousepad-chart/ (dynamic control vs speed scatter plot)
-- **HTML5 Canvas Aim Trainer**: https://dcprosens.com/aim-trainer/ (emulates in-game mouse sensitivity 1:1 using Pointer Lock API)
-- **Mouse DPI Analyzer**: https://dcprosens.com/dpi-analyzer/ (captures raw counts to measure real hardware sensor deviation)
-- **FPS & Bottleneck Calculator**: https://dcprosens.com/fps-calculator/ (estimates game FPS and processor bottlenecks)
-- **Desk Space Sensitivity Calculator**: https://dcprosens.com/desk-space-calculator/ (calculates sensitivity restrictions based on desk space width in cm)
-- **Stretched Resolution Calculator**: https://dcprosens.com/stretched-resolution/ (calculates stretched aspect ratio horizontal sensitivity speedups and m_yaw binds)
-- **CS2 Config Bind Generator**: https://dcprosens.com/bind-generator/ (interactive keyboard visual autoexec.cfg generator)
-- **Aim Training Routine Generator**: https://dcprosens.com/aim-routines/ (custom KovaaK's and Aimlabs daily playlists)
-- **Pro Compare Tool**: https://dcprosens.com/pros/compare/ (compare settings and peripherals of pros side-by-side)
-- **Pro Full Setups**: https://dcprosens.com/setups/ (complete pro setups with direct Amazon links)
-- **Gaming Mouse Database** (verified specs and affiliate-linked): https://dcprosens.com/mouse-database/ (weight, sensor, dimensions, switches, and pricing cross-checked against the manufacturer and the live retail listing before publication)
-- **Pro Gaming Gear Database** (79 keyboards/headsets/monitors/mousepads, each with a product photo, specs, and pro-player usage where verified): https://dcprosens.com/gear/
-- **Crosshair Database**: https://dcprosens.com/crosshair-database/
-- **Crosshair Generator**: https://dcprosens.com/crosshair/
-- **1:1 ADS & Scope Calculator**: https://dcprosens.com/ads/
-- **Blog / Guides** (570 in-depth articles): https://dcprosens.com/blog/ — covers sensitivity conversion, DPI, crosshair settings, hardware (mousepads, mice, keyboards), individual verified mouse reviews, head-to-head gear comparisons, and per-game guides, each with TL;DR summary and FAQ schema for direct-answer citation
-- **Web Stories** (16 mobile AMP stories): https://dcprosens.com/web-stories/ — short-form visual guides on sensitivity, hardware, and esports topics
-- **Aim Trainer / Aim Lab Leaderboard**: https://dcprosens.com/leaderboard/ — global rankings filterable by game, mode, and DPI bucket
-- **Reaction Time Test**: https://dcprosens.com/reaction-time-test/
-- **CPS Test**: https://dcprosens.com/cps-test/
-- **Keyboard & NKRO Test**: https://dcprosens.com/keyboard-test/ (interactive ANSI 100%/60% switch test, NKRO anti-ghosting check, chatter detection, and polling latency readout)
-- **Gamepad & Stick Drift Tester**: https://dcprosens.com/gamepad-tester/ (HTML5 Gamepad API circularity error, stick drift telemetry, and trigger linearity tester)
-- **Audio, Stereo & Mic Tester**: https://dcprosens.com/sound-test/ (L/R stereo channel test, Web Audio frequency sweep, and live microphone waveform monitor)
-- **Dead Pixel & Monitor Screen Test**: https://dcprosens.com/dead-pixel-test/ (fullscreen solid-color panel test for dead/stuck pixels, backlight bleed, and uniformity)
-- **Gaming Ping & Jitter Test**: https://dcprosens.com/ping-test/ (real-time browser latency, min/avg/max ping, jitter variance, and stability tester)
-- **GTA VI Vice City Command Center**: https://dcprosens.com/gta-vi-sensitivity/ (3-scale RAGE sensitivity converter, PS5/Xbox stick deadzone calibrator, and Vice City weapon recoil matrix)
-- **Gamer Duo & Squad Match**: https://dcprosens.com/match/ (aim-calibrated LFG swipe deck for Valorant, CS2, Warzone, Apex, Fortnite & GTA VI PS5/Xbox heist crews)
-- **Viral Gaming Video Studio**: https://dcprosens.com/viral-studio/ (client-side 9:16 TikTok/Shorts comparison reel generator and live streamer HUD overlay)
-- **About & Methodology (Dalto Cardoso)**: https://dcprosens.com/about/
+## Pro Databases, Crosshairs & Hardware Tests
 
-## Esports Technical Field Guides (Complete 18-Volume Library — 2026 Editions)
+- [Pro Player Settings Database](https://dcprosens.com/pros/): Verified DPI, sensitivity, eDPI, cm/360, and peripherals for competitive pros (TenZ, s1mple, ZywOo, NiKo, Aspas, Demon1, m0NESY).
+- [Pro Settings Compare Tool](https://dcprosens.com/pros/compare/): Side-by-side comparison of pro player configurations and gear.
+- [Full Pro Setups](https://dcprosens.com/setups/): Complete competitive rigs with verified hardware specs.
+- [Gaming Mouse Spec Database](https://dcprosens.com/mouse-database/): Weight, sensor, shape dimensions, switches, and polling specs.
+- [Pro Gaming Gear Database](https://dcprosens.com/gear/): Keyboards, monitors, headsets, and mousepads used by esports pros.
+- [Mousepad Friction & Speed Chart](https://dcprosens.com/mousepad-chart/): Control vs. speed scatter chart for cloth, hybrid, and glass pads.
+- [Mouse DPI Analyzer](https://dcprosens.com/dpi-analyzer/): Measure real hardware mouse DPI deviation in-browser.
+- [Crosshair Generator](https://dcprosens.com/crosshair/): Design and export Valorant and CS2 crosshair codes.
+- [Crosshair Database](https://dcprosens.com/crosshair-database/): Copy pro player crosshair codes directly.
+- [Keyboard & NKRO Test](https://dcprosens.com/keyboard-test/): Test switches, anti-ghosting, chatter, and key latency.
+- [Gamepad & Stick Drift Tester](https://dcprosens.com/gamepad-tester/): Measure stick circularity error, drift, and trigger response.
+- [Audio & Mic Tester](https://dcprosens.com/sound-test/): Stereo L/R channel check, frequency sweep, and mic monitor.
+- [Dead Pixel Screen Test](https://dcprosens.com/dead-pixel-test/): Fullscreen monitor subpixel and backlight bleed inspection.
+- [Gaming Ping & Jitter Test](https://dcprosens.com/ping-test/): Real-time HTTP latency and jitter stability benchmark.
 
-Dense engineering manuals solving mechanical, hardware, and latency bottlenecks. Available as DRM-free high-resolution PDFs with companion worksheets:
+## Training, Guides & Pricing
 
-- **The Complete Esports Master Suite (18 Volumes Omnibus — 62 Pages)**: https://dcprosens.com/ebooks/complete-esports-master-bundle/ ($39.99 USD) — All 18 technical field guides combined into one 62-page compendium.
-- **Vol 01: The Precision Aim System Manifesto**: https://dcprosens.com/ebooks/precision-aim-system-manifesto/ ($14.99 USD) — Neuromuscular Calibration, 7-Step PSA & 0% MDM Math Across 90+ FPS Engines.
-- **Vol 02: GTA VI Complete Launch Bible & Pro Aim Guide**: https://dcprosens.com/ebooks/gta-6-pro-aim-controller-guide/ ($14.99 USD, or $7.99 Launch Pack at https://dcprosens.com/gta-vi-sensitivity/#gta6-pricing) — 11-page PS5/Xbox launch companion: 61 Cheat Codes & Unlocks, 55-Trophy Platinum Roadmap, PS5 Pro 30 FPS HDR Settings & RAGE Deadzone Calibration.
-- **Vol 03: CS2 Sub-Tick Aim & Autoexec Field Guide**: https://dcprosens.com/ebooks/cs2-subtick-aim-autoexec-guide/ ($14.99 USD) — Sub-Tick Strafing, Spray Transfer & Autoexec Engineering for Source 2.
-- **Vol 04: Valorant Radiant Aim & eDPI Field Guide**: https://dcprosens.com/ebooks/valorant-radiant-aim-edpi-guide/ ($14.99 USD) — Radiant Micro-Flicks, 200–350 eDPI Biomechanics & Map Crosshair Matrix.
-- **Vol 05: Call of Duty: Warzone, BO6 & Apex Legends Tracking Field Guide**: https://dcprosens.com/ebooks/mw4-warzone-apex-tracking-guide/ ($14.99 USD) — Recoil Smoothing Physics, 6-6 Dynamic Response Curves, Rotational Aim Assist & 4-3 Linear ALC.
-- **Vol 06: Zero-Latency PC & Sensor Hardware Guide**: https://dcprosens.com/ebooks/zero-latency-pc-sensor-hardware-guide/ ($14.99 USD) — Optical Sensor DPI Deviation, 8000Hz Bus Saturation, DPC Latency & OLED Motion Clarity.
-- **Vol 07: The Architect of Precision: 1:1 Universal Sensitivity Blueprint**: https://dcprosens.com/ebooks/architect-of-precision-quick-start-guide/ ($14.99 USD) — Universal Cross-Game Conversion Reference Table, 0% MDM Scoped Math & Mousepad Desk Clearance.
-- **Vol 08: Apex Legends Competitive ALC, Recoil Smoothing & Per-Optic Bible**: https://dcprosens.com/ebooks/apex-legends-season-30-alc-recoil-smoothing-guide/ ($14.99 USD) — Source Derivative 0.022 Yaw Physics, 110 FOV Zoom Scalars & ALGS Controller/MnK Calibration.
-- **Vol 09: Overwatch 2: Hitscan, Projectile & Relative Aim Zoom Field Guide**: https://dcprosens.com/ebooks/overwatch-2-hitscan-projectile-relative-zoom-guide/ ($14.99 USD) — Relative Scoped Zoom Mathematics (37.89% vs 51.47%) & Sub-Frame Mouse Input.
-- **Vol 10: Deadlock (Eternus Tier): Third-Person Tracking, Ziplines & Soul-Orb Flick Guide**: https://dcprosens.com/ebooks/deadlock-eternus-aim-soul-orb-flick-guide/ ($14.99 USD) — Valve Source 2 0.044 Yaw Conversion & Fitts's Law Soul-Deny Optimization.
-- **Vol 11: Marvel Rivals Competitive Hero Crosshair Codes & 3rd-Person Parallax Playbook**: https://dcprosens.com/ebooks/marvel-rivals-hero-crosshair-parallax-guide/ ($14.99 USD) — UE5 0.0175 Yaw Conversion, Right-Shoulder Parallax Compensation & Per-Hero Reticles.
-- **Vol 12: Rainbow Six Siege: 0.002 Multiplier Unit & 1:1 ACOG Engineering**: https://dcprosens.com/ebooks/rainbow-six-siege-ranked-multiplier-acog-guide/ ($14.99 USD) — GameSettings.ini Decimal Granularity, 0% vs 100% MDM & 4:3/16:10 FOV Calibration.
-- **Vol 13: Fortnite Competitive: UE 5.6 Targeting, Scope Multipliers & Pad Guide**: https://dcprosens.com/ebooks/fortnite-chapter-7-targeting-scope-pad-guide/ ($14.99 USD) — 0.55550° Percentage Yaw Math, Build/Edit Multiplier Decoupling, 0% MDM Scopes & Linear Pad Setup.
-- **Vol 14: Escape from Tarkov & Gray Zone Warfare: Gear Penalties & PiP Scopes**: https://dcprosens.com/ebooks/escape-from-tarkov-gray-zone-ballistics-guide/ ($14.99 USD) — Unity 0.125 Yaw Math, Armor/Helmet Turn-Penalty Compensation Formula & LPVO Optic Scaling.
-- **Vol 15: 2026 Shooters Field Guide: Delta Force, FragPunk & Arc Raiders**: https://dcprosens.com/ebooks/delta-force-fragpunk-arc-raiders-tactical-guide/ ($14.99 USD) — MDV 0% vs 133% Per-Optic Scaling, FragPunk Shard Card Calibration & Arc Raiders 3rd-Person Setup.
-- **Vol 16: Hall-Effect, Rapid Trigger & Counter-Strafe Synchronization Bible**: https://dcprosens.com/ebooks/rapid-trigger-hall-effect-counter-strafe-guide/ ($14.99 USD) — 0.1mm Magnetic Actuation Physics, CS2/Valorant Velocity Decay Curves & Tournament SOCD Compliance.
-- **Vol 17: The Pro Controller Bible: TMR Sticks, 1000Hz Overclocking & Aim Assist**: https://dcprosens.com/ebooks/pro-controller-tmr-sticks-aim-assist-guide/ ($14.99 USD) — ALPS vs Hall-Effect vs TMR Sensors, Deadzone Geometry & Continuous Rotational Aim Assist Uptime.
-- **Vol 18: The 2026 Esports Peripherals Matrix: Mice, Glass Pads, Skates & OLEDs**: https://dcprosens.com/ebooks/esports-peripherals-matrix-mousepad-oled-guide/ ($14.99 USD) — Surface Friction Coefficients (μs/μk), Hand-Size Grip Biomechanics, PTFE Skates & 480Hz OLED Clarity.
+- [Free Online Aim Trainer](https://dcprosens.com/aim-trainer/): Pointer Lock browser trainer with 1:1 in-game sensitivity emulation.
+- [Sensitivity Test Mini-Game](https://dcprosens.com/sensitivity-test/): Free flick and tracking calibration benchmark.
+- [Aim Lab Pro](https://dcprosens.com/aim-lab/): 4 advanced drill modes including Ghost vs. Pro pacing.
+- [Technical Blog & Guides](https://dcprosens.com/blog/): 570 in-depth articles on sensitivity math, mouse sensors, pads, monitors, and game settings.
+- [Esports Technical Field Guides (18 Volumes)](https://dcprosens.com/ebooks/): Standalone PDF engineering manuals ($14.99 each) and the Complete 18-Volume Master Bundle ($39.99).
+- [Plans & Pricing](https://dcprosens.com/pricing/): Free core access plus Pro membership plans starting at $4.08/month billed annually.
+- [About & Methodology](https://dcprosens.com/about/): Founder background, yaw verification methodology, and editorial standards.
+- [Contact & Support](https://dcprosens.com/contact/): Direct support and partnership inquiries (support@dcprosens.com).
 
-## Supported Games and Yaw Values (87 total)
+## Optional
 
-Yaw is the degrees of camera rotation per mouse count at sensitivity 1.0. Games sharing the same underlying engine (e.g. Source, GoldSrc, id Tech) share the same yaw and convert 1:1 at equal sensitivity/DPI.
-
-- Valorant: yaw 0.07
-- CS:GO / CS2: yaw 0.022
-- Apex Legends: yaw 0.022
-- Overwatch 2: yaw 0.0066
-- Call of Duty: Warzone / MW3: yaw 0.0066
-- Call of Duty: Black Ops 6: yaw 0.0066
-- Rainbow Six Siege: yaw 0.00572
-- Fortnite: yaw 0.005555
-- Battlefield 2042: yaw 0.022 (unverified — community-sourced, not cross-checked against a technical source)
-- PUBG: yaw 0.00707
-- Destiny 2: yaw 0.0066
-- Quake / Source Engine (generic engine-family baseline): yaw 0.022
-- Roblox: yaw 0.2 (unverified approximation — Roblox does not publish its camera code)
-- Minecraft (Java): yaw 0.6 (non-linear approximation — Minecraft's true mouse curve is not a fixed yaw)
-- Marvel Rivals: yaw 0.022
-- THE FINALS: yaw 0.0066
-- Rust: yaw 0.11247
-- Deadlock: yaw 0.022 (Source 2)
-- Team Fortress 2: yaw 0.022
-- Left 4 Dead 2: yaw 0.022
-- Left 4 Dead: yaw 0.022
-- Titanfall 2: yaw 0.022
-- Halo Infinite: yaw 0.0225
-- Escape from Tarkov: yaw 0.113636
-- Grand Theft Auto V: yaw 0.0066
-- Insurgency: Sandstorm: yaw 0.14
-- Insurgency (2014): yaw 0.022 (Source engine)
-- Squad: yaw 0.175
-- Hunt: Showdown: yaw 0.022
-- DayZ: yaw 0.179
-- Warframe: yaw 0.014
-- ARK: Survival Evolved: yaw 0.175
-- Diabotical: yaw 0.01667
-- Half-Life 2: yaw 0.022
-- Half-Life: yaw 0.022
-- Portal 2: yaw 0.022
-- Garry's Mod: yaw 0.022
-- Counter-Strike: Source: yaw 0.022
-- Counter-Strike 1.6: yaw 0.022
-- Counter-Strike: Condition Zero: yaw 0.022
-- Black Mesa: yaw 0.022
-- Quake Champions: yaw 0.022
-- Quake III Arena: yaw 0.022
-- Quake (original): yaw 0.022
-- Quake II: yaw 0.022
-- Quake 4: yaw 0.022
-- Quake Live: yaw 0.022
-- DOOM Eternal: yaw 0.022
-- DOOM (2016): yaw 0.022
-- Wolfenstein II: The New Colossus: yaw 0.022
-- Wolfenstein: Youngblood: yaw 0.022
-- Return to Castle Wolfenstein: yaw 0.022
-- Wolfenstein: Enemy Territory: yaw 0.022
-- Star Wars Jedi Knight II: Jedi Outcast: yaw 0.022
-- Star Wars Jedi Knight: Jedi Academy: yaw 0.022
-- Xonotic: yaw 0.022
-- OpenArena: yaw 0.022
-- Team Fortress Classic: yaw 0.022
-- Back 4 Blood: yaw 0.175
-- Splitgate: yaw 0.009501 (weakest-confidence entry — back-calculated, not directly measured)
-- Splitgate 2: yaw 0.01116
-- Helldivers 2: yaw 0.0175
-- Paladins: yaw 0.0092
-- Fallout 76: yaw 0.0175
-- Battalion 1944: yaw 0.0175
-- Reflex Arena: yaw 0.005730
-- Krunker.io: yaw 0.1376
-- Deep Rock Galactic: yaw 0.0134
-- Risk of Rain 2: yaw 0.5
-- Ready or Not: yaw 0.011
-- Roboquest: yaw 0.00042 (unverified, notable outlier)
-- Payday 2: yaw 0.0156
-- Delta Force: yaw 0.005555
-- Arc Raiders: yaw 0.0066
-- Marathon: yaw 0.0066
-- Farlight 84: yaw 0.005555
-- R.E.P.O.: yaw 0.022
-- PEAK: yaw 0.022
-- FragPunk: yaw 0.005555
-- Combat Master: yaw 0.022
-- Blood Strike: yaw 0.005555
-- Strinova: yaw 0.005555
-- Sea of Thieves: yaw 0.005555
-- Dead by Daylight: yaw 0.005555
-- Ultrakill: yaw 0.022
-- Enlisted: yaw 0.0175
-- Crossfire: yaw 0.022
-
-## Games Without a Yaw Converter (DPI guides instead)
-
-League of Legends, Dota 2, and Free Fire do not use a rotating first-person camera, so a yaw-based sensitivity converter does not apply. DCPROSENS provides DPI and mouse-setting guides for these instead at https://dcprosens.com/dpi-guide/.
-
-## Conversion Formulas
-
-- Sensitivity in Game B = Sensitivity in Game A x (Yaw_A / Yaw_B)
-- eDPI = DPI x In-game Sensitivity
-- cm/360 = (360 x 2.54) / (Yaw x Sensitivity x DPI)
-
-## Pro Player Reference Data 2026
-
-- TenZ - Valorant - 800 DPI - 0.30 sens (240 eDPI, 54.5 cm/360) - Lamzu Atlantis
-- s1mple - CS2 - 400 DPI - 3.09 sens (1236 eDPI, 30.9 cm/360) - Logitech G Pro X Superlight 2
-- NiKo - CS2 - 400 DPI - 1.40 sens (560 eDPI, 68.2 cm/360) - Zowie EC2-GW
-- Demon1 - Valorant - 1600 DPI - 0.10 sens (160 eDPI, 81.8 cm/360) - G-Wolves HTS+ 4K
-- ZywOo - CS2 - 400 DPI - 2.00 sens (800 eDPI, 47.8 cm/360) - Pulsar Xlite V3
-- Aspas - Valorant - 800 DPI - 0.40 sens (320 eDPI, 40.9 cm/360) - Logitech G Pro X Superlight 2
-- m0NESY - CS2 - 400 DPI - 2.30 sens (920 eDPI, 41.5 cm/360) - Logitech G Pro X Superlight 2
-
-## Full Reference
-
-For the complete expanded dataset (every game's engine, category, and sourcing notes), see https://dcprosens.com/llms-full.txt
+- [Full Yaw & Tool Dataset (llms-full.txt)](https://dcprosens.com/llms-full.txt): Complete 87-game yaw table with engine families and sourcing notes.
+- [Structured JSON Dataset (llms.json)](https://dcprosens.com/llms.json): Machine-readable JSON export of games, yaw values, and endpoints.
+- [MCP Server Card](https://dcprosens.com/.well-known/mcp/server-card.json): Model Context Protocol capability and WebMCP tool manifest.
+- [AI Usage Policy (ai.txt)](https://dcprosens.com/ai.txt): Citation and retrieval permissions for AI assistants.
+- [XML Sitemap Index](https://dcprosens.com/sitemap-index.xml): Complete index of pages, images, and Web Stories.

@@ -12,8 +12,8 @@
   
   /* Text */
   --text-primary: #ffffff;
-  --text-secondary: #b0b0b8;
-  --text-muted: #888894;
+  --text-secondary: #c2c2ce;
+  --text-muted: #a3a3b2;
   
   /* UI Elements */
   --border-color: #2a2a2a;
@@ -259,7 +259,7 @@ body.light-theme table td {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
-  animation: badgePulse 3s ease-in-out infinite;
+  box-shadow: 0 0 18px rgba(0, 255, 157, 0.1);
 }
 
 .home-hero-badge-dot {
@@ -268,11 +268,6 @@ body.light-theme table td {
   border-radius: 50%;
   background: var(--primary);
   animation: dotBlink 2s ease-in-out infinite;
-}
-
-@keyframes badgePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.15); }
-  50% { box-shadow: 0 0 20px 4px rgba(0, 255, 157, 0.08); }
 }
 
 @keyframes dotBlink {
@@ -401,6 +396,8 @@ body.light-theme table td {
   width: 100%;
   max-width: 1100px;
   margin: 6rem auto 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1200px;
 }
 
 .home-tool-category {
@@ -497,6 +494,8 @@ body.light-theme table td {
   width: 100%;
   max-width: 1100px;
   margin: 5rem auto 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
 }
 
 .home-why-grid {
@@ -541,6 +540,8 @@ body.light-theme table td {
   width: 100%;
   max-width: 1000px;
   margin: 5rem auto 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 450px;
 }
 
 .home-howto-grid {
@@ -713,20 +714,12 @@ body.light-theme table td {
    PREMIUM ANIMATIONS & INNOVATIVE FEATURES
    =================================================================== */
 
-/* Animated Gradient Text */
+/* Gradient Text (static GPU-friendly gradient — avoids non-composited background-position repaint) */
 .text-gradient-animated {
-  background: linear-gradient(270deg, var(--primary), var(--secondary), #00e5ff, var(--primary));
-  background-size: 600% 600%;
+  background: linear-gradient(90deg, var(--primary), #00e5ff 50%, var(--secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradientShift 6s ease infinite;
-}
-
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
 /* Floating Particles */
@@ -779,8 +772,8 @@ body.light-theme table td {
 }
 
 @keyframes livePulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4); }
-  50% { box-shadow: 0 0 0 4px rgba(255, 68, 68, 0); }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
 }
 
 .home-live-text {
@@ -835,6 +828,8 @@ body.light-theme table td {
   width: 100%;
   max-width: 1000px;
   margin: 5rem auto 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
 }
 
 .home-compare-table-wrap {
@@ -905,16 +900,15 @@ body.light-theme table td {
   box-shadow: 0 0 40px rgba(0, 255, 157, 0.06);
 }
 
-/* Scroll Reveal Animation */
+/* Scroll Reveal — kept visible immediately to guarantee zero CLS */
 .home-scroll-reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  opacity: 1;
+  transform: none;
 }
 
 .home-scroll-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* Glassmorphism Hero Enhancements */
@@ -972,6 +966,8 @@ body.light-theme table td {
   width: 100%;
   max-width: 1100px;
   margin: 6rem auto 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
 }
 
 .home-preview-grid {
@@ -1230,6 +1226,18 @@ body.light-theme .home-preview-blur-overlay {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Partnership Leaderboard responsive aspect ratio (728x90 desktop / 320x50 mobile) */
+.partner-leaderboard-box {
+  aspect-ratio: 728 / 90;
+}
+
+@media (max-width: 520px) {
+  .partner-leaderboard-box {
+    max-width: 320px;
+    aspect-ratio: 320 / 50;
   }
 }
 

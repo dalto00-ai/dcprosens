@@ -1,45 +1,12 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 
 /* ======================================================
-   ANIMATED COUNTER — Numbers count up when visible
+   ANIMATED COUNTER — Renders real figure immediately (zero CLS / SEO-ready)
    ====================================================== */
 export function AnimatedCounter({ target, suffix = '', prefix = '' }: { target: number; suffix?: string; prefix?: string }) {
-    const [count, setCount] = useState(0);
-    const ref = useRef<HTMLSpanElement>(null);
-    const hasAnimated = useRef(false);
-
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting && !hasAnimated.current) {
-                    hasAnimated.current = true;
-                    const duration = 2000;
-                    const startTime = performance.now();
-
-                    const animate = (currentTime: number) => {
-                        const elapsed = currentTime - startTime;
-                        const progress = Math.min(elapsed / duration, 1);
-                        // Easing: ease-out cubic
-                        const eased = 1 - Math.pow(1 - progress, 3);
-                        setCount(Math.floor(eased * target));
-                        if (progress < 1) requestAnimationFrame(animate);
-                    };
-                    requestAnimationFrame(animate);
-                }
-            },
-            { threshold: 0.3 }
-        );
-
-        observer.observe(el);
-        return () => observer.disconnect();
-    }, [target]);
-
-    return <span ref={ref}>{prefix}{count}{suffix}</span>;
+    return <span>{prefix}{target}{suffix}</span>;
 }
 
 /* ======================================================
@@ -60,16 +27,24 @@ export function FloatingParticles() {
     const [particles, setParticles] = useState<React.CSSProperties[] | null>(null);
 
     useEffect(() => {
+        // Skip decorative particles on mobile viewports or when reduced motion is preferred
+        if (
+            typeof window === 'undefined' ||
+            window.innerWidth < 768 ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+            return;
+        }
         // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional: only known after mount
         setParticles(
-            Array.from({ length: 20 }).map(() => ({
+            Array.from({ length: 8 }).map(() => ({
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
                 animationDelay: `${Math.random() * 6}s`,
-                animationDuration: `${4 + Math.random() * 8}s`,
-                width: `${2 + Math.random() * 4}px`,
-                height: `${2 + Math.random() * 4}px`,
-                opacity: 0.15 + Math.random() * 0.25,
+                animationDuration: `${6 + Math.random() * 6}s`,
+                width: `${2 + Math.random() * 3}px`,
+                height: `${2 + Math.random() * 3}px`,
+                opacity: 0.15 + Math.random() * 0.2,
             }))
         );
     }, []);
@@ -143,35 +118,11 @@ export function CompetitorTable() {
 }
 
 /* ======================================================
-   SCROLL REVEAL WRAPPER — Fade-in on scroll
+   SCROLL REVEAL WRAPPER — Renders visibly without layout shift (zero CLS)
    ====================================================== */
 export function ScrollReveal({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-    const ref = useRef<HTMLDivElement>(null);
-    const [isVisible, setIsVisible] = useState(false);
-
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting) {
-                    setIsVisible(true);
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.1 }
-        );
-
-        observer.observe(el);
-        return () => observer.disconnect();
-    }, []);
-
     return (
-        <div
-            ref={ref}
-            className={`home-scroll-reveal ${isVisible ? 'home-scroll-visible' : ''} ${className}`}
-        >
+        <div className={`home-scroll-reveal home-scroll-visible ${className}`}>
             {children}
         </div>
     );

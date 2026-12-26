@@ -20,17 +20,35 @@ export default function AnalyticsLoader() {
     // Always capture first-touch / session UTMs & referrer on landing before any navigation
     captureAttribution();
 
-    let loaded = false;
+    let analyticsLoaded = false;
+    let adsenseLoaded = false;
 
-    const loadAnalytics = () => {
-      if (loaded) return;
-      loaded = true;
+    const loadAdSense = () => {
+      if (adsenseLoaded) return;
+      adsenseLoaded = true;
+      if (!document.querySelector('script[data-adsense-loaded="1"]')) {
+        const adsScript = document.createElement("script");
+        adsScript.async = true;
+        adsScript.crossOrigin = "anonymous";
+        adsScript.dataset.adsenseLoaded = "1";
+        adsScript.src =
+          "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1743865545749571";
+        document.head.appendChild(adsScript);
+      }
+    };
 
-      window.removeEventListener("scroll", loadAnalytics);
-      window.removeEventListener("click", loadAnalytics);
-      window.removeEventListener("mousemove", loadAnalytics);
-      window.removeEventListener("keydown", loadAnalytics);
-      window.removeEventListener("touchstart", loadAnalytics);
+    const loadAnalytics = (triggeredByUser = false) => {
+      if (triggeredByUser) {
+        loadAdSense();
+      }
+      if (analyticsLoaded) return;
+      analyticsLoaded = true;
+
+      window.removeEventListener("scroll", onUserInteract);
+      window.removeEventListener("pointerdown", onUserInteract);
+      window.removeEventListener("mousemove", onUserInteract);
+      window.removeEventListener("keydown", onUserInteract);
+      window.removeEventListener("touchstart", onUserInteract);
 
       // 1. Initialize dataLayer, gtag(), and regional Consent Mode v2 defaults
       const gtmInline = document.createElement("script");
@@ -90,14 +108,18 @@ export default function AnalyticsLoader() {
       document.head.appendChild(gtmScript);
     };
 
-    window.addEventListener("scroll", loadAnalytics, { passive: true });
-    window.addEventListener("click", loadAnalytics, { passive: true });
-    window.addEventListener("mousemove", loadAnalytics, { passive: true });
-    window.addEventListener("keydown", loadAnalytics, { passive: true });
-    window.addEventListener("touchstart", loadAnalytics, { passive: true });
+    const onUserInteract = () => loadAnalytics(true);
 
-    // Load quickly (1.2s fallback) so short visits and direct landing sessions are recorded
-    const timeoutId = setTimeout(loadAnalytics, 1200);
+    window.addEventListener("scroll", onUserInteract, { passive: true });
+    window.addEventListener("pointerdown", onUserInteract, { passive: true });
+    window.addEventListener("mousemove", onUserInteract, { passive: true });
+    window.addEventListener("keydown", onUserInteract, { passive: true });
+    window.addEventListener("touchstart", onUserInteract, { passive: true });
+
+    // Load GA4+GTM after first paint settles (3.8s) and AdSense after TTI (6.5s)
+    // unless a real visitor interacts first (in which case both load immediately).
+    const analyticsTimeoutId = setTimeout(() => loadAnalytics(false), 3800);
+    const adsenseTimeoutId = setTimeout(loadAdSense, 6500);
 
     // Site-wide delegated click tracking for Amazon affiliate links (dcprosens-20)
     // and internal monetization CTAs (/ebooks/, /pricing/) so GA4 always shows
@@ -148,13 +170,14 @@ export default function AnalyticsLoader() {
     document.addEventListener("click", handleRevenueClick, { capture: true });
 
     return () => {
-      clearTimeout(timeoutId);
+      clearTimeout(analyticsTimeoutId);
+      clearTimeout(adsenseTimeoutId);
       document.removeEventListener("click", handleRevenueClick, { capture: true });
-      window.removeEventListener("scroll", loadAnalytics);
-      window.removeEventListener("click", loadAnalytics);
-      window.removeEventListener("mousemove", loadAnalytics);
-      window.removeEventListener("keydown", loadAnalytics);
-      window.removeEventListener("touchstart", loadAnalytics);
+      window.removeEventListener("scroll", onUserInteract);
+      window.removeEventListener("pointerdown", onUserInteract);
+      window.removeEventListener("mousemove", onUserInteract);
+      window.removeEventListener("keydown", onUserInteract);
+      window.removeEventListener("touchstart", onUserInteract);
     };
   }, []);
 

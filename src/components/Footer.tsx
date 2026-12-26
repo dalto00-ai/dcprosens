@@ -156,6 +156,12 @@ export default function Footer() {
                     </a>
                 </div>
                 <p>&copy; {new Date().getFullYear()} DCPROSENS. All rights reserved.</p>
+                <p style={{ marginTop: '0.4rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                    Support &amp; Partnerships:{' '}
+                    <a href="mailto:support@dcprosens.com" style={{ color: 'var(--primary)', fontWeight: 600 }}>
+                        support@dcprosens.com
+                    </a>
+                </p>
                 <p className={styles.powered} style={{ marginTop: '0.5rem', fontSize: '0.85rem' }}>
                     Founded &amp; engineered by{' '}
                     <a href="https://www.linkedin.com/in/dalto-cardoso-2a47ab122/" target="_blank" rel="me noopener noreferrer" style={{ color: 'var(--primary)', fontWeight: 600 }}>

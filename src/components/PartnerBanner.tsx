@@ -16,14 +16,14 @@ const LEADERBOARD_ITEMS: BannerItem[] = [
   {
     desktopImage: '/partners/amazon-728x90.webp',
     mobileImage: '/partners/amazon-320x50.webp',
-    linkUrl: '/deals',
+    linkUrl: '/deals/',
     altText: 'DCPROSENS - Upgrade Your Setup on Amazon',
     tag: 'Amazon Gaming',
   },
   {
     desktopImage: '/partners/brands-728x90.webp',
     mobileImage: '/partners/brands-320x50.webp',
-    linkUrl: '/advertise',
+    linkUrl: '/advertise/',
     altText: 'DCPROSENS - Put Your Brand in the Spotlight - Advertise With Us',
     tag: 'Advertise With Us',
   },
@@ -32,13 +32,13 @@ const LEADERBOARD_ITEMS: BannerItem[] = [
 const INCONTENT_ITEMS: BannerItem[] = [
   {
     image: '/partners/amazon-300x250.webp',
-    linkUrl: '/deals',
+    linkUrl: '/deals/',
     altText: 'DCPROSENS - Upgrade Your Gaming Setup on Amazon',
     tag: 'Amazon Deals',
   },
   {
     image: '/partners/brands-300x250.webp',
-    linkUrl: '/advertise',
+    linkUrl: '/advertise/',
     altText: 'DCPROSENS - Put Your Brand in the Spotlight - Advertise With Us',
     tag: 'Advertise With Us',
   },
@@ -47,13 +47,13 @@ const INCONTENT_ITEMS: BannerItem[] = [
 const SKYSCRAPER_ITEMS: BannerItem[] = [
   {
     image: '/partners/amazon-160x600.webp',
-    linkUrl: '/deals',
+    linkUrl: '/deals/',
     altText: 'DCPROSENS - Upgrade Your Setup on Amazon',
     tag: 'Amazon Gear',
   },
   {
     image: '/partners/brands-160x600.webp',
-    linkUrl: '/advertise',
+    linkUrl: '/advertise/',
     altText: 'DCPROSENS - Put Your Brand in the Spotlight - Advertise With Us',
     tag: 'Advertise With Us',
   },
@@ -97,16 +97,15 @@ export default function PartnerBanner({ slot, className, initialIndex = 0 }: Par
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.25rem' }}>
           <span
             style={{
-              fontSize: '0.62rem',
-              color: 'var(--text-secondary, #8a8a8a)',
+              fontSize: '0.68rem',
+              color: '#b4b4c4',
               textTransform: 'uppercase',
               letterSpacing: '0.12em',
-              opacity: 0.7,
             }}
           >
             Sponsored • {LEADERBOARD_ITEMS[index].tag}
           </span>
-          <span style={{ fontSize: '0.55rem', opacity: 0.4 }}>•</span>
+          <span aria-hidden="true" style={{ fontSize: '0.55rem', color: '#9a9aaa' }}>•</span>
           <div style={{ display: 'flex', gap: '4px' }}>
             <span
               style={{
@@ -131,11 +130,11 @@ export default function PartnerBanner({ slot, className, initialIndex = 0 }: Par
 
         {/* Container fixo para zero Cumulative Layout Shift (CLS) */}
         <div
+          className="partner-leaderboard-box"
           style={{
             position: 'relative',
             width: '100%',
             maxWidth: '728px',
-            aspectRatio: '728 / 90',
             borderRadius: '8px',
             overflow: 'hidden',
             border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -167,7 +166,9 @@ export default function PartnerBanner({ slot, className, initialIndex = 0 }: Par
                     width={728}
                     height={90}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                    loading="eager"
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority="low"
                   />
                 </picture>
               </Link>
@@ -197,16 +198,15 @@ export default function PartnerBanner({ slot, className, initialIndex = 0 }: Par
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.35rem' }}>
           <span
             style={{
-              fontSize: '0.62rem',
-              color: 'var(--text-secondary, #8a8a8a)',
+              fontSize: '0.68rem',
+              color: '#b4b4c4',
               textTransform: 'uppercase',
               letterSpacing: '0.12em',
-              opacity: 0.7,
             }}
           >
             Sponsored • {INCONTENT_ITEMS[index].tag}
           </span>
-          <span style={{ fontSize: '0.55rem', opacity: 0.4 }}>•</span>
+          <span aria-hidden="true" style={{ fontSize: '0.55rem', color: '#9a9aaa' }}>•</span>
           <div style={{ display: 'flex', gap: '4px' }}>
             <span
               style={{
@@ -262,6 +262,8 @@ export default function PartnerBanner({ slot, className, initialIndex = 0 }: Par
                   height={250}
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                 />
               </Link>
             );
@@ -287,12 +289,11 @@ export default function PartnerBanner({ slot, className, initialIndex = 0 }: Par
       >
         <span
           style={{
-            fontSize: '0.65rem',
-            color: 'var(--text-secondary, #8a8a8a)',
+            fontSize: '0.68rem',
+            color: '#b4b4c4',
             textTransform: 'uppercase',
             letterSpacing: '0.14em',
             marginBottom: '1rem',
-            opacity: 0.6,
           }}
         >
           Official Partners & Sponsorships
@@ -386,6 +387,8 @@ function AnimatedSquareBanner({ items, startIndex }: { items: BannerItem[]; star
               height={250}
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               loading="lazy"
+              decoding="async"
+              fetchPriority="low"
             />
           </Link>
         );
@@ -413,11 +416,10 @@ function AnimatedSkyscraperBanner({ items, startIndex }: { items: BannerItem[]; 
         style={{
           display: 'block',
           textAlign: 'center',
-          fontSize: '0.6rem',
+          fontSize: '0.65rem',
           letterSpacing: '0.12em',
           textTransform: 'uppercase',
-          color: 'var(--text-secondary, #8a8a8a)',
-          opacity: 0.6,
+          color: '#b4b4c4',
           marginBottom: '0.3rem',
         }}
       >
@@ -456,6 +458,8 @@ function AnimatedSkyscraperBanner({ items, startIndex }: { items: BannerItem[]; 
                 height={600}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 loading="lazy"
+                decoding="async"
+                fetchPriority="low"
               />
             </Link>
           );

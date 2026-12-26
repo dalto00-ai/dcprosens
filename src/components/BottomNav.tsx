@@ -8,7 +8,7 @@ export default function BottomNav() {
     const pathname = usePathname();
 
     return (
-        <div className={styles.bottomNav} role="navigation" aria-label="Mobile Navigation">
+        <nav className={styles.bottomNav} aria-label="Mobile">
             <Link 
                 href="/" 
                 className={`${styles.navItem} ${pathname === '/' ? styles.active : ''}`}
@@ -48,6 +48,6 @@ export default function BottomNav() {
                 <span className={styles.navIcon}>📰</span>
                 <span className={styles.navLabel}>Blog</span>
             </Link>
-        </div>
+        </nav>
     );
 }
