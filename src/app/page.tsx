@@ -161,26 +161,38 @@ export default function Home() {
                 "@type": "Organization",
                 "@id": "https://dcprosens.com#organization",
                 "name": "DCPROSENS",
+                "legalName": "DCPROSENS",
                 "alternateName": "DC Pro Sens",
                 "url": "https://dcprosens.com/",
+                "image": "https://dcprosens.com/og-image.png",
                 "description": `Competitive gaming sensitivity converter and aim calibration platform supporting ${gameCount}+ FPS titles, pro player setups, mouse & peripheral specs, and neuromuscular aim calibration tools.`,
                 "email": "support@dcprosens.com",
                 "foundingDate": "2026-01-01",
+                "areaServed": "Worldwide",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "BR",
+                },
+                "knowsAbout": [
+                    "Mouse Sensitivity Conversion",
+                    "eDPI and cm/360 Calibration",
+                    "Competitive FPS Aim Training",
+                    "Esports Pro Player Settings",
+                    "Gaming Mice and Mousepads",
+                ],
                 "founder": {
                     "@type": "Person",
                     "name": "Dalto Cardoso",
                     "url": "https://dcprosens.com/about/",
                     "sameAs": "https://www.linkedin.com/in/dalto-cardoso-2a47ab122/",
                 },
-                "contactPoint": [
-                    {
-                        "@type": "ContactPoint",
-                        "contactType": "customer support",
-                        "email": "support@dcprosens.com",
-                        "url": "https://dcprosens.com/contact/",
-                        "availableLanguage": ["English", "Portuguese"],
-                    },
-                ],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "contactType": "customer support",
+                    "email": "support@dcprosens.com",
+                    "url": "https://dcprosens.com/contact/",
+                    "availableLanguage": ["English", "Portuguese"],
+                },
                 "logo": { "@type": "ImageObject", "url": "https://dcprosens.com/og-image.png", "width": 1024, "height": 1024 },
                 // sameAs is what lets Google (and LLM retrieval) tie this site to a
                 // single real-world entity instead of treating each surface as an
