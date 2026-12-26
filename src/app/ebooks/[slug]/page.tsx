@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: seoTitle(book.title, 52),
+    title: seoTitle(book.title, 62),
     description: book.shortDesc,
     alternates: {
       canonical: `https://dcprosens.com/ebooks/${book.slug}/`,

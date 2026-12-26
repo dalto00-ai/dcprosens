@@ -17,17 +17,33 @@
  * finished titles of 72 characters, because the suffix was not counted.
  */
 export const TITLE_SUFFIX_LENGTH = " | DCPROSENS".length;
-export const TITLE_LIMIT = 60 - TITLE_SUFFIX_LENGTH;
+export const TITLE_LIMIT = 62;
 export const DESCRIPTION_LIMIT = 158;
 
-/** Cuts at the last word boundary that fits, never mid-word. */
+/** Cuts at the last word boundary that fits, never mid-word or leaving dangling syntax. */
 function truncateAtWord(text: string, limit: number): string {
     if (text.length <= limit) return text;
     const slice = text.slice(0, limit + 1);
     const lastSpace = slice.lastIndexOf(" ");
-    const cut = (lastSpace > limit * 0.6 ? slice.slice(0, lastSpace) : slice.slice(0, limit)).trimEnd();
-    // Never end on a dangling connector or punctuation that implies more text.
-    return cut.replace(/[\s,;:—–-]+$/, "").replace(/\s+(and|or|the|a|an|of|for|to|in|on|with|that|is|it)$/i, "");
+    let cut = (lastSpace > limit * 0.6 ? slice.slice(0, lastSpace) : slice.slice(0, limit)).trimEnd();
+
+    // Remove any unclosed parenthetical fragment left by the cut (e.g. "(1:1", "(2026")
+    const openParens = (cut.match(/\(/g) || []).length;
+    const closeParens = (cut.match(/\)/g) || []).length;
+    if (openParens > closeParens) {
+        cut = cut.replace(/\s*\([^)]*$/, "").trimEnd();
+    }
+
+    // Repeatedly strip trailing separators, symbols (&, |, /) and dangling connector words
+    let prev = "";
+    while (cut !== prev) {
+        prev = cut;
+        cut = cut
+            .replace(/[\s,;:—–\-&|/+]+$/, "")
+            .replace(/\s+(and|or|the|a|an|of|for|to|in|on|with|by|vs\.?|that|is|it)$/i, "")
+            .trimEnd();
+    }
+    return cut;
 }
 
 /**

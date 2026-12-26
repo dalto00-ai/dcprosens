@@ -362,7 +362,7 @@ You can refine later — but start here.</div>
         { q: 'What sensor specs actually matter?', a: 'Tracking speed in IPS and maximum acceleration in g, far more than maximum DPI. A sensor rated for 650 IPS will not lose your movement on a fast low-sensitivity swipe; a 26,000 DPI ceiling is a marketing number nobody uses. Lift-off distance matters too if you reposition often.' },
         { q: 'Does a better sensor make me aim better?', a: 'Only by removing a ceiling you may not be hitting. If your current mouse tracks your fastest swipe without breaking, a newer sensor changes nothing about your aim. Sensors matter most for low-sensitivity players who move fast enough to exceed an older sensor\'s rated speed.' },
     ],
-    title: 'Gaming Mouse Sensor Guide: Optical vs Laser Sensors (2026)',
+    title: 'Optical vs Laser Gaming Mouse Sensors: 2026 Pro Guide',
     excerpt: 'Optical vs laser gaming mouse sensors explained for 2026: PAW3395, HERO 2, and Focus Pro specs, lift-off distance, Motion Sync, and CPI tests.',
         summary: 'Optical vs laser gaming mouse sensors explained (2026). PAW3395 vs HERO 2 25K vs Focus Pro 35K compared: IPS tracking speed, acceleration, jitter, and lift-off distance.',
     date: 'April 20, 2026',

@@ -30,3 +30,12 @@
 - `npm run build:full`: 794 páginas estáticas geradas, **`34 passaram, 0 falharam`**.
 - Deploy concluído via Hostinger MCP em `dcprosens.com` e `app.dcprosens.com`.
 - Validação ao vivo via `curl`: `Link` (RFC 8288), `Accept: text/markdown` (`200 OK`, `text/markdown`), `/.well-known/mcp/server-card.json` (`200 OK`), `Cache-Control: public, max-age=31536000, immutable`, e `/api/lib/secrets.php` (`403`).
+
+## Onda 2 (26/12) — Auditoria Bing/GSC/GA4 + Correção Global de 28 Títulos Truncados & CTR Top 10
+- **Arquivos organizados:** 7 CSVs do Bing e GA4 arquivados em `reports/analytics-bing-2026-12-26/`.
+- **Causa raiz de queda de CTR encontrada:** `src/utils/seoText.ts` usava `TITLE_LIMIT = 48` e cortava em `: ` / meio de parênteses, gerando **28 `<title>` truncados** (`(1:1 |`, `(2026 |`, `& |`, `(18 Volumes`) e deletando palavras-chave de alto CTR (`Optical vs Laser`, `VCT Pro eDPI Guide`, `PC, DPI & Scope Guide`).
+- **Correções aplicadas:**
+  - `src/utils/seoText.ts`: `TITLE_LIMIT` elevado para `62`, limpeza automática de parênteses abertos e conectores/símbolos pendentes → **`28 → 0` títulos quebrados em todas as 794 páginas**.
+  - `src/app/ebooks/[slug]/page.tsx`: limite elevado de `52` para `62` (corrige o título do produto principal `$39.99`).
+  - Otimização de CTR nas páginas Top 10 sem cliques (Bing/GSC): `best-valorant-sensitivity-settings-2026`, `gaming-mouse-sensor-guide-optical-vs-laser-2026`, `speed-vs-control-mousepad-which-is-better`, `aim-training-routine-fps-games-2026`, `blood-strike-sensitivity-converter-guide`, `/sens-finder/[game]/` (`(Free 1:1)`), e `/dpi-analyzer/`.
+- **Deploy + IndexNow:** republicado em `dcprosens.com` e `app.dcprosens.com`, títulos conferidos ao vivo via `curl`, e **792 URLs enviadas via IndexNow API + Bing Direct (`HTTP 200`)**.

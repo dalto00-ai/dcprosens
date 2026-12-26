@@ -592,7 +592,7 @@ export const postsChunk15: BlogPost[] = [
   },
   {
     slug: 'blood-strike-sensitivity-converter-guide',
-    title: 'Blood Strike Sensitivity Converter: PC, DPI & Scope Guide',
+    title: 'Blood Strike Sens Converter: PC, Mobile & ADS Guide',
     excerpt: 'Convert Valorant, CS2, Warzone, or Apex sensitivity to Blood Strike at 400, 800, and 1600 DPI, plus per-optic ADS, mobile touch, and gyro.',
     date: 'Feb 13, 2026',
     updated: '2026-12-14',

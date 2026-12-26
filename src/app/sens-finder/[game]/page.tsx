@@ -28,11 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // full <title> under Google/Bing's ~60-char cutoff) — game display names
     // range from 4 to 38 chars, so the suffix tier has to flex to fit.
     const titleTiers = [
+        `${content.displayName} Sensitivity Converter (Free 1:1)`,
         `${content.displayName} Sensitivity Converter`,
         `${content.displayName} Sens Converter`,
         content.displayName,
     ];
-    const title = titleTiers.find((t) => t.length <= 47) ?? titleTiers[titleTiers.length - 1];
+    const title = titleTiers.find((t) => t.length <= 58) ?? titleTiers[titleTiers.length - 1];
     // Trimmed centrally: the engine string runs long for a few games, which
     // pushed the description past what a search result shows.
     const description = seoDescription(
